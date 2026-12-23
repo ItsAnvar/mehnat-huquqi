@@ -1,5 +1,5 @@
 {
-  "name": "lucky-mouse-0acd",
+  "name": "silent-morning-ec52",
   "main": "worker.mjs",
   "build": { "command": "node build.mjs && node test.mjs" },
   "compatibility_date": "2026-01-01",
@@ -8,6 +8,6 @@
   "d1_databases": [{
     "binding": "DB",
     "database_name": "huquq-talim",
-    "database_id": "646d791e-fa1c-4bce-a296-90df5ee6458e"
+    "database_id": "180e0ac7-14b6-43a9-928d-4698b465a29d"
   }]
 }
