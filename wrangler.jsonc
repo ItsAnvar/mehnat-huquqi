@@ -1,0 +1,13 @@
+{
+  "name": "lucky-mouse-0acd",
+  "main": "worker.mjs",
+  "build": { "command": "node build.mjs && node test.mjs" },
+  "compatibility_date": "2026-01-01",
+  "assets": { "directory": "./dist", "run_worker_first": ["/api/*"] },
+  "vars": { "BOT_ID": "8183589302" },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "huquq-talim",
+    "database_id": "646d791e-fa1c-4bce-a296-90df5ee6458e"
+  }]
+}
