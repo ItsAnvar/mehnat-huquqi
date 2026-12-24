@@ -8,7 +8,9 @@ function replace(find,by){
 }
 const stripExports=src=>src.replace(/^export\s+/gm,'');
 replace('initial-scale=1','initial-scale=1, viewport-fit=cover');
-replace('</style>',read('ui.css')+'\n'+read('stats.css')+'\n'+read('sessiya.css')+'</style>');
+replace('</style>',read('ui.css')+'\n'+read('stats.css')+'\n'+read('sessiya.css')+'\n'+read('admin.css')+'</style>');
+replace('<main class="wrap">','<main class="wrap"><div id="noticeBar" role="status" hidden></div>');
+replace('<footer>','<button id="reportLink">Xatolik haqida xabar berish</button><footer>');
 const theory=JSON.parse(read('theory.json'));
 const [gaps,prof,reasoning]=['gaps','prof','reasoning'].map(n=>JSON.parse(read(n+'.json')));
 assert.equal(theory.length,200);
@@ -57,10 +59,17 @@ const split=html.indexOf('state.sessions??=');
 assert(split>0);
 const original=html.slice(split,html.lastIndexOf('</script>'));
 const statsBundle=[stripExports(read('stats.js')),stripExports(read('stats-ui.js')),read('writing.js'),read('sessiya.js'),'const theoryBank='+JSON.stringify(theory).replaceAll('<','\\u003c')+';'].join('\n');
-const code=read('client.js').replace('// STATS_MODULES',()=>statsBundle).replace('// ORIGINAL',()=>original);
+const code=read('admin.js')+'\n'+read('client.js').replace('// STATS_MODULES',()=>statsBundle).replace('// ORIGINAL',()=>original);
 html=html.slice(0,split)+code+'\n</script></body></html>';
 new Function(html.split('<script>')[1].split('</script>')[0]);
 fs.mkdirSync('dist',{recursive:true});
 fs.writeFileSync('dist/index.html',html);
+for(const file of ['admin.html','admin.css','admin.js'])fs.writeFileSync('dist/'+file,read(file));
+fs.writeFileSync('dist/_headers',`/admin*
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'
+`);
 console.log('Tayyor · dist/index.html');
 

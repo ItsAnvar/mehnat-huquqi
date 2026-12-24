@@ -1,4 +1,5 @@
 // Telegram Mini Apps • https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
+import {owner,manage} from './management.mjs';
 const TG_KEY = 'e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d';
 const utf = new TextEncoder();
 const hex = bytes => Array.from(bytes, b => b.toString(16).padStart(2,'0')).join('');
@@ -133,12 +134,16 @@ async function handle(req,env,authenticate){
       read(user.id,subject)
     ]);
     const row=results[3].results[0], progress=results[4].results[0];
-    return reply({user,token,profile:JSON.parse(row.profile),profileRev:row.revision,
+    return reply({user,token,admin:await owner(user.id,env,digest),features:3,profile:JSON.parse(row.profile),profileRev:row.revision,
       data:progress?JSON.parse(progress.data):null,revision:progress?.revision??0});
   }
   const auth=req.headers.get('Authorization')||'';
-  if(!/^Bearer [a-f0-9]{64}$/.test(auth)) return err(401);
-  const session=await sql('SELECT user_id FROM sessions WHERE digest=? AND expires>?',await digest(auth.slice(7)),now()).first();
+  if(path!=='/api/admin/exchange'&&!/^Bearer [a-f0-9]{64}$/.test(auth)) return err(401);
+  const hash=auth?await digest(auth.slice(7)):null;
+  const session=hash?await sql('SELECT user_id FROM sessions WHERE digest=? AND expires>?',hash,now()).first():null;
+  if(path.startsWith('/api/admin/')||['/api/visit','/api/report','/api/myreports'].includes(path)){
+    return manage({path,env,db,sql,body,session,hash,digest,reply,err,now,random:n=>hex(crypto.getRandomValues(new Uint8Array(n)))});
+  }
   if(!session)return err(401);
   const id=session.user_id, rev=body.revision;
   if(path==='/api/writing')return writtenAnswers(sql,id,subject,body);
@@ -167,4 +172,6 @@ export function makeWorker(authenticate=verify){
   }};
 }
 export default makeWorker();
+
+
 

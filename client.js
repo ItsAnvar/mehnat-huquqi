@@ -207,6 +207,8 @@ async function run(){
       <div><b>${summary.tests.unmastered}</b>Xatolar</div>
     </div>
     <button id="openStats" class="stStatsTrigger">${icon('chart')}Bilim statistikasi${icon('right')}</button>
+    ${login?.admin?'<button id="mgOpen" class="stStatsTrigger">Boshqaruv →</button>':''}
+    <button id="mgReport" class="stStatsTrigger">Xatolik haqida xabar berish</button>
     <button id="openWriting" class="stStatsTrigger">${icon('book')}Avvalgi yozma javoblar${icon('right')}</button>
     <button id="resumeWork" class="primary wide">${resume}${icon('right')}</button>
     <button id="viewResults" class="border wide">Natijalar tarixi</button>
@@ -219,7 +221,7 @@ async function run(){
       <div class="pair"><label>Kurs<input name="course" maxlength="20"></label><label>Guruh<input name="group" maxlength="32"></label></div>
       <button class="primary wide">Saqlash</button><small role="status" id="profileNote"></small>
       </form></details>
-      <small class="privacy">Telegram ID, ixtiyoriy profil va o‘quv natijalari fanlar bo‘yicha Cloudflare D1 bazasida saqlanadi. Kalkulyatorga kiritilgan summalar yuborilmaydi.</small>`:
+      <small class="privacy">Telegram ID, ixtiyoriy profil, natijalar va yuborgan murojaatlaringiz Cloudflare D1 bazasida saqlanadi. Faollik uchun bo‘lim nomi va kirish vaqti 90 kungacha qayd etiladi. Kalkulyatordagi summalar yuborilmaydi.</small>`:
       '<p class="privacy">Natijalarni boshqa qurilmada davom ettirish uchun ilovani Telegram botidagi menyudan oching.</p><a class="wide border botLink" href="https://t.me/nuu_legal_help_bot" target="_blank" rel="noopener noreferrer">Telegram botini ochish</a>'}`);
     function refresh(){
       const name=login?.profile?.name||login?.user.name||'Mehmon';
@@ -227,6 +229,11 @@ async function run(){
       el('syncText').textContent=sync.status();
     }
     refresh();
+    el('mgReport').onclick=report;
+    if(login?.admin)el('mgOpen').onclick=()=>{
+      dialog.close();popup('Boshqaruv','<div id="mgPanel"></div>');
+      management(el('mgPanel'),(name,data)=>api('admin/'+name,data||{},login.token),true);
+    };
     el('openStats').onclick=()=>{dialog.close();statsUI.open('overview')};
     el('openWriting').onclick=()=>{dialog.close();page('sessionTab');sessionApp.history()};
     el('resumeWork').onclick=()=>{dialog.close();page(inCase?'kazus':'tests')};
@@ -252,6 +259,67 @@ async function run(){
   }
   el('profileBtn').onclick=profile;
   el('syncAlert').onclick=profile;
+  function currentArea(){
+    return Object.keys(pages).find(k=>!el(pages[k]).hidden)||'other';
+  }
+  function contextRef(area){
+    if(area==='sessionTab')return sessionApp.reference();
+    if(area==='tests'){
+      const i=s?.ids?.[s.pos];return questions[i]?'Test №'+(i+1)+' · '+questions[i].q.slice(0,110):'Testlar';
+    }
+    if(area==='kazus'){
+      const id=state.kazuslarV2?.id,w=state.kazuslarV2?.work?.[id];
+      return id?'Kazus №'+id+(w?' · Ildiz '+((w.index||0)+1)+' · Bosqich '+(w.phase||0):''):'Kazuslar';
+    }
+    return sections[area]||'Boshqa';
+  }
+  function report(){
+    const area=currentArea(),ref=contextRef(area).replace(/[\x00-\x1f]/g,' ').slice(0,160),login=ctx.login;
+    dialog.close();
+    if(!login){
+      popup('Xatolik haqida xabar',`<p>${safeText(ref)}</p><p>Xabar yuborish va uning holatini kuzatish uchun ilovani Telegram botidagi menyudan oching.</p><a class="wide border botLink" href="https://t.me/nuu_legal_help_bot" target="_blank" rel="noopener noreferrer">Telegram botini ochish</a>`);return;
+    }
+    popup('Xatolik haqida xabar',`<div class="mg"><form id="feedbackForm">
+      <p><strong>${safeText(ref)}</strong></p>
+      <label>Xato turi <select name="reason">${Object.entries(reasons).map(([k,t])=>'<option value="'+k+'">'+t+'</option>').join('')}</select></label>
+      <label><p>Qayerda qanday xatoni ko‘rdingiz?</p><textarea name="note" required minlength="4" maxlength="1200" rows="4" placeholder="Masalan, izohdagi muddat javobga mos kelmaydi."></textarea></label>
+      <small>Bo‘lim, yuqoridagi topshiriq va izohingiz yuboriladi. Shaxsiy ma’lumot kiritmang.</small>
+      <p role="status"></p><button class="mgAction">Yuborish</button></form>
+      <hr><button id="myReports">Murojaatlarim</button><div id="reportList"></div></div>`);
+    const form=el('feedbackForm'),msg=form.querySelector('[role=status]'),list=el('reportList');
+    form.onsubmit=async e=>{
+      e.preventDefault();const send=form.querySelector('button');send.disabled=true;
+      try{
+        const res=await api('report',{area,ref,...Object.fromEntries(new FormData(form))},login.token);
+        form.textContent='№'+res.number+' murojaat qabul qilindi. Uning holatini «Murojaatlarim» orqali ko‘rishingiz mumkin.';
+      }catch(err){
+        msg.textContent=err.status===429?'Takroriy xabar yoki soatlik limit. Birozdan so‘ng qayta urinib ko‘ring.':err.status===400?'Kamida 4 ta belgi yozing.':'Yuborilmadi. Ulanishni tekshirib qayta urinib ko‘ring.';send.disabled=false;
+      }
+    };
+    el('myReports').onclick=async()=>{
+      list.textContent='Yuklanmoqda…';
+      try{const {items}=await api('myreports',{},login.token);list.innerHTML=items.map(r=>reportCard(r,false)).join('')||'<p>Murojaatlar yo‘q.</p>'}
+      catch{list.textContent='Murojaatlar yuklanmadi.'}
+    };
+  }
+  el('reportLink').onclick=report;
+  if(ctx.login?.features===3){
+    let last='',sent=0,active=Date.now();
+    async function visit(){
+      if(document.hidden||Date.now()-active>180000)return;
+      const area=currentArea();if(last===area&&Date.now()-sent<60000)return;
+      last=area;sent=Date.now();
+      try{
+        const {notice}=await api('visit',{area},ctx.login.token);
+        const bar=el('noticeBar');bar.hidden=!notice?.message;bar.textContent=notice?.message||'';
+      }catch{}
+    }
+    for(const event of ['click','keydown','scroll'])document.addEventListener(event,()=>{active=Date.now()},{passive:true});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden){active=Date.now();visit()}});
+    document.addEventListener('click',()=>queueMicrotask(visit));
+    setInterval(visit,65000);visit();
+  }
+
   sync.activate(state);
   document.body.classList.remove('loading');
   el('loader').hidden=true;

@@ -1,0 +1,35 @@
+.mgSite{margin:0;background:#f2f6f6;font:16px/1.5 "Segoe UI",sans-serif}
+.mgSite main{max-width:1120px;margin:auto;padding:clamp(14px,4vw,48px)}
+.mg,.mg *{box-sizing:border-box}
+.mg{font:15px/1.5 "Segoe UI",sans-serif;color:var(--ink,#153634);overflow-wrap:anywhere;text-align:left}
+.mg .mgHead{background:linear-gradient(108deg,#073e3a,#00725c);color:white;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:22px;border-radius:18px;margin-bottom:16px}
+.mgHead strong{font-size:20px;letter-spacing:-.5px}
+.mg small{color:var(--muted,#526d71);font-size:13px;display:block}
+.mg .mgHead small{color:#cdf8e5}
+.mg .mgTabs,.mg .mgFlex,.mg .mgLine{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:10px 0}
+.mg .mgTabs{justify-content:start}
+.mg h2,.mg h3{margin:6px 0 12px;color:inherit}
+.mg .mgCard{padding:clamp(14px,2vw,22px);border:1px solid var(--line,#dbe7e6);background:var(--white,#fff);border-radius:17px;margin:12px 0;min-width:0;box-shadow:0 2px 5px #09232404}
+.mg .mgLogin{max-width:450px;margin:8vh auto;padding:25px}
+.mg .mgLogin h1{font-size:25px}
+.mg button,.mg select,.mg input,.mg textarea{border:1px solid var(--line,#c7dada);border-radius:11px;background:var(--white,#fff);color:inherit;padding:10px 13px;font:inherit;max-width:100%;min-height:42px}
+.mg input,.mg textarea{display:block;width:100%;margin:8px 0 16px;resize:vertical}
+.mg button{font-weight:600;cursor:pointer}
+.mg button:hover{border-color:#138974}
+.mg button[aria-pressed=true],.mg button.mgAction{color:white;background:#006853;border-color:#006853}
+.mg button:disabled{opacity:.65}
+.mg .mgLine{border-top:1px solid var(--line,#e1ebec);padding-top:9px}
+.mg .mgLine b{font-size:14px}
+.mg .mgBig{display:block;font-size:29px;margin-top:5px;color:var(--green,#006c58)}
+.mg .mgNumbers,.mg .mgGrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(142px,100%),1fr));margin:12px 0}
+.mg .mgGrid{grid-template-columns:repeat(auto-fit,minmax(min(333px,100%),1fr))}
+.mgGrid .mgCard,.mgNumbers .mgCard{margin:0}
+.mg .mgChart{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;margin:20px 0 12px;align-items:end}
+.mg .mgChart small{font-size:11px}
+.mgChart i{display:block;background:#129278;max-width:30px;margin:5px auto;border-radius:6px 6px 0 0}
+.mgText{white-space:pre-wrap}
+.mg .mgMsg,.mg a{color:var(--green,#006853)}
+dialog:has(#mgPanel){width:min(720px,96vw);max-width:96vw}
+#reportLink{display:block;font-size:14px;margin:18px auto 110px;color:var(--muted);padding:10px 18px;text-decoration:underline}
+#noticeBar{max-width:980px;margin:10px auto;white-space:pre-wrap;background:var(--mint);color:var(--green);padding:12px;border-radius:12px;overflow-wrap:anywhere}
+@media(max-width:540px){.mg .mgNumbers{grid-template-columns:1fr 1fr}.mg .mgHead{padding:14px}.mg .mgTabs button{padding:7px 9px;font-size:13px}.mg .mgCard{padding:12px}.mgGrid .mgCard{padding:12px}.mg .mgBig{font-size:23px}}

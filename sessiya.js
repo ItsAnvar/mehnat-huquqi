@@ -274,7 +274,12 @@ function createSession({root,ctx,state,save,caseBank,writing}){
    }
    if(a==='next'&&done(run.i))advance();
  };
- return {home,history,back(){if(root.hidden||view==='home')return false;home();return true}};
+ function reference(){
+   const x=steps[run?.i];
+   if(view!=='task'||!x)return 'Sessiya';
+   return (x.c?'Kazus №'+x.c.id:'Savol №'+x.q.id)+' · '+stageName[x.stage]+' · '+String((x.j??0)+1)+' · '+String(x.prompt||x.options[0]).slice(0,75);
+ }
+ return {home,history,reference,back(){if(root.hidden||view==='home')return false;home();return true}};
 }
 
 

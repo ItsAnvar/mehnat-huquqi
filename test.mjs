@@ -157,3 +157,43 @@ assert(bytes<524288);
 assert.equal((await api('progress',payload,cUser.token)).revision,2);
 assert.deepEqual((await login(103)).data,full);
 console.log('To‘liq sinov so‘rovi:',bytes,'bayt');
+
+// Admin routes use verified identity. Browser credentials have no access to learning records.
+async function panel(path,body={},token='',ADMIN_ID='901'){
+ const req=new Request('https://test.local/api/'+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:token?'Bearer '+token:''},body:JSON.stringify({subject:'mehnat',...body})});
+ const resp=await worker.fetch(req,{BOT_ID:bot,DB,ADMIN_ID});return {status:resp.status,...await resp.json()};
+}
+const admin=await panel('login',{initData:await signed(901)}),student=await panel('login',{initData:await signed(902)});
+assert(admin.admin&&!student.admin);
+for(const p of ['overview','code','notice','reports','change']){
+ assert.equal((await panel('admin/'+p,{admin:true,user_id:'901'},student.token)).status,403);
+ assert.equal((await panel('admin/'+p)).status,401);
+}
+const message={area:'tests',ref:'Test №8',reason:'answer',note:'<script> tekshiruv'};
+assert.equal((await panel('report',message)).status,401);
+assert.equal((await panel('report',{...message,note:' '},student.token)).status,400);
+const rep=await panel('report',message,student.token);assert(rep.number);
+assert.equal((await panel('report',message,student.token)).status,429);
+assert.equal((await panel('myreports',{},admin.token)).items.length,0);
+assert.equal((await panel('visit',{area:'tests'},student.token)).status,200);
+const {code}=await panel('admin/code',{},admin.token);
+const web=await panel('admin/exchange',{code});assert(web.token);
+assert.equal((await panel('admin/exchange',{code})).status,401);
+assert.equal((await panel('writing',{},web.token)).status,401);
+assert.equal((await panel('admin/code',{},web.token)).status,403);
+const stats=await panel('admin/overview',{},web.token);
+assert.equal(stats.today,1);assert.equal(stats.open,1);assert.equal(stats.online,1);
+assert.equal((await panel('admin/reports',{},web.token)).items[0].note,message.note);
+const change={status:'fixed',number:rep.number,revision:0};
+assert.equal((await panel('admin/change',change,web.token)).status,200);
+assert.equal((await panel('admin/change',change,web.token)).status,409);
+assert.equal((await panel('myreports',{},student.token)).items[0].status,'fixed');
+assert.equal((await panel('admin/notice',{message:'Sinov',revision:0},web.token)).status,200);
+assert.equal((await panel('visit',{area:'calc'},student.token)).notice.message,'Sinov');
+assert.equal((await panel('admin/overview',{},web.token,'905')).status,403);
+assert.equal((await panel('admin/logout',{},web.token)).status,200);
+assert.equal((await panel('admin/overview',{},web.token)).status,401);
+const exp=await panel('admin/code',{},admin.token);
+sql.exec('UPDATE access_panel SET expires=0');
+assert.equal((await panel('admin/exchange',{code:exp.code})).status,401);
+console.log('Admin, bir martalik kod, murojaatlar, e’lon, faollik va ruxsatlar tekshirildi.');

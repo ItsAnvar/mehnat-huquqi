@@ -29,3 +29,10 @@ Mashqlar variantlarini tanlash kifoya. Birinchi urinish to‘liq, ikkinchisi yar
 Mehmon rejimida natijalar brauzerda saqlanadi. Telegram orqali tasdiqlangan hisob uchun natijalar progress jadvalida saqlanadi. Oldingi yozma javoblar arxivi saqlangan. Avvalgi versiyadagi tugallanmagan yozma biletlar yangi biletga avtomatik aylantirilmaydi.
 
 Mahalliy tekshiruv uchun node build.mjs, node test.mjs, node --test stats.test.mjs, node sessiya-qa.cjs va node qa.cjs buyruqlarini ishlating. Oxirgi ikkita buyruq uchun Playwright va Chrome kerak. Mashqlar manba matni asosida qoliplar yordamida ham ishlab chiqilgan. Nashrdan oldin huquqiy tahrir tavsiya etiladi.
+
+## Boshqaruv va murojaatlar
+Admin huquqi Worker ichida Telegram imzosi tasdiqlangan ID asosida tekshiriladi. Boshqa egani tayinlash zarur bo‘lsa, Cloudflare Worker uchun ADMIN_ID o‘zgaruvchisini o‘rnating. U mavjud bo‘lsa, dastlabki egani almashtiradi. Telegram menyusi «Shaxsiy kabinet» → «Boshqaruv» orqali ochiladi. Alohida /admin.html sahifasida «Veb-kirish» orqali olingan 2 daqiqalik bir martalik kod kerak. Veb-seans 30 daqiqa amal qiladi. Seans faqat shu sahifa xotirasida saqlanadi.
+
+Telegram foydalanuvchilarining bo‘limga kirish sanasi va oxirgi faol vaqti visits jadvalida saqlanadi. Navbatdagi faollik qaydida 90 kunlik oynadan tashqaridagi yozuvlar olib tashlanadi. Hisob Toshkent vaqti bo‘yicha yuritiladi. Eng faol talabalar faol kunlar bo‘yicha saralanadi. Birinchi test urinishlari va kazus xatolari mavjud natijalardan hisoblanadi. Ishlatiladigan qo‘shimcha D1 jadvallari birinchi murojaatda avtomatik yaratiladi.
+
+«Xatolik haqida xabar berish» orqali murojaat yuboriladi. Holatlarni foydalanuvchi «Murojaatlarim»da ko‘radi. «E’lon» faqat Mini App ichida ko‘rinadi. Telegram chatiga ommaviy yuborish yoqilmagan. Mahalliy sinov uchun node admin-qa.cjs buyrug‘ini ishga tushiring.
