@@ -221,7 +221,7 @@ async function run(){
       <div class="pair"><label>Kurs<input name="course" maxlength="20"></label><label>Guruh<input name="group" maxlength="32"></label></div>
       <button class="primary wide">Saqlash</button><small role="status" id="profileNote"></small>
       </form></details>
-      <small class="privacy">Telegram ID, ixtiyoriy profil, natijalar va yuborgan murojaatlaringiz Cloudflare D1 bazasida saqlanadi. Faollik uchun bo‘lim nomi va kirish vaqti 90 kungacha qayd etiladi. Kalkulyatordagi summalar yuborilmaydi.</small>`:
+      <small class="privacy">Telegram ID, Telegram’dagi ism va familiya, ixtiyoriy profil, natijalar va murojaatlar Cloudflare D1 bazasida saqlanadi. Faollik ro‘yxatida administrator profil ismingizni, u bo‘sh bo‘lsa Telegram’dagi ismingizni ko‘radi. Bo‘lim nomi va kirish vaqti 90 kungacha qayd etiladi. Kalkulyatordagi summalar yuborilmaydi.</small>`:
       '<p class="privacy">Natijalarni boshqa qurilmada davom ettirish uchun ilovani Telegram botidagi menyudan oching.</p><a class="wide border botLink" href="https://t.me/nuu_legal_help_bot" target="_blank" rel="noopener noreferrer">Telegram botini ochish</a>'}`);
     function refresh(){
       const name=login?.profile?.name||login?.user.name||'Mehmon';

@@ -8,7 +8,7 @@ const DB={prepare(query){
  }}}
 },batch(q){return q.map(x=>x.execute())}};
 (async()=>{
- const worker=(await import('./worker.mjs')).makeWorker(async id=>({id,name:'Sinov'}));
+ const worker=(await import('./worker.mjs')).makeWorker(async id=>({id,name:id==='801'?'Dilnoza Aliyeva':'Admin'}));
  const browser=await chromium.launch({channel:'chrome',headless:true});
  const errors=[];
  async function device(id,width){
@@ -33,9 +33,11 @@ const DB={prepare(query){
  assert.equal(await a.locator('#reportList img').count(),0);
  const owner=await device('800',390);
  await owner.click('#profileBtn');await owner.click('#mgOpen');await owner.waitForSelector('.mgNumbers');
+ assert((await owner.innerText('#mgPanel .mgGrid')).includes('Dilnoza Aliyeva'));
  await owner.click('[data-page=access]');await owner.click('[data-code]');
  const code=await owner.inputValue('#mgSecret input');
  const desk=await device('',1280);await desk.fill('input',code);await desk.click('button');await desk.waitForSelector('.mgNumbers');
+ assert((await desk.innerText('.mgGrid')).includes('Dilnoza Aliyeva'));
  await desk.click('[data-page=reports]');await desk.selectOption('article select','fixed');await desk.click('[data-change]');
  await desk.waitForSelector('.mgMsg:text("Saqlandi")');await a.click('#myReports');await a.waitForSelector('#reportList strong:text("Tuzatildi")');
  await desk.click('[data-page=notice]');await desk.fill('textarea','Faqat mahalliy sinov');desk.on('dialog',d=>d.accept());

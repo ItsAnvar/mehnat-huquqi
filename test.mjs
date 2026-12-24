@@ -18,8 +18,8 @@ const DB={
 const bot='8183589302';
 const keys=await crypto.subtle.generateKey('Ed25519',true,['sign','verify']);
 const pub=Buffer.from(await crypto.subtle.exportKey('raw',keys.publicKey)).toString('hex');
-async function signed(id,age=0){
-  const p=new URLSearchParams({user:JSON.stringify({id,first_name:'Sinov'}),auth_date:Math.floor(Date.now()/1000)-age,query_id:'abc'});
+async function signed(id,age=0,first_name='Sinov',last_name=''){
+  const p=new URLSearchParams({user:JSON.stringify({id,first_name,last_name}),auth_date:Math.floor(Date.now()/1000)-age,query_id:'abc'});
   const msg=bot+':WebAppData\nauth_date='+p.get('auth_date')+'\nquery_id=abc\nuser='+p.get('user');
   p.set('signature',Buffer.from(await crypto.subtle.sign('Ed25519',keys.privateKey,Buffer.from(msg))).toString('base64url'));
   p.set('hash','unused');return p.toString();
@@ -183,6 +183,16 @@ assert.equal((await panel('writing',{},web.token)).status,401);
 assert.equal((await panel('admin/code',{},web.token)).status,403);
 const stats=await panel('admin/overview',{},web.token);
 assert.equal(stats.today,1);assert.equal(stats.open,1);assert.equal(stats.online,1);
+assert.equal(stats.top[0].name,'Sinov');
+const topName=async()=>(await panel('admin/overview',{},web.token)).top[0].name;
+await panel('login',{initData:await signed(902,0,' Dilnoza ',' Aliyeva ')});
+assert.equal(await topName(),'Dilnoza Aliyeva');
+await panel('profile',{revision:0,profile:{name:' Dilorom ',telegramName:'Soxta'}},student.token);
+assert.equal(await topName(),'Dilorom');
+const again=await panel('login',{initData:await signed(902,0,'Dilnoza','Umarova')});
+assert.equal(again.profileRev,1);assert.equal(await topName(),'Dilorom');
+await panel('profile',{revision:1,profile:{name:'  '}},student.token);
+assert.equal(await topName(),'Dilnoza Umarova');
 assert.equal((await panel('admin/reports',{},web.token)).items[0].note,message.note);
 const change={status:'fixed',number:rep.number,revision:0};
 assert.equal((await panel('admin/change',change,web.token)).status,200);

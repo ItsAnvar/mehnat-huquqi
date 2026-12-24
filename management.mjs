@@ -90,7 +90,8 @@ export async function manage({path,env,db,sql,body,session,hash,digest,reply,err
      count(DISTINCT CASE WHEN seen>=? THEN uid END) AS online FROM visits WHERE day>=?`,day-6,day,t-180,day-29),
    sql('SELECT day,count(DISTINCT uid) AS n FROM visits WHERE day>=? GROUP BY day ORDER BY day',day-6),
    sql('SELECT area,count(DISTINCT uid) AS n FROM visits WHERE day>=? GROUP BY area ORDER BY n DESC',day-29),
-   sql(`SELECT coalesce(nullif(substr(json_extract(u.profile,'$.name'),1,60),''),'Talaba '||u.rowid) AS name,
+   sql(`SELECT coalesce(nullif(trim(json_extract(u.profile,'$.name')),''),
+    nullif(trim(json_extract(u.profile,'$.telegramName')),''),'Ism hali olinmagan') AS name,
     count(DISTINCT v.day) AS days,count(*) AS visits FROM visits v JOIN users u ON v.uid=u.id WHERE v.day>=?
     GROUP BY v.uid ORDER BY days DESC, visits DESC LIMIT 10`,day-29),
    sql('SELECT count(*) AS n FROM (SELECT uid FROM visits WHERE day>=? GROUP BY uid HAVING count(DISTINCT day)>1)',day-29),

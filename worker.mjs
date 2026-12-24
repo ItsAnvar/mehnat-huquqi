@@ -28,7 +28,8 @@ export async function verify(raw,bot,publicKey=TG_KEY) {
     if(!await crypto.subtle.verify('Ed25519',key,bytes,utf.encode(message))) return null;
     const u=JSON.parse(p.get('user'));
     if(!natural(u?.id)||!u.id||u.is_bot) return null;
-    return {id:String(u.id),name:String(u.first_name||'Talaba').slice(0,80)};
+    const name=[u.first_name,u.last_name].filter(v=>typeof v==='string').join(' ').replace(/\s+/gu,' ').trim();
+    return {id:String(u.id),name:Array.from(name).slice(0,128).join('')};
   } catch {return null}
 }
 
@@ -128,9 +129,12 @@ async function handle(req,env,authenticate){
     const token=hex(crypto.getRandomValues(new Uint8Array(32)));
     const results=await db.batch([
       sql('DELETE FROM sessions WHERE expires <= ?',now()),
-      sql('INSERT OR IGNORE INTO users (id) VALUES (?)',user.id),
+      sql(`INSERT INTO users (id,profile) VALUES (?,json_object('telegramName',?))
+           ON CONFLICT(id) DO UPDATE SET profile=json_set(users.profile,'$.telegramName',?)
+           WHERE ?<>'' AND json_extract(users.profile,'$.telegramName') IS NOT ?`,
+           user.id,user.name,user.name,user.name,user.name),
       sql('INSERT INTO sessions VALUES (?,?,?)',await digest(token),user.id,now()+43200),
-      sql('SELECT profile,revision FROM users WHERE id=?',user.id),
+      sql("SELECT json_remove(profile,'$.telegramName') AS profile,revision FROM users WHERE id=?",user.id),
       read(user.id,subject)
     ]);
     const row=results[3].results[0], progress=results[4].results[0];
@@ -151,7 +155,7 @@ async function handle(req,env,authenticate){
   if(path==='/api/profile'){
     const profile=cleanProfile(body.profile);
     if(!profile)return err(400);
-    const res=await sql('UPDATE users SET profile=?,revision=revision+1 WHERE id=? AND revision=?',JSON.stringify(profile),id,rev).run();
+    const res=await sql('UPDATE users SET profile=json_patch(profile,?),revision=revision+1 WHERE id=? AND revision=?',JSON.stringify(profile),id,rev).run();
     return res.meta.changes===1?reply({profile,revision:rev+1}):err(409);
   }
   if(path!=='/api/progress')return err(404);
