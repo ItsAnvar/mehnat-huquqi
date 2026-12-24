@@ -137,8 +137,6 @@ function startSync(ctx){
     if(!conflict)schedule(550);
   }
   window.addEventListener('online',flush);
-  window.addEventListener('pagehide',flush);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
   return {save,activate(data){
     active=true;
     if(login){
@@ -154,27 +152,60 @@ function startSync(ctx){
   }};
 }
 
+// STATS_MODULES
+
 async function run(){
   const ctx=await account(),sync=startSync(ctx);
   const state=ctx.initial;
+  let statsEngine=null,statsUI=null,adjustTgBack=null;
   // ORIGINAL
+  statsEngine=createStatsEngine({subject:'mehnat',topics,questions,caseBank,terms});
+  statsUI=createStatsUI({
+    engine:statsEngine,
+    getState:()=>state,
+    icon,
+    actions:{
+      formatDuration,
+      openTopic(i){state.cases=false;page('tests');select(i)},
+      openCase(id){state.kazuslarV2??={id,work:{}};state.kazuslarV2.id=id;page('kazus');caseLab.open(id)},
+      openMistakes(){page('mistakes')},
+      openGame(){page('play')},
+      onToggle(){adjustTgBack?.()}
+    }
+  });
+  let activeTick=0;
+  setInterval(()=>{
+    if(document.hidden||dialog.open||statsUI.isOpen())return;
+    let kind='';
+    if(!el('quiz').hidden&&!s?.done)kind='test';
+    else if(!el('caseLab').hidden)kind='case';
+    else if(!el('game').hidden)kind='game';
+    if(!kind)return;
+    statsEngine.recordActiveSecond(state,kind,1);
+    activeTick++;
+    if(!ctx.login&&activeTick%15===0)save();
+  },1000);
+  function persistActivity(){
+    if(activeTick>0){save();activeTick=0}
+    sync.flush();
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)persistActivity()});
+  window.addEventListener('pagehide',persistActivity);
   function profile(){
     const login=ctx.login,work=state.kazuslarV2?.work||{};
     const solved=Object.values(work).filter(w=>w.done).length;
-    const answered=new Set();
-    for(const value of Object.values(state.sessions)){
-      for(const i of Object.keys(value.picks))answered.add(value.ids[i]);
-    }
+    const summary=statsEngine.compute(state);
     const current=state.kazuslarV2?.id,step=work[current];
     const inCase=step&&!step.done;
     const resume=inCase?current+'-kazus · '+(step.step===1?'Ildizlarni topish':(step.index+1)+'-ildiz · '+(step.phase?step.phase+'-test':'Ta’rif')):'Testlarga o‘tish';
     popup('Shaxsiy kabinet',`
     <div class="identity"><span id="monogram"></span><div><strong id="displayName"></strong><small id="syncText"></small></div></div>
     <div class="statsBox">
-      <div><b>${answered.size}/${questions.length}</b>Javob berilgan</div>
+      <div><b>${summary.tests.answered}/${summary.tests.total}</b>Javob berilgan</div>
       <div><b>${solved}/${caseBank.length}</b>Kazus yechilgan</div>
-      <div><b>${state.missed.length}</b>Xatolar</div>
+      <div><b>${summary.tests.unmastered}</b>Xatolar</div>
     </div>
+    <button id="openStats" class="stStatsTrigger">${icon('chart')}Bilim statistikasi${icon('right')}</button>
     <button id="resumeWork" class="primary wide">${resume}${icon('right')}</button>
     <button id="viewResults" class="border wide">Natijalar tarixi</button>
     ${sync.conflict()?'<div class="choiceBox"><p>Qaysi nusxa bilan davom etasiz? Qurilmani tanlasangiz, bulutdagi oldingi natija almashtiriladi.</p><button class="border wide" id="cloudCopy">Bulutdan olish</button><button class="border wide" id="ownCopy">Shu qurilmadagini saqlash</button></div>':''}
@@ -194,6 +225,7 @@ async function run(){
       el('syncText').textContent=sync.status();
     }
     refresh();
+    el('openStats').onclick=()=>{dialog.close();statsUI.open('overview')};
     el('resumeWork').onclick=()=>{dialog.close();page(inCase?'kazus':'tests')};
     el('viewResults').onclick=()=>{dialog.close();el('historyBtn').click()};
     if(el('cloudCopy')){
@@ -226,8 +258,9 @@ async function run(){
     tg.ready();tg.expand();
     const back=tg.BackButton;
     if(back&&tg.isVersionAtLeast?.('6.1')){
-      const adjust=()=>dialog.open||el('quiz').hidden||practice?back.show():back.hide();
-      back.onClick(()=>{if(dialog.open)dialog.close();else page('tests');adjust()});
+      const adjust=()=>statsUI.isOpen()||dialog.open||el('quiz').hidden||practice?back.show():back.hide();
+      adjustTgBack=adjust;
+      back.onClick(()=>{if(dialog.open)dialog.close();else if(statsUI.isOpen())statsUI.close();else page('tests');adjust()});
       document.addEventListener('click',()=>queueMicrotask(adjust));
       dialog.addEventListener('close',adjust);adjust();
     }

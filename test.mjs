@@ -58,5 +58,60 @@ assert.equal((await login(101)).profile.name,'Nodira');
 assert.deepEqual((await login(102)).profile,{});
 sql.exec('UPDATE sessions SET expires=0');
 assert.equal((await api('progress',req,a.token)).status,401);
-console.log('Telegram imzosi, foydalanuvchi ajratilishi, profil va natijalar tekshirildi.');
+// Verify full-capacity statV1 payload fits unchanged safeSnapshot rules and 512 KB limit
+const fullQ=Object.fromEntries(Array.from({length:200},(_,i)=>[String(i),[2,2,5,1,4,1,20261223,1]]));
+const fullC=Object.fromEntries(Array.from({length:100},(_,i)=>[String(i+1),{r:3,b:9,p:6,l:9,d:3,f:2,h:1,w:2,ld:20261223,s:2}]));
+const fullD=Object.fromEntries(Array.from({length:120},(_,i)=>[String(20260101+i),[20,16,4,2,1,15,2,1800]]));
+const statData={
+  ...data,
+  statV1:{
+    v:1,start:20260101,lastDay:20261223,q:fullQ,c:fullC,d:fullD,
+    g:{rounds:12,practiceRounds:3,totalPoints:840,totalCards:120,defHit:48,defTotal:60,sitHit:42,sitTotal:60,best:90},
+    m:{sec:36000,testSec:18000,caseSec:14000,gameSec:4000,retries:15,testRetries:9,caseRetries:6,xatolarFixed:11,xatolarAttempts:14}
+  }
+};
+const statSize=Buffer.byteLength(JSON.stringify(statData));
+assert(statSize<40000,'statV1 kutilganidan katta: '+statSize);
+const cUser=await login(103);
+assert.equal((await api('progress',{revision:0,data:statData},cUser.token)).revision,1);
+assert.equal((await login(103)).data.statV1.m.xatolarFixed,11);
+assert.equal((await api('progress',{revision:1,data:{...statData,statV1:{...statData.statV1,bad_key:1}}},cUser.token)).status,400);
+assert.equal((await api('progress',{revision:1,data:{...statData,statV1:{...statData.statV1,v:-1}}},cUser.token)).status,400);
+console.log('Telegram imzosi, foydalanuvchi ajratilishi, profil, natijalar va statV1 ('+statSize+' bayt) tekshirildi.');
 
+
+// Test the complete progress payload, including all topic and case sessions.
+const src=fs.readFileSync('index.html','utf8');
+const cases=JSON.parse(src.match(/const caseBank=(.*);/)[1]);
+const tick=String.fromCharCode(96);
+const rows=src.split('const bank='+tick)[1].split(tick)[0].trim().split(/\r?\n/);
+const questions=[];
+let topic=0;
+for(const row of rows){
+  if(row.startsWith('#')){topic++;continue}
+  const group=row.split('|')[7];
+  questions.push({id:questions.length,topic:group?Number(group):topic,scenario:!!group});
+}
+assert.equal(questions.length,200);
+assert.equal(cases.length,100);
+const sessions={};
+for(const mode of ['','v'])for(let i=0;i<=topic;i++){
+  const ids=questions.filter(q=>(!mode||q.scenario)&&(!i||q.topic===i)).map(q=>q.id);
+  sessions[mode+i]={ids,pos:ids.length-1,picks:Object.fromEntries(ids.map(id=>[id,2])),
+    order:ids.map(()=>[3,2,0,1]),time:2400,done:true};
+}
+const work={};
+for(const c of cases){
+  const n=c.links.length;
+  work[c.id]={found:c.parts.flatMap((p,i)=>typeof p==='number'?[i]:[]),wrong:[],help:[],
+    step:2,index:n,phase:0,answers:Array.from({length:n*4},(_,i)=>i%4?[0]:[1,2,3,0]),
+    order:Array.from({length:n*4},()=>[0,1,2,3]),done:true};
+}
+const full={...statData,sessions,missed:questions.map(q=>q.id),kazuslarV2:{topicReview:1,id:1,work},
+  log:Array.from({length:50},()=>({topic:1,mode:'Vaziyatli',points:10,n:12,time:530,date:'23.12.2026'}))};
+const payload={revision:1,data:full};
+const bytes=Buffer.byteLength(JSON.stringify(payload));
+assert(bytes<524288);
+assert.equal((await api('progress',payload,cUser.token)).revision,2);
+assert.deepEqual((await login(103)).data,full);
+console.log('To‘liq sinov so‘rovi:',bytes,'bayt');
