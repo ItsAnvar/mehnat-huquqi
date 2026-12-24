@@ -36,7 +36,7 @@ function management(root,call,mini=false){
    ${card('Kunlik foydalanuvchilar','<div class="mgChart">'+chart+'</div><small>Toshkent vaqti · Chiziqcha ma’lumot yo‘qligini bildiradi.</small>')}
    ${card('Bo‘limlar · 30 kun',list(d.sections,x=>'<span>'+safeText(sections[x.area])+'</span><b>'+x.n+' kishi</b>'))}
    ${card('Qaytganlar · 30 kun','<b class="mgBig">'+(d.month?Math.round(d.returning/d.month*100)+'%':'–')+'</b><p>'+d.returning+' kishi kamida ikki kun kirgan.</p><small>Faollik hisobi panel ishga tushgan kundan boshlanadi. Mehmonlar hisobga kirmaydi.</small>')}
-   ${card('Eng faol talabalar · 30 kun',list(d.top,x=>'<span>'+safeText(x.name)+'</span><b>'+x.days+' kun</b>'))}
+   ${card('Eng faol talabalar · 30 kun',(d.top.length||!d.pendingNames?list(d.top,x=>'<span dir="auto">'+safeText(x.name)+'</span><b>'+x.days+' kun</b>'):'')+(d.pendingNames?'<small>'+d.pendingNames+' ta hisobning Telegram ismi ilovaga keyingi kirishda yangilanadi.</small>':''))}
    ${card('Testlar · eng ko‘p xato','<small>Birinchi javobdagi xatolar / javob berganlar</small>'+list(d.tests,fraction))}
    ${card('Kazuslar · xato ulushi','<small>Saqlangan kazus testlaridagi xatolar / javoblar</small>'+list(d.cases,fraction))}
    </div>`;

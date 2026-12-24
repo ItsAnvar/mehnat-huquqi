@@ -90,10 +90,12 @@ export async function manage({path,env,db,sql,body,session,hash,digest,reply,err
      count(DISTINCT CASE WHEN seen>=? THEN uid END) AS online FROM visits WHERE day>=?`,day-6,day,t-180,day-29),
    sql('SELECT day,count(DISTINCT uid) AS n FROM visits WHERE day>=? GROUP BY day ORDER BY day',day-6),
    sql('SELECT area,count(DISTINCT uid) AS n FROM visits WHERE day>=? GROUP BY area ORDER BY n DESC',day-29),
-   sql(`SELECT coalesce(nullif(trim(json_extract(u.profile,'$.name')),''),
-    nullif(trim(json_extract(u.profile,'$.telegramName')),''),'Ism hali olinmagan') AS name,
+   sql(`SELECT trim(json_extract(u.profile,'$.telegramName')) AS name,
     count(DISTINCT v.day) AS days,count(*) AS visits FROM visits v JOIN users u ON v.uid=u.id WHERE v.day>=?
-    GROUP BY v.uid ORDER BY days DESC, visits DESC LIMIT 10`,day-29),
+    AND nullif(trim(json_extract(u.profile,'$.telegramName')),'') IS NOT NULL
+    GROUP BY v.uid ORDER BY days DESC, visits DESC, max(v.seen) DESC LIMIT 10`,day-29),
+   sql(`SELECT count(DISTINCT v.uid) AS n FROM visits v JOIN users u ON v.uid=u.id
+    WHERE v.day>=? AND nullif(trim(json_extract(u.profile,'$.telegramName')),'') IS NULL`,day-29),
    sql('SELECT count(*) AS n FROM (SELECT uid FROM visits WHERE day>=? GROUP BY uid HAVING count(DISTINCT day)>1)',day-29),
    sql("SELECT count(*) AS n FROM reports WHERE status IN ('new','checking')"),
    sql('SELECT message,revision FROM bulletin WHERE id=1'),
@@ -107,7 +109,7 @@ export async function manage({path,env,db,sql,body,session,hash,digest,reply,err
      AND json_extract(a.value,'$[0]') BETWEEN 0 AND 3 AND CAST(c.key AS INTEGER) BETWEEN 1 AND 100
      GROUP BY c.key HAVING wrong>0 ORDER BY 1.0*wrong/total DESC,total DESC LIMIT 10`)
  ];
- const [users,active,days,sections,top,returning,open,notice,tests,cases]=(await db.batch(queries)).map(r=>r.results);
- return reply({total:users[0].total,...active[0],days,sections,top,returning:returning[0].n,open:open[0].n,notice:notice[0]||null,tests,cases,day});
+ const [users,active,days,sections,top,pending,returning,open,notice,tests,cases]=(await db.batch(queries)).map(r=>r.results);
+ return reply({total:users[0].total,...active[0],days,sections,top,pendingNames:pending[0].n,returning:returning[0].n,open:open[0].n,notice:notice[0]||null,tests,cases,day});
 }
 

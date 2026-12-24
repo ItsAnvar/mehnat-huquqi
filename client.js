@@ -216,15 +216,14 @@ async function run(){
     ${login?`<details class="extraProfile"><summary>Profilni tahrirlash</summary>
       <form id="profileForm">
       <p>Barcha maydonlar ixtiyoriy. O‘chirish uchun maydonni bo‘sh qoldirib, saqlang.</p>
-      <label>Ism va familiya<input name="name" maxlength="80" autocomplete="name"></label>
       <label>Oliy ta’lim muassasasi<input name="university" maxlength="120"></label>
       <div class="pair"><label>Kurs<input name="course" maxlength="20"></label><label>Guruh<input name="group" maxlength="32"></label></div>
       <button class="primary wide">Saqlash</button><small role="status" id="profileNote"></small>
       </form></details>
-      <small class="privacy">Telegram ID, Telegram’dagi ism va familiya, ixtiyoriy profil, natijalar va murojaatlar Cloudflare D1 bazasida saqlanadi. Faollik ro‘yxatida administrator profil ismingizni, u bo‘sh bo‘lsa Telegram’dagi ismingizni ko‘radi. Bo‘lim nomi va kirish vaqti 90 kungacha qayd etiladi. Kalkulyatordagi summalar yuborilmaydi.</small>`:
+      <small class="privacy">Telegram ID, Telegram’dagi ism va familiya, ixtiyoriy profil, natijalar va murojaatlar Cloudflare D1 bazasida saqlanadi. Faollik ro‘yxatida administrator Telegram’dagi ism va familiyangizni ko‘radi. Bo‘lim nomi va kirish vaqti 90 kungacha qayd etiladi. Kalkulyatordagi summalar yuborilmaydi.</small>`:
       '<p class="privacy">Natijalarni boshqa qurilmada davom ettirish uchun ilovani Telegram botidagi menyudan oching.</p><a class="wide border botLink" href="https://t.me/nuu_legal_help_bot" target="_blank" rel="noopener noreferrer">Telegram botini ochish</a>'}`);
     function refresh(){
-      const name=login?.profile?.name||login?.user.name||'Mehmon';
+      const name=login?.user.name||(login?'Talaba':'Mehmon');
       el('displayName').textContent=name;el('monogram').textContent=Array.from(name)[0].toUpperCase();
       el('syncText').textContent=sync.status();
     }

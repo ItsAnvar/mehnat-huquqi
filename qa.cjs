@@ -26,7 +26,7 @@ const fs=require('node:fs'),{chromium}=require('playwright'),assert=require('nod
  await p.goto(url);await p.click('[data-a="2"]');await p.click('#next');
  await p.goto(url+'?app=1#tgWebAppData=sample');
  await p.click('#use');await p.click('#profileBtn');assert.equal(await p.innerText('#displayName'),'Komila');
- await p.click('.extraProfile summary');await p.fill('input[name="university"]','O‘zMU');await p.fill('input[name="name"]','Zarina');
+ await p.click('.extraProfile summary');await p.fill('input[name="university"]','O‘zMU');assert.equal(await p.locator('input[name="name"]').count(),0);
  await p.click('#profileForm button');await p.waitForSelector('#profileNote:not(:empty)');
  await p.click('#closeBtn');
  await p.click('#kazus');await p.click('[data-kid="45"]');
@@ -36,7 +36,8 @@ const fs=require('node:fs'),{chromium}=require('playwright'),assert=require('nod
  await p.waitForResponse(r=>r.url().endsWith('/progress'));
  assert.equal(remote.kazuslarV2.work[45].phase,2);assert.equal(remote.missed.length,1);
  const q=await device(320);await q.goto(tg);await q.click('#profileBtn');
- assert.equal(await q.innerText('#displayName'),'Zarina');
+ assert.equal(await q.innerText('#displayName'),'Komila');
+ assert.equal(await q.inputValue('input[name="university"]'),'O‘zMU');
  await q.click('#resumeWork');assert(await q.isVisible('#kRead'));
  await q.click('[data-norm="3"]');await q.waitForResponse(r=>r.url().endsWith('/progress'));
  await p.click('[data-norm="1"]');await p.waitForSelector('#syncAlert');await p.click('#syncAlert');
@@ -57,3 +58,4 @@ const fs=require('node:fs'),{chromium}=require('playwright'),assert=require('nod
  assert.deepEqual(errors,[]);console.log('Mobil va desktop, mehmon importi, profil, kazusni davom ettirish, ziddiyat va oflayn tiklash PASS',rev);
  }finally{await browser.close()}
 })()
+

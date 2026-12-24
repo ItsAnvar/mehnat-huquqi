@@ -33,7 +33,7 @@ export async function verify(raw,bot,publicKey=TG_KEY) {
   } catch {return null}
 }
 
-const limits={name:80,university:120,course:20,group:32};
+const limits={university:120,course:20,group:32};
 function cleanProfile(input){
   if(!object(input)) return null;
   const out={};
@@ -134,7 +134,7 @@ async function handle(req,env,authenticate){
            WHERE ?<>'' AND json_extract(users.profile,'$.telegramName') IS NOT ?`,
            user.id,user.name,user.name,user.name,user.name),
       sql('INSERT INTO sessions VALUES (?,?,?)',await digest(token),user.id,now()+43200),
-      sql("SELECT json_remove(profile,'$.telegramName') AS profile,revision FROM users WHERE id=?",user.id),
+      sql("SELECT json_remove(profile,'$.telegramName','$.name') AS profile,revision FROM users WHERE id=?",user.id),
       read(user.id,subject)
     ]);
     const row=results[3].results[0], progress=results[4].results[0];
