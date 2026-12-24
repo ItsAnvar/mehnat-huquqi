@@ -20,3 +20,12 @@ Cloudflare Workers Builds uchun loyiha ildizi `/`, asosiy tarmoq `main`. Nashr b
 - Har bir hisob va fan uchun natija nusxasining tartib raqami bor. Bir vaqtdagi tahrirlarda foydalanuvchi nusxani tanlaydi. Bu shaxsiy mashq tarixi. Kelgusida ommaviy reyting yaratilsa ballarni serverda mustaqil tekshirish lozim.
 - Yangi fan uchun `subjects` jadvaliga yozuv, fan materiallari, holat tekshiruvi va API ruxsat etilgan fanlari ro‘yxatiga kod qo‘shiladi. Profil umumiy, natijalar fanlar bo‘yicha alohida.
 
+
+## Sessiya
+200 dars theory.json, gaps.json, prof.json va reasoning.json asosida yig‘iladi. Bo‘shliqlar asl javobdagi JavaScript indekslariga bog‘langan. Javob o‘zgarsa, indekslar ham yangilanishi kerak. Manbadagi Word jadvallari matn satrlariga aylantirilgan. 157-savolda hujjat faqat yaqin umumiy normalarni beradi.
+
+Mashqlar variantlarini tanlash kifoya. Birinchi urinish to‘liq, ikkinchisi yarim ball beradi. Bosqichlar 30, 30, 25 va 15 balldan. Oxirgi beshtagacha darsning o‘rtacha natijasiga ko‘ra 55 va 85 ball chegaralarida 3, 4 yoki 6 bo‘shliq tanlanadi. Imtihon biletida uchta nazariy savol va bitta kazus teng vaznga ega. Qayta urinishlar birinchi aylanishdan so‘ng beriladi.
+
+Mehmon rejimida natijalar brauzerda saqlanadi. Telegram orqali tasdiqlangan hisob uchun natijalar progress jadvalida saqlanadi. Oldingi yozma javoblar arxivi saqlangan. Avvalgi versiyadagi tugallanmagan yozma biletlar yangi biletga avtomatik aylantirilmaydi.
+
+Mahalliy tekshiruv uchun node build.mjs, node test.mjs, node --test stats.test.mjs, node sessiya-qa.cjs va node qa.cjs buyruqlarini ishlating. Oxirgi ikkita buyruq uchun Playwright va Chrome kerak. Mashqlar manba matni asosida qoliplar yordamida ham ishlab chiqilgan. Nashrdan oldin huquqiy tahrir tavsiya etiladi.

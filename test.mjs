@@ -8,6 +8,7 @@ const DB={
   prepare(query){
     const s=sql.prepare(query);
     return {bind(...args){return {
+      all:()=>({results:s.all(...args)}),
       run:()=>({meta:s.run(...args)}), first:()=>s.get(...args),
       execute:()=>s.columns().length?{results:s.all(...args)}:{meta:s.run(...args)}
     }}};
@@ -56,7 +57,42 @@ assert.equal((await api('profile',{revision:0,profile:{name:' Nodira '},userId:'
 assert.equal((await api('profile',{revision:0,profile:{}},a.token)).status,409);
 assert.equal((await login(101)).profile.name,'Nodira');
 assert.deepEqual((await login(102)).profile,{});
+const entry={id:'q200',text:'Yozma javob.\nQonun <va> uning qo‘llanishi.',uid:'a'.repeat(32),time:Date.now()};
+assert.equal((await api('writing',{entry})).status,401);
+for(const bad of [{id:'q0'},{id:'q201'},{id:'c101'},{uid:'!'},{time:-1},{text:' '},{text:'x'.repeat(12001)}])
+  assert.equal((await api('writing',{entry:{...entry,...bad}},a.token)).status,400);
+assert.equal((await api('writing',{entry,userId:'102'},a.token)).uid,entry.uid);
+assert.equal((await api('writing',{entry},a.token)).uid,entry.uid);
+assert.equal((await api('writing',{entry:{...entry,text:'yangi'}},a.token)).status,409);
+assert.deepEqual((await api('writing',{},b.token)).entries,[]);
+const mine=(await api('writing',{},(await login(101)).token)).entries;
+assert.equal(mine.length,1);
+assert.equal(mine[0].text,entry.text);
+for(let i=0;i<25;i++){
+  const row={...entry,id:'c100',uid:i.toString(16).padStart(32,'0')};
+  assert.equal((await api('writing',{entry:row},a.token)).uid,row.uid);
+}
+const firstPage=await api('writing',{},a.token);
+assert.equal(firstPage.entries.length,25);
+assert.deepEqual((await api('writing',{before:firstPage.before},a.token)).entries,mine);
+const storage={};
+const local={read:k=>storage[k],put:(k,v)=>!!(storage[k]=v),remove:k=>delete storage[k]};
+const factory=new Function('localStorage','window',fs.readFileSync('writing.js','utf8')+'\nreturn createWriting;')(storage,{addEventListener(){}});
+let online=false;
+const mock=async (...args)=>{if(!online)throw Error();return api(...args)};
+const guest=factory({ctx:{},api:mock,local});
+await guest.put('q1','Mehmon javobi');
+const cloud=factory({ctx:{key:'u102',login:b},api:mock,local});
+assert.equal((await cloud.put('c1','Oflayn javob')).pending,true);
+assert.equal((await cloud.list()).length,1);
+assert(cloud.offline);
+online=true;
+assert.equal((await cloud.list())[0].pending,false);
+assert.equal((await api('writing',{},b.token)).entries[0].text,'Oflayn javob');
+assert.equal((await guest.list())[0].text,'Mehmon javobi');
+assert.equal(Object.keys(storage).length,1);
 sql.exec('UPDATE sessions SET expires=0');
+assert.equal((await api('writing',{},a.token)).status,401);
 assert.equal((await api('progress',req,a.token)).status,401);
 // Verify full-capacity statV1 payload fits unchanged safeSnapshot rules and 512 KB limit
 const fullQ=Object.fromEntries(Array.from({length:200},(_,i)=>[String(i),[2,2,5,1,4,1,20261223,1]]));
@@ -109,6 +145,12 @@ for(const c of cases){
 }
 const full={...statData,sessions,missed:questions.map(q=>q.id),kazuslarV2:{topicReview:1,id:1,work},
   log:Array.from({length:50},()=>({topic:1,mode:'Vaziyatli',points:10,n:12,time:530,date:'23.12.2026'}))};
+full.study={scores:Object.fromEntries(questions.map(q=>[q.id+1,{r:4,d:21500}])),
+  today:21000,date:21015,newCount:2,lastExam:{sum:15,day:21000,marks:{q1:4,q2:3,q3:4,c45:4}}};
+Object.assign(full.study,{recent:[85,52,100,0,94],ticketScore:99,full:true,
+  lesson:{ids:[100],i:2,level:1,full:true,seed:831,answers:{0:[1,0],1:[3,2]}},
+  paper:{ids:[65,125,191],c:14,i:2,level:2,seed:888,full:false,retry:true,
+    answers:Object.fromEntries(Array.from({length:36},(_,i)=>[i,i===2?[1]:[1,0]]))}});
 const payload={revision:1,data:full};
 const bytes=Buffer.byteLength(JSON.stringify(payload));
 assert(bytes<524288);

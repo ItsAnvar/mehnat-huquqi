@@ -63,12 +63,45 @@ function safeSnapshot(data){
   return true;
 }
 
+// Yozma ishlar o‘quv holatidan alohida saqlanadi. Qayta yuborish
+// bir xil javobni ikkinchi marta yozmaydi.
+async function writtenAnswers(sql,user,subject,body){
+  const {entry,before}=body;
+  if(entry!==undefined){
+    if(!object(entry)||typeof entry.id!=='string'||!/^(q(?:[1-9]\d?|1\d\d|200)|c(?:[1-9]\d?|100))$/.test(entry.id)||
+       typeof entry.uid!=='string'||!/^[a-f0-9]{32}$/.test(entry.uid)||
+       typeof entry.text!=='string'||!entry.text.trim()||entry.text.length>12000||entry.text.includes('\0')||
+       !natural(entry.time)||entry.time<1||entry.time>Date.now()+86400000)return err(400);
+  }else if(before!==undefined&&(!natural(before)||!before))return err(400);
+  await sql(`CREATE TABLE IF NOT EXISTS written_answers (
+    seq INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id TEXT NOT NULL REFERENCES users(id),
+    subject TEXT NOT NULL REFERENCES subjects(id),
+    uid TEXT NOT NULL, question TEXT NOT NULL, answer TEXT NOT NULL, written INTEGER NOT NULL,
+    UNIQUE(user_id,subject,uid)
+  )`).run();
+  if(entry){
+    const {uid,id,text,time}=entry;
+    const res=await sql(`INSERT INTO written_answers(user_id,subject,uid,question,answer,written)
+      VALUES(?,?,?,?,?,?) ON CONFLICT(user_id,subject,uid) DO NOTHING`,user,subject,uid,id,text,time).run();
+    if(!res.meta.changes){
+      const row=await sql('SELECT question,answer,written FROM written_answers WHERE user_id=? AND subject=? AND uid=?',user,subject,uid).first();
+      if(row?.question!==id||row.answer!==text||row.written!==time)return err(409);
+    }
+    return reply({uid});
+  }
+  await sql('CREATE INDEX IF NOT EXISTS written_history ON written_answers(user_id,subject,seq)').run();
+  const {results}=await sql(`SELECT seq,uid,question AS id,answer AS text,written AS time FROM written_answers
+    WHERE user_id=? AND subject=? AND seq<? ORDER BY seq DESC LIMIT 25`,user,subject,before??Number.MAX_SAFE_INTEGER).all();
+  return reply({entries:results,before:results.length===25?results.at(-1).seq:null});
+}
+
 async function handle(req,env,authenticate){
   const url=new URL(req.url), path=url.pathname;
   if(req.headers.has('Origin')&&req.headers.get('Origin')!==url.origin) return err(403);
   if(req.method!=='POST'||req.headers.get('Content-Type')?.split(';')[0]!=='application/json') return err(405);
   if(!env.DB||!env.BOT_ID) return err(503);
-  const max=path==='/api/progress'?524288:20000;
+  const max=path==='/api/progress'?524288:path==='/api/writing'?80000:20000;
   if(Number(req.headers.get('Content-Length'))>max) return err(413);
   let body;
   try {
@@ -108,6 +141,7 @@ async function handle(req,env,authenticate){
   const session=await sql('SELECT user_id FROM sessions WHERE digest=? AND expires>?',await digest(auth.slice(7)),now()).first();
   if(!session)return err(401);
   const id=session.user_id, rev=body.revision;
+  if(path==='/api/writing')return writtenAnswers(sql,id,subject,body);
   if(!natural(rev))return err(400);
   if(path==='/api/profile'){
     const profile=cleanProfile(body.profile);

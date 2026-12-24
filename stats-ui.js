@@ -459,6 +459,15 @@ export function createStatsUI({ engine, getState, actions, icon }) {
       : activeTab === 'game' ? renderGame(data)
       : activeTab === 'activity' ? renderActivity(data)
       : renderOverview(data);
+    if(activeTab==='overview'){
+      const study=getState().study;
+      const scores=Object.values(study?.scores||{}).filter(x=>x?.r>=1&&x.r<=5);
+      const strong=scores.filter(x=>x.r>=4).length;
+      const last=study?.lastExam?.sum;
+      panel.insertAdjacentHTML('beforeend',`<section class="stCard"><h3>Sessiya · mashqlar</h3>
+        <p>${scores.length} / 200 ta savol baholandi. ${strong} tasi yaxshi yoki mukammal, ${scores.length-strong} tasi takrorlashga belgilangan.</p>
+        ${Number.isInteger(study?.ticketScore)?'<p>Oxirgi bilet · '+study.ticketScore+' / 100</p>':Number.isInteger(last)?'<p>Avvalgi yozma bilet · '+last+' / 20</p>':''}</section>`);
+    }
 
     panel.querySelectorAll('[data-switch-tab]').forEach(b => {
       b.onclick = () => { activeTab = b.dataset.switchTab; render(); root.querySelector('.stScroll').scrollTop = 0; };

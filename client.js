@@ -31,7 +31,7 @@ function telegram(){
 }
 
 function hasWork(v){
-  return !!(v?.log?.length||v?.missed?.length||v?.termBest||
+  return !!(Object.keys(v?.study?.scores||{}).length||v?.study?.lesson||v?.study?.paper||v?.study?.date||v?.log?.length||v?.missed?.length||v?.termBest||
     Object.values(v?.sessions||{}).some(x=>Object.keys(x.picks||{}).length||x.done)||
     Object.values(v?.kazuslarV2?.work||v?.kazuslarV1?.work||{}).some(x=>x?.found?.length||x?.wrong?.length||x?.done));
 }
@@ -173,6 +173,7 @@ async function run(){
       onToggle(){adjustTgBack?.()}
     }
   });
+  const sessionApp=createSession({root:el('sessionView'),ctx,state,save,caseBank,writing:createWriting({ctx,api,local})});
   let activeTick=0;
   setInterval(()=>{
     if(document.hidden||dialog.open||statsUI.isOpen())return;
@@ -206,6 +207,7 @@ async function run(){
       <div><b>${summary.tests.unmastered}</b>Xatolar</div>
     </div>
     <button id="openStats" class="stStatsTrigger">${icon('chart')}Bilim statistikasi${icon('right')}</button>
+    <button id="openWriting" class="stStatsTrigger">${icon('book')}Avvalgi yozma javoblar${icon('right')}</button>
     <button id="resumeWork" class="primary wide">${resume}${icon('right')}</button>
     <button id="viewResults" class="border wide">Natijalar tarixi</button>
     ${sync.conflict()?'<div class="choiceBox"><p>Qaysi nusxa bilan davom etasiz? Qurilmani tanlasangiz, bulutdagi oldingi natija almashtiriladi.</p><button class="border wide" id="cloudCopy">Bulutdan olish</button><button class="border wide" id="ownCopy">Shu qurilmadagini saqlash</button></div>':''}
@@ -226,6 +228,7 @@ async function run(){
     }
     refresh();
     el('openStats').onclick=()=>{dialog.close();statsUI.open('overview')};
+    el('openWriting').onclick=()=>{dialog.close();page('sessionTab');sessionApp.history()};
     el('resumeWork').onclick=()=>{dialog.close();page(inCase?'kazus':'tests')};
     el('viewResults').onclick=()=>{dialog.close();el('historyBtn').click()};
     if(el('cloudCopy')){
@@ -260,7 +263,7 @@ async function run(){
     if(back&&tg.isVersionAtLeast?.('6.1')){
       const adjust=()=>statsUI.isOpen()||dialog.open||el('quiz').hidden||practice?back.show():back.hide();
       adjustTgBack=adjust;
-      back.onClick(()=>{if(dialog.open)dialog.close();else if(statsUI.isOpen())statsUI.close();else page('tests');adjust()});
+      back.onClick(()=>{if(dialog.open)dialog.close();else if(statsUI.isOpen())statsUI.close();else if(!sessionApp.back())page('tests');adjust()});
       document.addEventListener('click',()=>queueMicrotask(adjust));
       dialog.addEventListener('close',adjust);adjust();
     }

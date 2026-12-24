@@ -8,7 +8,26 @@ function replace(find,by){
 }
 const stripExports=src=>src.replace(/^export\s+/gm,'');
 replace('initial-scale=1','initial-scale=1, viewport-fit=cover');
-replace('</style>',read('ui.css')+'\n'+read('stats.css')+'</style>');
+replace('</style>',read('ui.css')+'\n'+read('stats.css')+'\n'+read('sessiya.css')+'</style>');
+const theory=JSON.parse(read('theory.json'));
+const [gaps,prof,reasoning]=['gaps','prof','reasoning'].map(n=>JSON.parse(read(n+'.json')));
+assert.equal(theory.length,200);
+for(const set of [gaps,prof,reasoning])assert.equal(set.length,200);
+theory.forEach((q,i)=>{
+ assert(q.id===i+1&&q.answer&&q.summary&&q.plan.length&&q.keywords.length);
+ q.gaps=gaps[i].slice().sort((a,b)=>a.start-b.start);
+ q.tests=[...prof[i],...reasoning[i]];
+ assert(q.gaps.length>=3&&q.gaps.length<=7&&prof[i].length===3&&reasoning[i].length===2);
+ for(const [j,x] of q.gaps.entries()){
+   assert(x.start>=(q.gaps[j-1]?.end||0)&&q.answer.slice(x.start,x.end)===x.options[0],'Bo‘shliq '+q.id);
+   assert.equal(x.options.length,4);
+ }
+ for(const [j,x] of q.tests.entries()){
+   assert(x.prompt?.trim()&&(j<3?x.options.length===4:j===3?x.options.length>=3:x.options.length===2),'Test '+q.id);
+ }
+ for(const x of [...q.gaps,...q.tests])assert(x.options.every(o=>o.trim())&&x.why?.trim()&&new Set(x.options).size===x.options.length,'Variant '+q.id);
+});
+replace("if(key==='tests')select(state.active);","if(key==='sessionTab')sessionApp.home();if(key==='tests')select(state.active);");
 replace('<header>',`<body class="loading">
 <button id="loader">Mehnat huquqi · Yuklanmoqda…</button>
 <header>`);
@@ -37,7 +56,7 @@ replace("!document.hidden&&!s.done&&!dialog.open&&!el('quiz').hidden","!document
 const split=html.indexOf('state.sessions??=');
 assert(split>0);
 const original=html.slice(split,html.lastIndexOf('</script>'));
-const statsBundle=stripExports(read('stats.js'))+'\n'+stripExports(read('stats-ui.js'));
+const statsBundle=[stripExports(read('stats.js')),stripExports(read('stats-ui.js')),read('writing.js'),read('sessiya.js'),'const theoryBank='+JSON.stringify(theory).replaceAll('<','\\u003c')+';'].join('\n');
 const code=read('client.js').replace('// STATS_MODULES',()=>statsBundle).replace('// ORIGINAL',()=>original);
 html=html.slice(0,split)+code+'\n</script></body></html>';
 new Function(html.split('<script>')[1].split('</script>')[0]);
