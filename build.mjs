@@ -8,6 +8,7 @@ function replace(find,by){
   html=html.replace(find,()=>by);
 }
 const stripExports=src=>src.replace(/^export\s+/gm,'');
+replace('<style>:root','<style>html:has(body.loading){background:#101a21}:root');
 replace('initial-scale=1','initial-scale=1, viewport-fit=cover');
 replace('</style>',read('ui.css')+'\n'+read('stats.css')+'\n'+read('sessiya.css')+'\n'+read('admin.css')+'</style>');
 replace('<main class="wrap">','<main class="wrap"><div id="noticeBar" role="status" hidden></div>');
@@ -41,7 +42,7 @@ theory.forEach((q,i)=>{
 });
 replace("if(key==='tests')select(state.active);","if(key==='sessionTab')sessionApp.home();if(key==='tests')select(state.active);");
 replace('<header>',`<body class="loading">
-<button id="loader">Mehnat huquqi · Yuklanmoqda…</button>
+<div id="loader" role="status" aria-label="Ilova yuklanmoqda">${read('loading-book.svg')}</div>
 <header>`);
 replace('</header>','</header><button id="syncAlert" hidden></button>');
 replace('id="historyBtn"','id="historyBtn" title="Natijalarim" aria-label="Natijalarim"');

@@ -1,5 +1,8 @@
 .loading>header,.loading>main{display:none}
-#loader{display:flex;min-height:80vh;gap:12px;width:100%;color:var(--green)}
+body.loading{background:#101a21}
+#loader{position:fixed;inset:0;display:grid;place-items:center;background:#101a21;color:#fff;z-index:999999}
+#loader svg{width:clamp(128px,38vmin,192px);height:auto;display:block}
+#loader button{color:#def9ef;background:#183f39;border:1px solid #4a907e;border-radius:14px;padding:16px;max-width:85vw}
 #loader[hidden],#syncAlert[hidden]{display:none}
 #profileBtn{position:relative;border:1px solid var(--line);background:var(--mint);color:var(--green)}
 #profileBtn:after{position:absolute;content:"";bottom:0;right:0;border-radius:50%;width:9px;height:9px;background:var(--muted);border:2px solid var(--white)}

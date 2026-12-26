@@ -395,6 +395,9 @@ async function run(){
 }
 run().catch(()=>{
   el('loader').hidden=false;
-  el('loader').textContent='Ilova ochilmadi. Qayta urinish uchun shu yerga bosing.';
-  el('loader').onclick=()=>location.reload();
+  el('loader').removeAttribute('aria-label');
+  const retry=document.createElement('button');
+  retry.textContent='Ilova ochilmadi. Qayta urinish uchun shu yerga bosing.';
+  retry.onclick=()=>location.reload();
+  el('loader').replaceChildren(retry);
 });

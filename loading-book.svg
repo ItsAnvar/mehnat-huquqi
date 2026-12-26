@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48" width="192" height="144" shape-rendering="crispEdges" aria-hidden="true">
+<defs>
+ <g id="lexLeaf">
+  <path fill="#351c1b" d="M1 8h3V6h7V4h21v40h-6v-2H3v-2H1z"/>
+  <path fill="#834127" d="M3 9h6V7h18v2h5v33h-4v-2H4V38H3z"/>
+  <path fill="#bb6532" d="M4 10h2v27h21v1h3v1H4z"/>
+  <path fill="#532918" d="M5 7h3V5h4V3h14v1h3v2h3v34h-3v-2h-4v-1H5z"/>
+  <path fill="#cb7832" d="M6 8h4V6h15v1h4v2h3v30h-2v-2h-4v-1H6z"/>
+  <path fill="#f6b858" d="M7 8h4V6h14v1h4v2h2v28h-2v-2h-5v-1H7z"/>
+  <path fill="#a85928" d="M7 32h4v-1h14v1h4v1h2v1h-3v-1h-3v-1H11v1H7z"/>
+  <path fill="#ffe29b" d="M7 7h3V5h3V4h12v1h3v2h2v2h1v24h-2v-2h-4v-1H12v1H7z"/>
+  <path fill="#fff1bd" d="M9 8h3V6h13v1h3v2H12v1H9zM8 12h1v15H8z"/>
+  <path fill="#f4c06e" d="M26 6h2v2h2v23h-2v-2h-2zM10 29h15v1H10z"/>
+  <path fill="#d99647" d="M29 9h2v23h-2z"/>
+  <path fill="#713718" d="M31 8h1v30h-1z"/>
+ </g>
+</defs>
+<use href="#lexLeaf"/><use href="#lexLeaf" transform="translate(64 0) scale(-1 1)"/>
+<path fill="#975224" d="M12 12h12v2H12zM12 17h5v2h-5zM19 17h7v2h-7zM12 21h13v2H12zM12 25h8v2h-8zM38 13h13v2H38zM38 17h8v2h-8zM48 17h4v2h-4zM39 21h13v2H39zM38 25h9v2h-9z"/>
+<path fill="#542426" d="M42 31h7v15h-2v-2h-1v-1h-1v1h-1v2h-2z"/>
+<path fill="#be4132" d="M43 31h5v13h-1v-2h-3v2h-1z"/>
+<path fill="#f67743" d="M43 32h1v9h-1z"/>
+<path fill="#db8843" d="M29 40h6v1h-6z"/>
+</svg>
