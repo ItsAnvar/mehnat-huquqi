@@ -41,5 +41,18 @@ header{padding-top:max(env(safe-area-inset-top),var(--tg-content-safe-area-inset
 }
 @media(max-width:370px){.tools{gap:4px}.brand{font-size:15px}.statsBox b{font-size:16px}.statsBox>div{font-size:11px}.brand span{width:28px;height:28px}}
 
-#hdFrame{position:fixed;inset:0;width:100%;height:100%;height:100dvh;z-index:99999;border:none;background:#041c35}body:has(#hdFrame){overflow:hidden}.hdLaunch{border-radius:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;padding:clamp(18px,4vw,34px);background:radial-gradient(ellipse at top right,#147481,transparent 68%),#092d50;color:white}.hdLaunch strong{font:700 28px Georgia,serif}.hdLaunch p{margin:8px 0 2px;color:#fff}.hdLaunch small{color:#b8e3eb}#hdStart{padding:14px 30px;background:#ffda84;color:#302306;font-weight:bold;border-radius:14px;border:0;cursor:pointer}#game>h2{margin:24px 0 14px}
-.hdOptions{display:grid;gap:12px;max-width:100%;min-width:0}.hdOptions>div,.hdOptions form,.hdOptions label{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.hdOptions label{justify-content:space-between}.hdOptions :is(button,input,select),.hdOptions #hdStart{padding:10px 12px;min-height:43px;font:600 14px inherit;border-radius:12px;border:1px solid #ffffff57;cursor:pointer}.hdOptions button{background:#ffffff18;color:white;flex:auto}.hdOptions input,.hdOptions select{background:#fff;color:#132739}.hdOptions input{width:135px;flex:1;min-width:120px}
+#hdFrame{position:fixed;inset:0;width:100%;height:100%;height:100dvh;z-index:99999;border:none;background:#041c35}body:has(#hdFrame){overflow:hidden}.hdLaunch{border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:20px;padding:clamp(16px,3vw,28px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px;box-shadow:var(--shadow)}
+.hdIntro{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:4px 14px}
+.hdIntro svg{grid-row:1/3;width:54px;height:54px;color:var(--green);background:var(--mint);border-radius:15px;padding:10px}
+.hdIntro strong{font-size:clamp(21px,3vw,26px);letter-spacing:-.6px}
+.hdIntro p{margin:0;color:var(--green);font-weight:600;font-size:14px}
+.hdIntro small{grid-column:1/-1;color:var(--muted);margin-top:9px;font-size:14px}
+.hdOptions{display:grid;gap:10px;max-width:100%;min-width:0;flex:0 1 380px}
+.hdOptions>div,.hdOptions form,.hdOptions label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0;padding:0}
+.hdOptions label{justify-content:space-between;color:var(--text);font-weight:600}
+.hdOptions :is(button,input,select){min-height:43px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--pale);color:var(--ink);font:inherit;font-weight:600;font-size:14px;cursor:pointer}
+.hdOptions button{flex:auto;color:var(--green);background:var(--mint);border-color:transparent}
+.hdOptions #hdStart{background:var(--green);color:var(--white)}
+.hdOptions input{flex:1;min-width:108px;width:120px;cursor:text}
+.hdOptions button:hover{filter:brightness(.94)}
+#game>h2{margin:24px 0 14px}

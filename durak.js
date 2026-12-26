@@ -9,7 +9,7 @@ const crest='<div class="art">'+[-26,26,0].map(n=>'<div class="back" style="--a:
 function toast(msg){clearTimeout(timer);$('#toast').textContent=msg;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,3000)}
 function show(text){$('#inside').innerHTML=text;if(!modal.open)modal.showModal()}
 $('#close').onclick=()=>modal.close();
-function rules(){show(`<h2>Qanday o‘ynaladi?</h2><p>Qizil — konstitutsiyaviy va ma’muriy huquq. Ko‘k — fuqarolik va notariat. Yashil — mehnat. Binafsha — jinoyat va jinoyat protsessi.</p><p>2–4 kishi 6 tadan karta oladi. Hujumda kartani bir marta bosing, o‘qib bo‘lgach yana bosing.</p><p>Himoyada qo‘lingizdagi kartalar sonicha javob varianti chiqadi. Faqat bitta javob to‘g‘ri. Har yangi savolda variantlar yangilanadi. Xato qilsangiz yoki 45 soniya tugasa, ochiq savolni olasiz.</p><p>Qo‘shimcha savolni avval hujumchi, keyin qolgan hujumchilar tashlashi mumkin. Stoldagi soha yoki kozir mos keladi. Bir raundda ko‘pi bilan 6 ta savol.</p><p>«Pas» uchun 20 soniya bor. 50/50 bir partiyada bir marta ikki variant qoldiradi. To‘g‘ri javob uchun 10 XP beriladi. XP faqat shu partiyada hisoblanadi.</p><p>Zaxira tugagach, kartasini birinchi tugatgan g‘olib. Oxirgi karta egasi — Durak.</p>`)}
+function rules(){show(`<h2>Qanday o‘ynaladi?</h2><p>Qizil — konstitutsiyaviy va ma’muriy huquq. Ko‘k — fuqarolik va notariat. Yashil — mehnat. Binafsha — jinoyat va jinoyat protsessi.</p><p>2–4 kishi 6 tadan karta oladi. Hujumda kartani bir marta bosing, o‘qib bo‘lgach yana bosing.</p><p>Himoyada har bir kartaga bittadan, ko‘pi bilan 6 ta variant chiqadi. Ortiqcha kartalar qo‘lingizda qoladi. Faqat bitta javob to‘g‘ri. Har yangi savolda variantlar yangilanadi. Xato qilsangiz yoki 45 soniya tugasa, ochiq savolni olasiz.</p><p>Qo‘shimcha savolni avval hujumchi, keyin qolgan hujumchilar tashlashi mumkin. Stoldagi soha yoki kozir mos keladi. Bir raundda ko‘pi bilan 6 ta savol.</p><p>«Pas» uchun 20 soniya bor. 50/50 bir partiyada bir marta ikki variant qoldiradi. To‘g‘ri javob uchun 10 XP beriladi. XP faqat shu partiyada hisoblanadi.</p><p>Zaxira tugagach, kartasini birinchi tugatgan g‘olib. Oxirgi karta egasi — Durak.</p>`)}
 
 const setup=new URLSearchParams(location.hash.slice(1)),mode=setup.get('mode');
 const start=()=>move('start',{size:Number(setup.get('size'))||2,private:mode==='private',code:setup.get('code')||''});
@@ -50,7 +50,7 @@ addEventListener('message',e=>{
  if(g&&g.phase===value.phase&&g.match===value.match&&g.rev===value.rev&&g.count===value.count)return;
  if(g?.log&&value.log?.[0]!==g.log[0]&&value.log?.length)toast(value.log[0]);
  if(modal.open&&(value.phase==='end'||g?.phase==='wait'))modal.close();
- g=value;selected=-1;draw()
+ updateTable(value,op)
 });
 function seat(i){
  const p=g.players[i];if(!p)return '<div class="seat">+ &nbsp; Ishtirokchi kutilmoqda…</div>';
@@ -84,10 +84,10 @@ function draw(){
   <button data-a="home" class="cta">O‘yinlarga qaytish</button></div>`;return;
  }
  const mine=g.turn===g.me,def=g.phase==='defend',extra=g.phase==='extra',last=g.table.at(-1);
- const message=mine?(def?'To‘g‘ri javobni tanlang':extra?'Savol qo‘shing yoki pas bering':'Hujum uchun savol tanlang'):esc(g.players[g.turn].name)+(def?' javob tanlayapti':extra?' savol qo‘shishi mumkin':' hujum qiladi');
+ const message=mine?(def?(p.count>6?'6 ta variant · '+(p.count-6)+' ta karta saqlanadi':'To‘g‘ri javobni tanlang'):extra?'Savol qo‘shing yoki pas bering':'Hujum uchun savol tanlang'):esc(g.players[g.turn].name)+(def?' javob tanlayapti':extra?' savol qo‘shishi mumkin':' hujum qiladi');
  const open=def?`<button data-a="focus" class="paper">${tag(last.suit)}${esc(last.question)}</button>`:
  extra?'<h2>Urildi!</h2><small>Yana savol tashlash mumkin</small>':'<h2>'+g.round+'-raund</h2><small>Hujum → '+esc(g.players[g.defend].name)+'</small>';
- const hand=g.hand,n=hand.length,w=Math.min(innerWidth,880),spread=Math.max(0,w*.84-115),step=n<2?0:Math.min(80,Math.max(34,spread/(n-1)));
+ const hand=g.hand,n=hand.length,w=Math.min(innerWidth,880),spread=Math.max(0,w*.84-115),step=n<2?0:Math.min(124,Math.max(Math.min(95,Math.max(64,w*.18)),spread/(n-1)));
  const position=$('.hand')?.scrollLeft||0;
  app.innerHTML=`<div class="board">
  <header><button data-a="leave" aria-label="Chiqish">←</button><strong>Huquqiy Durak</strong><span class="xp">✦ ${p.xp} XP</span><button data-a="rules">?</button></header>
@@ -98,26 +98,79 @@ function draw(){
  ${g.table.length?'<small>'+g.table.length+' / 6 savol</small>':''}</div>
  ${mine&&(def||extra)?'<button class="side" data-a="pass">'+(def?'Olaman':'Pas')+'</button>':''}</div>
  <div class="band"><strong>${message}</strong><small>${mine?'Kartani ko‘rish uchun bosing · Yana bossangiz yuriladi':'Raund '+g.round+' · '+esc(g.log[0].slice(0,65))}</small></div>
- <div class="hand"><div class="fan" style="min-width:${Math.max(0,n-1)*step+143}px">
+ <div class="hand"><div class="fan" style="min-width:${Math.max(0,n-1)*step+Math.min(190,Math.max(143,w*.34))}px">
  ${hand.map((x,k)=>{
  const d=k-(n-1)/2,t=n<2?0:2*d/(n-1);
  return `<button data-a="choose" data-k="${k}" class="paper ${mine&&!x.enabled?'locked':''}" style="--x:${d*step}px;--r:${t*9}deg;--y:${t*t*12}px">${tag(x.suit,true)}<span>${esc(x.text)}</span></button>`
  }).join('')}</div></div>
- <div class="me">${seat(g.me)}<strong>${n} ta</strong><button data-a="log" aria-label="Raund tarixi">☰</button><button data-a="help" ${g.help?'':'disabled'}>50/50</button></div>
+ <div class="me">${seat(g.me)}<strong>${p.count} ta</strong><button data-a="log" aria-label="Raund tarixi">☰</button><button data-a="help" ${g.help?'':'disabled'}>50/50</button></div>
  </div>`;
  $('.hand').scrollLeft=position;clock();
 }
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rect=node=>node?.getBoundingClientRect();
 function select(k){
- const c=g.hand[k];if(!c)return;
+ const c=g.hand[k];if(!c||pending?.op==='play')return;
  if(selected===k&&c.enabled)return move('play',{index:k});
- selected=k;$('.zoom')?.remove();
- document.querySelectorAll('.fan button').forEach((b,n)=>b.classList.toggle('selected',k===n));
- $('.board').insertAdjacentHTML('beforeend',`<div class="zoom"><div class="row"><strong style="color:${suits[c.suit][1]}">${suits[c.suit][0]} · ${k+1}</strong><button data-a="cancel">×</button></div>
- <p id="face">${esc(c.text)}</p><div class="row"><button data-a="prev" aria-label="Oldingi karta">‹</button>${c.enabled?'<button class="cta" data-a="play">'+(g.phase==='defend'?'Javob berish':'Stolga tashlash')+'</button>':g.turn===g.me?'Mos kelmaydi':'Navbatingizni kuting.'}<button data-a="next" aria-label="Keyingi karta">›</button></div></div>`);
+ const b=$('.fan [data-k="'+k+'"]');
+ const from=rect(b);
+ selected=k;$('.lift')?.remove();
+ document.querySelectorAll('.fan button').forEach((btn,i)=>btn.classList.toggle('selected',i===k));
+ const label=c.enabled?(g.phase==='defend'?'Javob berish':'Stolga tashlash'):g.turn===g.me?'Mos kelmaydi':'Navbatingizni kuting';
+ $('.board').insertAdjacentHTML('beforeend',`<div class="lift">
+ <button class="paper raised" data-a="${c.enabled?'play':'cancel'}">${tag(c.suit)}<span id="face">${esc(c.text)}</span><small>${label}</small></button>
+ <button data-a="cancel" aria-label="Kartani qaytarish" class="dismiss">×</button>
+ </div>`);
+ const box=$('.lift'),board=rect($('.board'));
+ box.style.left=Math.max(10,Math.min(board.width-box.offsetWidth-10,from.left+from.width/2-board.left-box.offsetWidth/2))+'px';
+ const to=rect(box);
+ if(!reduced())box.animate([{transform:'translate('+(from.left+from.width/2-to.left-to.width/2)+'px,'+(from.bottom-to.bottom)+'px) scale(.58) rotate('+b.style.getPropertyValue('--r')+')'},{transform:'none'}],{duration:210,easing:'cubic-bezier(.18,.85,.32,1)'});
+ $('.raised').focus({preventScroll:true});
+}
+function seatRect(i){
+ const offset=(i-g.me+g.players.length)%g.players.length;
+ return rect(offset?document.querySelectorAll('.foe .mini')[offset-1]:$('.hand'));
+}
+function fly(node,from,to,delay=0){
+ if(!node||!from||!to||reduced())return;
+ const copy=node.cloneNode(true);
+ copy.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));
+ copy.setAttribute('aria-hidden','true');copy.inert=true;
+ copy.removeAttribute('data-a');copy.classList.remove('raised');copy.classList.add('flight');
+ document.body.appendChild(copy);
+ const x=r=>r.left+r.width/2,y=r=>r.top+r.height/2;
+ const transform=(r,angle)=>'translate('+x(r)+'px,'+y(r)+'px) translate(-50%,-50%) rotate('+angle+'deg) scale('+Math.max(.22,Math.min(1,r.width/copy.offsetWidth,r.height/copy.offsetHeight))+')';
+ const motion=copy.animate([{transform:transform(from,-8)},{transform:transform(to,4)}],{duration:390,delay,fill:'both',easing:'cubic-bezier(.28,.7,.28,1)'});
+ motion.onfinish=motion.oncancel=()=>copy.remove();
+}
+function updateTable(next,op){
+ const prev=g,open=$('.center .paper'),raised=$('.raised'),stock=$('.stock .back');
+ const play=op==='play'&&raised&&prev?.turn===prev?.me;
+ const from=rect(raised),center=rect(open||$('.center')),deck=rect(stock);
+ const origin=prev?.players?seatRect(prev.turn):null;
+ g=next;selected=-1;draw();
+ if(!prev?.hand||!g.hand||reduced()||g.rev!==prev.rev+1||g.phase==='end')return;
+ const defending=prev.phase==='defend',won=defending&&g.players[prev.defend].xp>prev.players[prev.defend].xp;
+ const take=defending&&g.phase!=='defend'&&!won;
+ const attack=!defending&&g.phase==='defend';
+ if(play&&(attack||won||take))fly(raised,from,rect($('.center .paper'))||center);
+ else if(attack)fly($('.center .paper'),origin,rect($('.center .paper')));
+ if(attack){const target=$('.center .paper');target?.animate([{opacity:0},{opacity:1}],{duration:110,delay:300,fill:'backwards'})}
+ if(take){
+   const dest=prev.defend===g.me?$('.fan [data-k="'+prev.players[g.me].count+'"]'):null;
+   dest?.scrollIntoView({block:'nearest',inline:'nearest'});
+   fly(open,center,rect(dest)||seatRect(prev.defend),play?290:0);
+ }
+ if(prev.stock>g.stock){
+   const used=won&&prev.defend===g.me?1:0;
+   const count=g.players[g.me].count-prev.players[g.me].count+used-(take&&prev.defend===g.me?1:0);
+   for(let i=0;i<count;i++)fly(stock,deck,rect($('.fan [data-k="'+(g.hand.length-count+i)+'"]'))||seatRect(g.me),300+75*i);
+ }
 }
 app.onclick=async e=>{
  const b=e.target.closest('[data-a]');if(!b)return;
  const a=b.dataset.a,k=Number(b.dataset.k);
+ if(pending?.op==='play')return;
  if(a==='rules')return rules();
 
  if(a==='share')return send('hd-share',{body:{code:g.code}});
@@ -126,12 +179,8 @@ app.onclick=async e=>{
  if(a==='close')return closeGame();
  if(['home','cancelWait','leave'].includes(a)){selected=-1;return exit()}
  if(a==='choose')return select(k);
- if(a==='prev'||a==='next'){
-   if(g.hand.length>1){select((selected+(a==='prev'?-1:1)+g.hand.length)%g.hand.length);$('.selected')?.scrollIntoView({block:'nearest',inline:'nearest'})}
-   return;
- }
  if(a==='cancel'){selected=-1;draw();return}
- if(a==='play')return move(a,{index:selected});
+ if(a==='play')return select(selected);
  if(a==='pass'||a==='help')return move(a);
  if(a==='log')return show('<h2>Raund tarixi</h2>'+g.log.map(x=>'<p>'+esc(x)+'</p>').join(''));
  if(a==='focus'||a==='past'){

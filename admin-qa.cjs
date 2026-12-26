@@ -74,7 +74,7 @@ const DB={prepare(query){
  const trio=[],frames=[];
  for(const [i,width] of [320,390,768].entries()){
    const p=await device(String(850+i),width);
-   trio.push(p);await p.click('#play');await p.selectOption('#hdSize','3');await p.click('#hdStart');
+   trio.push(p);await p.click('#play');if(i===0)await p.locator('.hdLaunch').screenshot({path:'hd-entry.png'});await p.selectOption('#hdSize','3');await p.click('#hdStart');
    const f=p.frameLocator('#hdFrame');frames.push(f);
    if(i===0){
      await f.locator('[data-a=cancelWait]').click();
@@ -90,12 +90,16 @@ const DB={prepare(query){
  const index=0;
  await attacker.locator('.fan button').nth(index).evaluate(b=>b.click());
  assert.equal(await attacker.locator('[data-a=flip]').count(),0);
+ await attacker.locator('.raised').waitFor();
+ assert(await attacker.locator('#face').evaluate(n=>n.scrollHeight<=n.clientHeight+1));
  await attacker.locator('[data-a=play]').click();
+ await attacker.locator('.flight').first().waitFor({state:'attached',timeout:2500});
  await Promise.all(frames.map(f=>f.locator('[data-a=focus]').waitFor()));
  const defender=await current();assert.equal(await defender.locator('.fan button').count(),6);await defender.locator('[data-a=help]').click();
  await defender.locator('.fan .locked').first().waitFor();
  await trio[0].screenshot({path:'durak-test.png'});
  await defender.locator('[data-a=pass]').click();
+ await defender.locator('.flight').first().waitFor({state:'attached',timeout:2500});
  await Promise.all(frames.map(f=>f.locator('[data-a=focus]').waitFor({state:'detached'})));
  trio[0].once('dialog',d=>d.accept());await frames[0].locator('[data-a=leave]').click();
  await frames[1].locator('[data-a=home]').click();
@@ -108,7 +112,9 @@ const DB={prepare(query){
    group.push(p.frameLocator('#hdFrame'));
  }
  await Promise.all(group.map(f=>f.locator('.foes.n4').waitFor()));
- await group[0].locator('.board').screenshot({path:'durak-four.png'});
+ await group[0].locator('.fan button').first().click();
+ await group[0].locator('.raised').waitFor();
+ await group[0].locator('.board').screenshot({path:'durak-four.png',animations:'disabled'});
  console.log('Durak · yopiq to‘rt kishilik stol OK');
  assert.deepEqual(errors,[]);console.log('Admin panel, mobil kirish, murojaat, xabar, veb-kod va chiqish OK');
  }finally{await browser.close();sql.close()}

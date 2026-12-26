@@ -13,7 +13,7 @@ replace('</style>',read('ui.css')+'\n'+read('stats.css')+'\n'+read('sessiya.css'
 replace('<main class="wrap">','<main class="wrap"><div id="noticeBar" role="status" hidden></div>');
 replace('<footer>','<button id="reportLink">Xatolik haqida xabar berish</button><footer>');
 replace('<section id="game" class="card" hidden aria-label="Atamalar bellashuvi"></section>',`<section id="game" hidden aria-label="O‘yinlar">
-<div class="hdLaunch"><div><strong>Huquqiy Durak</strong><p>2–4 o‘yinchi · 36 karta</p><small>Himoyada variantlardan to‘g‘ri javobni toping.</small></div>
+<div class="hdLaunch"><div class="hdIntro"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="6" width="18" height="24" rx="3" transform="rotate(-15 14 18)"/><g transform="rotate(10 22 18)"><rect x="13" y="5" width="18" height="25" rx="3" fill="var(--mint)"/><path d="M22 11v12m-4 0h8m-10-9h12m-10 0-2 5h4zm8 0-2 5h4z"/></g></svg><strong>Huquqiy Durak</strong><p>2–4 o‘yinchi · 36 karta</p><small>Himoyada variantlardan to‘g‘ri javobni toping.</small></div>
 <div class="hdOptions"><label>O‘yinchilar soni <select id="hdSize"><option value="2">2 kishi</option><option value="3">3 kishi</option><option value="4">4 kishi</option></select></label>
 <div><button id="hdStart">O‘ynash</button> <button id="hdInvite">Do‘stni taklif qilish</button></div>
 <form id="hdJoin"><input id="hdCode" placeholder="Taklif kodi" aria-label="Taklif kodi" required maxlength="12" autocapitalize="characters"><button>Kod bilan kirish</button></form></div></div>

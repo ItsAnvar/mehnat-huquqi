@@ -44,10 +44,9 @@ function ask(g,id,now){
  valid(p.hand.includes(id)&&legal(g,id)&&g.table.length<6);
  p.hand.splice(p.hand.indexOf(id),1);g.table.push({id,from:g.turn});
  const h=g.players[g.defend].hand;
- const group=g.deck.filter(n=>card(n).suit===target.suit);
- const pool=new Set([...shuffle([...h.filter(n=>card(n).suit===target.suit),...group]),...shuffle(h),...shuffle(g.deck),...shuffle(cards.map(c=>c.id))]);
- pool.delete(id);
- g.choices=shuffle([id,...Array.from(pool).slice(0,h.length-1)]);
+ // Only the answer slots are capped. Other cards remain in the player's hand.
+ const count=Math.min(6,h.length);
+ g.choices=shuffle([id,...shuffle(target.distractors).slice(0,count-1)]);
  g.disabled=[];
  delete g.pair;
  phase(g,'defend',g.defend,now);
@@ -89,6 +88,8 @@ function pass(g,now){
  valid(g.phase==='attack');note(g,'Yurish vaqti tugadi.');begin(g,g.defend,now);
 }
 // Keep the displayed answers for a defence already underway during deployment.
+// Older tables may still contain numeric card IDs for all choices.
+function optionText(choice){return typeof choice==='string'?choice:card(choice).answer}
 function options(g){return g.choices??g.players[g.defend].hand.map(id=>g.pair[id])}
 export function act(g,u,cmd,now=Date.now()){
  const i=g.players.findIndex(p=>p.uid===u.id);
@@ -108,7 +109,7 @@ export function act(g,u,cmd,now=Date.now()){
  if(cmd.op==='play'){
    valid(Number.isInteger(cmd.index)&&cmd.index>=0&&cmd.index<p.hand.length);
    if(g.phase==='defend'){
-     valid(!g.disabled.includes(cmd.index));
+     valid(cmd.index<options(g).length&&!g.disabled.includes(cmd.index));
      const last=g.table.at(-1),ok=options(g)[cmd.index]===last.id;
      if(ok){
        last.closed=true;g.choices=[];g.out.push(p.hand.splice(cmd.index,1)[0]);if(!p.hand.length)g.empty.push(i);
@@ -123,7 +124,7 @@ export function act(g,u,cmd,now=Date.now()){
    }
  }else if(cmd.op==='help'){
    valid(g.phase==='defend'&&p.help&&p.hand.length>2);
-   p.help=false;g.disabled=shuffle(p.hand.map((_,j)=>j).filter(j=>options(g)[j]!==g.table.at(-1).id)).slice(1);
+   p.help=false;g.disabled=shuffle(options(g).map((_,j)=>j).filter(j=>options(g)[j]!==g.table.at(-1).id)).slice(1);
  }else if(cmd.op==='pass'){valid(g.phase==='defend'||g.phase==='extra');pass(g,now)}
  else valid(false);
  g.rev++;return true;
@@ -136,6 +137,6 @@ export function view(g,u,now=Date.now()){
    players:g.players.map(p=>({name:p.name,count:p.hand.length,xp:p.xp})),
    table:g.table.map(({id,closed,from})=>({suit:card(id).suit,question:card(id).question,source:closed?card(id).source:null,answer:closed?card(id).answer:null,from})),
    help:answering&&self.help&&self.hand.length>2,
-   hand:self.hand.map((id,j)=>({suit:answering?card(g.table.at(-1).id).suit:card(id).suit,
-     text:answering?card(options(g)[j]).answer:card(id).question,enabled:moving&&(answering?!g.disabled.includes(j):legal(g,id))}))};
+   hand:(answering?self.hand.slice(0,options(g).length):self.hand).map((id,j)=>({suit:answering?card(g.table.at(-1).id).suit:card(id).suit,
+     text:answering?optionText(options(g)[j]):card(id).question,enabled:moving&&(answering?!g.disabled.includes(j):legal(g,id))}))};
 }
