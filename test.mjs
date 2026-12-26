@@ -236,3 +236,40 @@ for(const [item,patch] of Object.entries({s1:{summary:'Sinov'},c1:{'links.0.rule
  assert.equal((await cms({...edit,item,patch,stage:'live'})).revision,1,item);
 }
 console.log('CMS ruxsatlari, qoralama, nashr, yashirish, versiyalar va tiklash tekshirildi.');
+
+{
+ const cards=(await import('./durak-cards.mjs')).default;
+ const players=await Promise.all([931,932,933,934,935,936].map(async id=>(await panel('login',{initData:await signed(id)})).token));
+ const game=(i,op,b={})=>panel('durak',{op,...b},players[i]);
+ assert.equal((await panel('durak',{op:'start'})).status,401);
+ assert.equal((await game(0,'start')).count,1);
+ assert.equal((await game(0,'start')).count,1);
+ assert.equal((await game(0,'cancel')).phase,'idle');
+ assert.equal((await game(0,'poll')).phase,'idle');
+ for(let i=0;i<6;i++)await game(i,'start');
+ const seats=await Promise.all(players.map((_,i)=>game(i,'poll')));
+ assert.equal(new Set(seats.map(s=>s.match)).size,2);
+ const {match,rev,turn}=seats[0];
+ assert.equal(seats[0].phase,'attack');
+ const state=()=>JSON.parse(sql.prepare('SELECT state FROM hd_rooms WHERE room=?').get(match).state);
+ const initial=state(),all=[...initial.deck,...initial.players.flatMap(p=>p.hand)];
+ assert.equal(new Set(all).size,36);
+ for(const suit of ['green','blue','red','purple'])assert.equal(all.filter(id=>cards.find(c=>c.id===id).suit===suit).length,9);
+ assert(seats.every(s=>s.hand.length===6&&s.players.every(p=>!p.uid&&!p.hand)));
+ const play={match,rev,index:0};
+ assert.equal((await game(3,'play',play)).status,409);
+ assert.equal((await game((turn+1)%3,'play',play)).status,409);
+ const v=await game(turn,'play',play);
+ assert.equal(v.phase,'defend');assert.equal(v.table[0].answer,null);
+ assert.equal((await game(turn,'play',play)).status,409);
+ const h=await game(v.turn,'help',{match,rev:v.rev});
+ assert.equal(h.hand.filter(c=>c.enabled).length,2);
+ const d=state(),index=d.choices.indexOf(d.table[0].id);
+ const after=await game(v.turn,'play',{match,rev:h.rev,index});
+ assert.equal(after.players[v.turn].xp,10);
+ assert.equal((await game(0,'leave',{match,rev:after.rev})).phase,'idle');
+ assert.equal((await game(1,'poll')).phase,'end');
+ assert.equal((await game(1,'finish',{match})).phase,'idle');
+ assert.equal((await game(3,'poll')).phase,'attack');
+ console.log('Durak · ikki stol, navbat, maxfiy qo‘l, ranglar, yurish va chiqish OK');
+}

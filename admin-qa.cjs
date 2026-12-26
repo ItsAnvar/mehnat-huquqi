@@ -8,7 +8,7 @@ const DB={prepare(query){
  }}}
 },batch(q){return q.map(x=>x.execute())}};
 (async()=>{
- const worker=(await import('./worker.mjs')).makeWorker(async id=>({id,name:id==='801'?'Dilnoza Aliyeva':'Admin'}));
+ const worker=(await import('./worker.mjs')).makeWorker(async id=>({id,name:id==='801'?'Dilnoza Aliyeva':({'850':'Aziza','851':'Sardor','852':'Madina'})[id]||'Admin'}));
  const browser=await chromium.launch({channel:'chrome',headless:true});
  const errors=[];
  async function device(id,width){
@@ -71,6 +71,33 @@ const DB={prepare(query){
    await desk.setViewportSize({width,height:800});assert(await desk.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }
  await desk.click('[data-page=exit]');await desk.waitForSelector('.mgLogin');
+ const trio=[],frames=[];
+ for(const [i,width] of [320,390,768].entries()){
+   const p=await device(String(850+i),width);
+   trio.push(p);await p.click('#play');await p.click('#hdStart');
+   const f=p.frameLocator('#hdFrame');frames.push(f);
+   if(i===0){
+     await f.locator('[data-a=cancelWait]').click();
+     await p.waitForSelector('#hdFrame',{state:'detached'});
+     await p.click('#hdStart');
+   }
+   if(i<2)await f.getByText((i+1)+' / 3 o‘yinchi').waitFor();
+ }
+ await Promise.all(frames.map(f=>f.locator('.board').waitFor()));
+ const current=async()=>frames[(await Promise.all(frames.map(f=>f.locator('.me .active').count()))).indexOf(1)];
+ for(const f of frames)assert.equal(await f.locator('.fan button').count(),6);
+ const attacker=await current();
+ await attacker.locator('.fan button').last().click();
+ await attacker.locator('[data-a=play]').click();
+ await Promise.all(frames.map(f=>f.locator('[data-a=focus]').waitFor()));
+ const defender=await current();await defender.locator('[data-a=help]').click();
+ await defender.locator('.fan .locked').first().waitFor();
+ await trio[0].screenshot({path:'durak-test.png'});
+ await defender.locator('[data-a=pass]').click();
+ await Promise.all(frames.map(f=>f.locator('[data-a=focus]').waitFor({state:'detached'})));
+ trio[0].once('dialog',d=>d.accept());await frames[0].locator('[data-a=leave]').click();
+ await frames[1].locator('[data-a=home]').click();
+ console.log('Durak · uch mobil oyna OK');
  assert.deepEqual(errors,[]);console.log('Admin panel, mobil kirish, murojaat, xabar, veb-kod va chiqish OK');
  }finally{await browser.close();sql.close()}
 })()

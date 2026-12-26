@@ -160,6 +160,37 @@ async function run(){
   await loadPublished(state);
   let statsEngine=null,statsUI=null,adjustTgBack=null;
   // ORIGINAL
+
+  let hdFrame=null;
+  const hdKey='lexora.durak.'+ctx.login?.user.id;
+  function openTable(resume=false){
+    if(!ctx.login)return popup('Huquqiy Durak','<p>Uch kishi bilan o‘ynash uchun Telegram bot menyusidan ilovani oching.</p><a href="https://t.me/nuu_legal_help_bot" target="_blank" rel="noopener">Telegramda ochish</a>');
+    if(hdFrame)return;
+    hdFrame=document.createElement('iframe');
+    hdFrame.id='hdFrame';hdFrame.title='Huquqiy Durak';
+    hdFrame.src='/durak.html'+(resume?'#resume':'');
+    document.body.append(hdFrame);
+    try{sessionStorage.setItem(hdKey,'1')}catch{}
+    adjustTgBack?.();
+  }
+  el('hdStart').onclick=()=>openTable();
+  window.addEventListener('message',async event=>{
+    const frame=hdFrame;
+    if(!frame||event.source!==frame.contentWindow||event.origin!==location.origin)return;
+    const {type,id,body}=event.data||{};
+    if(type==='hd-close'){
+      frame.remove();hdFrame=null;
+      try{sessionStorage.removeItem(hdKey)}catch{}
+      adjustTgBack?.();el('hdStart').focus();return
+    }
+    if(type!=='hd-request'||!Number.isInteger(id))return;
+    const result={type:'hd-result',id};
+    try{result.value=await api('durak',body,ctx.login.token)}
+    catch(e){result.error=e.status||503}
+    if(hdFrame===frame)frame.contentWindow.postMessage(result,location.origin);
+  });
+  if(ctx.login){try{if(sessionStorage.getItem(hdKey)){page('play');openTable(true)}}catch{}}
+
   statsEngine=createStatsEngine({subject:'mehnat',topics,questions,caseBank,terms});
   statsUI=createStatsUI({
     engine:statsEngine,
@@ -177,7 +208,7 @@ async function run(){
   const sessionApp=createSession({root:el('sessionView'),ctx,state,save,caseBank,writing:createWriting({ctx,api,local})});
   let activeTick=0;
   setInterval(()=>{
-    if(document.hidden||dialog.open||statsUI.isOpen())return;
+    if(hdFrame||document.hidden||dialog.open||statsUI.isOpen())return;
     let kind='';
     if(!el('quiz').hidden&&!s?.done)kind='test';
     else if(!el('caseLab').hidden)kind='case';
@@ -329,9 +360,9 @@ async function run(){
     tg.ready();tg.expand();
     const back=tg.BackButton;
     if(back&&tg.isVersionAtLeast?.('6.1')){
-      const adjust=()=>statsUI.isOpen()||dialog.open||el('quiz').hidden||practice?back.show():back.hide();
+      const adjust=()=>hdFrame||statsUI.isOpen()||dialog.open||el('quiz').hidden||practice?back.show():back.hide();
       adjustTgBack=adjust;
-      back.onClick(()=>{if(dialog.open)dialog.close();else if(statsUI.isOpen())statsUI.close();else if(!sessionApp.back())page('tests');adjust()});
+      back.onClick(()=>{if(hdFrame)return hdFrame.contentWindow.postMessage({type:'hd-back'},location.origin);if(dialog.open)dialog.close();else if(statsUI.isOpen())statsUI.close();else if(!sessionApp.back())page('tests');adjust()});
       document.addEventListener('click',()=>queueMicrotask(adjust));
       dialog.addEventListener('close',adjust);adjust();
     }

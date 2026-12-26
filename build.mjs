@@ -12,6 +12,11 @@ replace('initial-scale=1','initial-scale=1, viewport-fit=cover');
 replace('</style>',read('ui.css')+'\n'+read('stats.css')+'\n'+read('sessiya.css')+'\n'+read('admin.css')+'</style>');
 replace('<main class="wrap">','<main class="wrap"><div id="noticeBar" role="status" hidden></div>');
 replace('<footer>','<button id="reportLink">Xatolik haqida xabar berish</button><footer>');
+replace('<section id="game" class="card" hidden aria-label="Atamalar bellashuvi"></section>',`<section id="game" hidden aria-label="O‘yinlar">
+<div class="hdLaunch"><div><strong>Huquqiy Durak</strong><p>3 o‘yinchi · 4 soha · 36 karta</p><small>Raqiblar avtomatik topiladi.</small></div><button id="hdStart">O‘ynash</button></div>
+<h2>Atamalar bellashuvi</h2><div class="card" id="termBoard"></div></section>`);
+replace("const board=el('game');","const board=el('termBoard');");
+replace("play:['Atamalar bellashuvi','Avval ta’rifni tanlang, keyin atamani vaziyatdan toping.',icon('book')+terms.length+' ta atama <b></b>'+icon('pad')+'2 bosqich']", "play:['O‘yinlar','Stolda bellashing yoki atamalarni mustaqil takrorlang.',icon('pad')+'2 ta o‘yin']");
 const theory=JSON.parse(read('theory.json'));
 const [gaps,prof,reasoning]=['gaps','prof','reasoning'].map(n=>JSON.parse(read(n+'.json')));
 assert.equal(theory.length,200);
@@ -76,7 +81,7 @@ html=html.slice(0,split)+code+'\n</script></body></html>';
 new Function(html.split('<script>')[1].split('</script>')[0]);
 fs.mkdirSync('dist',{recursive:true});
 fs.writeFileSync('dist/index.html',html);
-for(const file of ['admin.html','admin.css'])fs.writeFileSync('dist/'+file,read(file));
+for(const file of ['admin.html','admin.css','durak.html','durak.css','durak.js'])fs.writeFileSync('dist/'+file,read(file));
 fs.writeFileSync('dist/admin.js',cmsCode+'\n'+read('admin.js'));
 fs.writeFileSync('dist/_headers',`/admin*
   X-Frame-Options: DENY

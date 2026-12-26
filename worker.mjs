@@ -1,6 +1,7 @@
 // Telegram Mini Apps • https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 import {owner,manage} from './management.mjs';
 import {publications} from './cms.mjs';
+import {matchmaking} from './durak-match.mjs';
 const TG_KEY = 'e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d';
 const utf = new TextEncoder();
 const hex = bytes => Array.from(bytes, b => b.toString(16).padStart(2,'0')).join('');
@@ -152,6 +153,7 @@ async function handle(req,env,authenticate){
   }
   if(!session)return err(401);
   const id=session.user_id, rev=body.revision;
+  if(path==='/api/durak')return matchmaking({db,sql,id,body,reply,err});
   if(path==='/api/writing')return writtenAnswers(sql,id,subject,body);
   if(!natural(rev))return err(400);
   if(path==='/api/profile'){
