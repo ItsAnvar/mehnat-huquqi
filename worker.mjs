@@ -1,5 +1,6 @@
 // Telegram Mini Apps • https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 import {owner,manage} from './management.mjs';
+import {publications} from './cms.mjs';
 const TG_KEY = 'e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d';
 const utf = new TextEncoder();
 const hex = bytes => Array.from(bytes, b => b.toString(16).padStart(2,'0')).join('');
@@ -47,7 +48,7 @@ function cleanProfile(input){
 // Faqat mashq holati. Reyting ballari uchun bu qiymatlarga tayanilmaydi.
 function safeSnapshot(data){
   if(!object(data)||!object(data.sessions)||!Array.isArray(data.log)||data.log.length>50||
-     !Array.isArray(data.missed)||data.missed.length>200||!natural(data.active)||data.active>16) return false;
+     !Array.isArray(data.missed)||data.missed.length>1000||!natural(data.active)||data.active>16) return false;
   const stack=[[data,0]];
   while(stack.length){
     const [v,d]=stack.pop();
@@ -103,7 +104,7 @@ async function handle(req,env,authenticate){
   if(req.headers.has('Origin')&&req.headers.get('Origin')!==url.origin) return err(403);
   if(req.method!=='POST'||req.headers.get('Content-Type')?.split(';')[0]!=='application/json') return err(405);
   if(!env.DB||!env.BOT_ID) return err(503);
-  const max=path==='/api/progress'?524288:path==='/api/writing'?80000:20000;
+  const max=path==='/api/progress'?524288:path==='/api/admin/cms'?160000:path==='/api/writing'?80000:20000;
   if(Number(req.headers.get('Content-Length'))>max) return err(413);
   let body;
   try {
@@ -123,6 +124,7 @@ async function handle(req,env,authenticate){
   const read=(id,subject)=>sql('SELECT data,revision,updated FROM progress WHERE user_id=? AND subject=?',id,subject);
   const subject=body.subject;
   if(subject!=='mehnat') return err(404);
+  if(path==='/api/materials')return publications({db,sql,body,reply});
   if(path==='/api/login'){
     const user=await authenticate(body.initData,env.BOT_ID);
     if(!user) return err(401);

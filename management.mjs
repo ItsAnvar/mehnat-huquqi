@@ -61,6 +61,7 @@ export async function manage({path,env,db,sql,body,session,hash,digest,reply,err
    return reply({items:(await sql('SELECT id,area,ref,reason,note,created,status FROM reports WHERE uid=? ORDER BY id DESC LIMIT 30',id).all()).results});
  }
  if(!isAdmin||!await owner(id,env,digest))return err(403);
+ if(path==='/api/admin/cms')return cmsAdmin({env,db,sql,body,reply,err,now});
  if(path==='/api/admin/code')return session?reply({code:await newKey(id,'code',120)}):err(403);
  if(path==='/api/admin/logout'){
    await sql('DELETE FROM access_panel WHERE hash=?',hash).run();return reply({ok:true});
@@ -101,7 +102,7 @@ export async function manage({path,env,db,sql,body,session,hash,digest,reply,err
    sql('SELECT message,revision FROM bulletin WHERE id=1'),
    sql(`SELECT CAST(j.key AS INTEGER)+1 AS n, count(*) AS total, sum(json_extract(j.value,'$[0]')=1) AS wrong
     FROM progress p,json_each(p.data,'$.statV1.q') j WHERE p.subject='mehnat' AND j.type='array'
-    AND CAST(j.key AS INTEGER) BETWEEN 0 AND 199 AND json_extract(j.value,'$[0]') IN (1,2)
+    AND CAST(j.key AS INTEGER) BETWEEN 0 AND 999 AND json_extract(j.value,'$[0]') IN (1,2)
     GROUP BY j.key HAVING wrong>0 ORDER BY wrong DESC, total LIMIT 10`),
    sql(`SELECT CAST(c.key AS INTEGER) AS n,count(*) AS total,sum(json_extract(a.value,'$[0]')<>0) AS wrong
      FROM progress p,json_each(p.data,'$.kazuslarV2.work') c,json_each(c.value,'$.answers') a
@@ -113,3 +114,4 @@ export async function manage({path,env,db,sql,body,session,hash,digest,reply,err
  return reply({total:users[0].total,...active[0],days,sections,top,pendingNames:pending[0].n,returning:returning[0].n,open:open[0].n,notice:notice[0]||null,tests,cases,day});
 }
 
+import {cmsAdmin} from './cms.mjs';

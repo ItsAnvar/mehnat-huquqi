@@ -157,6 +157,7 @@ function startSync(ctx){
 async function run(){
   const ctx=await account(),sync=startSync(ctx);
   const state=ctx.initial;
+  await loadPublished(state);
   let statsEngine=null,statsUI=null,adjustTgBack=null;
   // ORIGINAL
   statsEngine=createStatsEngine({subject:'mehnat',topics,questions,caseBank,terms});

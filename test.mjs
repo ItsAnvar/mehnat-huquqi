@@ -161,7 +161,8 @@ console.log('To‘liq sinov so‘rovi:',bytes,'bayt');
 // Admin routes use verified identity. Browser credentials have no access to learning records.
 async function panel(path,body={},token='',ADMIN_ID='901'){
  const req=new Request('https://test.local/api/'+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:token?'Bearer '+token:''},body:JSON.stringify({subject:'mehnat',...body})});
- const resp=await worker.fetch(req,{BOT_ID:bot,DB,ADMIN_ID});return {status:resp.status,...await resp.json()};
+ const ASSETS={fetch:async url=>Response.json(JSON.parse(fs.readFileSync('dist'+new URL(url).pathname)))};
+ const resp=await worker.fetch(req,{BOT_ID:bot,DB,ADMIN_ID,ASSETS});return {status:resp.status,...await resp.json()};
 }
 const admin=await panel('login',{initData:await signed(901)}),student=await panel('login',{initData:await signed(902)});
 assert(admin.admin&&!student.admin);
@@ -212,3 +213,26 @@ const exp=await panel('admin/code',{},admin.token);
 sql.exec('UPDATE access_panel SET expires=0');
 assert.equal((await panel('admin/exchange',{code:exp.code})).status,401);
 console.log('Admin, bir martalik kod, murojaatlar, e’lon, faollik va ruxsatlar tekshirildi.');
+const cms=(body,token=admin.token)=>panel('admin/cms',body,token);
+const edit={op:'write',item:'t1',revision:0,stage:'draft',patch:{q:'Qoralama savol?'}};
+const liveItems=async()=>(await panel('materials',{})).items;
+assert.equal((await cms(edit,student.token)).status,403);
+assert.equal((await cms(edit,'')).status,401);
+assert.equal((await cms({...edit,patch:{q:'<script>'}})).status,400);
+assert.equal((await cms({...edit,patch:{'__proto__.q':'test'}})).status,400);
+assert.equal((await cms(edit)).revision,1);
+assert.equal((await cms(edit)).status,409);
+assert.deepEqual(await liveItems(),[]);
+assert.equal((await cms({...edit,stage:'live',revision:1})).revision,2);
+assert.equal((await cms({...edit,revision:2,patch:{q:'Yangi qoralama'}})).revision,3);
+assert.equal((await liveItems())[0].patch.q,edit.patch.q);
+assert.equal((await cms({...edit,stage:'hidden',revision:3})).revision,4);
+assert((await liveItems())[0].hidden);
+assert.equal((await cms({op:'read',item:'t1',revision:3})).patch.q,'Yangi qoralama');
+assert.equal((await cms({...edit,stage:'live',revision:4,patch:{}})).revision,5);
+assert.deepEqual((await liveItems())[0].patch,{});
+assert.equal((await cms({...edit,item:'s1',patch:{answer:'Markerlarsiz javob'}})).status,400);
+for(const [item,patch] of Object.entries({s1:{summary:'Sinov'},c1:{'links.0.rule':'Sinov'},g1:{term:'Sinov'},t201:{q:'Savol?',note:'Izoh',article:'106','answers.0':'A','answers.1':'B','answers.2':'C','answers.3':'D'}})){
+ assert.equal((await cms({...edit,item,patch,stage:'live'})).revision,1,item);
+}
+console.log('CMS ruxsatlari, qoralama, nashr, yashirish, versiyalar va tiklash tekshirildi.');

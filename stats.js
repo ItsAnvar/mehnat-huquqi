@@ -398,7 +398,7 @@ export function createStatsEngine(config) {
     }
 
     // 2. Reconcile per unique question ID.
-    const totalQ = questions.length;
+    const totalQ = questions.filter(q=>q&&!q.hidden).length;
     const topicBuckets = topics.slice(1).map((t, idx) => ({
       id: idx + 1,
       name: t[0],
@@ -423,8 +423,9 @@ export function createStatsEngine(config) {
     const unmasteredIds = new Set(missedSet);
     const missedCandidates = [];
 
-    for (let id = 0; id < totalQ; id++) {
+    for (let id = 0; id < questions.length; id++) {
       const qDef = questions[id];
+      if(!qDef||qDef.hidden)continue;
       const bucket = topicBuckets[qDef.topic - 1];
       if (bucket) {
         bucket.total += 1;

@@ -21,7 +21,8 @@ const DB={prepare(query){
       const path=url.pathname==='/'?'/index.html':url.pathname;
       return route.fulfill({path:'dist'+path});
     }
-    const res=await worker.fetch(new Request(req.url(),{method:'POST',body:req.postData(),headers:req.headers()}),{DB,BOT_ID:'1',ADMIN_ID:'800'});
+    const ASSETS={fetch:async url=>Response.json(JSON.parse(fs.readFileSync('dist'+new URL(url).pathname)))};
+    const res=await worker.fetch(new Request(req.url(),{method:'POST',body:req.postData(),headers:req.headers()}),{DB,BOT_ID:'1',ADMIN_ID:'800',ASSETS});
     return route.fulfill({status:res.status,contentType:'application/json',body:await res.text()});
   });
   await p.goto('https://test.local/'+(id?'#tgWebAppData='+id:'admin.html'));return p;
@@ -38,9 +39,30 @@ const DB={prepare(query){
  const code=await owner.inputValue('#mgSecret input');
  const desk=await device('',1280);await desk.fill('input',code);await desk.click('button');await desk.waitForSelector('.mgNumbers');
  assert((await desk.innerText('.mgGrid')).includes('Dilnoza Aliyeva'));
+ desk.on('dialog',d=>d.accept());
+ const go=async action=>desk.click('[data-cms="'+action+'"]');
+ const field=path=>'[data-field="'+path+'"]';
+ await desk.click('[data-page=cms]');await go('edit:t1');
+ const old=await desk.inputValue(field('q'));
+ await desk.fill(field('q'),'Mahalliy sinov matni?');await go('preview');await go('draft');
+ await desk.waitForSelector('.cmsNotice:text("Qoralama saqlandi")');
+ await a.reload();await a.waitForSelector('.question');assert.equal(await a.innerText('.question'),old);
+ await go('live');await desk.waitForSelector('.cmsNotice:text("Nashr qilindi")');
+ await a.reload();await a.waitForSelector('.question:text("Mahalliy sinov")');
+ await go('hidden');await desk.waitForSelector('.cmsNotice:text("Test yashirildi")');
+ await a.reload();await a.waitForSelector('.question');assert(!(await a.innerText('.question')).includes('Mahalliy sinov'));
+ await desk.click('.cmsView details summary');await go('version:0');await desk.waitForSelector('.cmsNotice:text("Eski nusxa")');
+ await go('live');await desk.waitForSelector('.cmsNotice:text("Nashr qilindi")');
+ await go('list');await go('new');
+ for(const [k,v] of Object.entries({q:'Qo‘shimcha savol?',note:'Sinov','answers.0':'A','answers.1':'B','answers.2':'C','answers.3':'D'}))await desk.fill(field(k),v);
+ await desk.selectOption(field('article'),'106');await go('live');await desk.waitForSelector('.cmsNotice:text("Nashr qilindi")');
+ await a.reload();await a.waitForSelector('#cmsCount:text("201")');
+ await owner.click('[data-page=cms]');await owner.selectOption('#cmKind','s');await owner.click('[data-cms="edit:s1"]');await owner.waitForSelector(field('summary'));
+ await owner.click('[data-cms=list]');await owner.selectOption('#cmKind','c');await owner.click('[data-cms="edit:c1"]');await owner.waitForSelector(field('title'));
+ assert(await owner.evaluate(()=>document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth+1));
  await desk.click('[data-page=reports]');await desk.selectOption('article select','fixed');await desk.click('[data-change]');
- await desk.waitForSelector('.mgMsg:text("Saqlandi")');await a.click('#myReports');await a.waitForSelector('#reportList strong:text("Tuzatildi")');
- await desk.click('[data-page=notice]');await desk.fill('textarea','Faqat mahalliy sinov');desk.on('dialog',d=>d.accept());
+ await desk.waitForSelector('.mgMsg:text("Saqlandi")');await a.click('#reportLink');await a.click('#myReports');await a.waitForSelector('#reportList strong:text("Tuzatildi")');
+ await desk.click('[data-page=notice]');await desk.fill('textarea','Faqat mahalliy sinov');
  await desk.click('[data-publish]');await desk.waitForSelector('.mgMsg:text("Saqlandi")');
  await a.reload();await a.waitForSelector('#noticeBar:text("Faqat mahalliy sinov")');
  await a.click('#sessionTab');await a.click('[data-do=daily]');await a.click('#reportLink');await a.waitForSelector('#feedbackForm strong:text("Savol")');
@@ -52,6 +74,7 @@ const DB={prepare(query){
  assert.deepEqual(errors,[]);console.log('Admin panel, mobil kirish, murojaat, xabar, veb-kod va chiqish OK');
  }finally{await browser.close();sql.close()}
 })()
+
 
 
 

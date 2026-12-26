@@ -12,6 +12,7 @@ const fs=require('node:fs'),{chromium}=require('playwright'),assert=require('nod
    const req=route.request();
    if(req.url().startsWith('https://telegram.org/'))return route.fulfill({contentType:'application/javascript',body:''});
    if(req.method()==='GET')return route.fulfill({contentType:'text/html',body:html});
+   if(req.url().endsWith('/materials'))return route.fulfill({json:{items:[]}});
    const b=req.postDataJSON();
    if(req.url().endsWith('/login'))return route.fulfill({json:{user:{id:'555',name:'Komila'},revision:rev,data:remote,profile,profileRev:0,token:'TEST'}});
    if(req.url().endsWith('/profile')){profile=b.profile;return route.fulfill({json:{revision:1,profile}})}

@@ -36,3 +36,11 @@ Admin huquqi Worker ichida Telegram imzosi tasdiqlangan ID asosida tekshiriladi.
 Telegram foydalanuvchilarining bo‘limga kirish sanasi va oxirgi faol vaqti visits jadvalida saqlanadi. Navbatdagi faollik qaydida 90 kunlik oynadan tashqaridagi yozuvlar olib tashlanadi. Hisob Toshkent vaqti bo‘yicha yuritiladi. Eng faol talabalar faol kunlar bo‘yicha saralanadi. Birinchi test urinishlari va kazus xatolari mavjud natijalardan hisoblanadi. Ishlatiladigan qo‘shimcha D1 jadvallari birinchi murojaatda avtomatik yaratiladi.
 
 «Xatolik haqida xabar berish» orqali murojaat yuboriladi. Holatlarni foydalanuvchi «Murojaatlarim»da ko‘radi. «E’lon» faqat Mini App ichida ko‘rinadi. Telegram chatiga ommaviy yuborish yoqilmagan. Mahalliy sinov uchun node admin-qa.cjs buyrug‘ini ishga tushiring.
+
+## Materiallar boshqaruvi
+Telegram yoki veb boshqaruv panelidagi «Materiallar» bo‘limida test, kazus, Sessiya darsi va atamani toping. «Qoralama saqlash» faqat administratorga ko‘rinadi. «Nashr qilish» yoki «Testni yashirish» tasdiqlangach, material ilova qayta ochilganida yangilanadi. Versiyalar tarixida nusxani ochib, «Tiklash va nashr qilish» orqali qaytarish mumkin. Bir paytda ikki muharrir saqlasa, eski nusxa ustidan yozilmaydi.
+
+Testda «To‘g‘ri javob» maydonini tekshiring. Variantlar talaba uchun aralashtiriladi. Yangi testni ilovada mavjud kodeks moddasi bilan bog‘lang. Mavjud yozuvlarning raqamlari o‘zgarmaydi. Sessiya javobida [[1]], [[2]] kabi markerlarni saqlang. Tegishli ibora «Bo‘shliq» ostida tahrirlanadi. Qoidani yangilaganda u bilan bog‘liq izoh va variantlarni ham tekshiring.
+
+Manba katalogi node build.mjs bilan dist/cms papkasida yaratiladi. Server katalogga ASSETS orqali murojaat qiladi. Tahrirlar D1 cms_versions jadvaliga fan, material kaliti va versiyasi bo‘yicha saqlanadi. Dastlabki versiyalar manba fayllarida qoladi. Kelgusida bazaviy fayllarni o‘zgartirishda material indekslarini ko‘chirmang. Sinovlar uchun node test.mjs va node admin-qa.cjs buyruqlaridan foydalaning.
+

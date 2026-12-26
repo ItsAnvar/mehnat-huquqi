@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {makeCatalog} from './cms-build.mjs';
 import assert from 'node:assert/strict';
 const read=path=>fs.readFileSync(new URL(path,import.meta.url),'utf8');
 let html=read('index.html');
@@ -55,16 +56,28 @@ replace("function restart(){progress.work[c.id]=fresh();open(c.id);top()}","func
 replace('if(s.time%10===0)save()', 'if(!ctx.login&&s.time%10===0)save()');
 replace("window.addEventListener('pagehide',save);","");
 replace("!document.hidden&&!s.done&&!dialog.open&&!el('quiz').hidden","!document.hidden&&!s.done&&!dialog.open&&!statsUI?.isOpen()&&!el('quiz').hidden");
+makeCatalog(read('index.html'),theory);
+replace('200 ta savol</div>','<span id="cmsCount">200 ta savol</span></div>');
+replace("el('errCount').hidden=!state.missed.length;", "const countVisible=state.missed.filter(id=>questions[id]&&!questions[id].hidden).length;el('errCount').hidden=!countVisible;");
+replace("el('errCount').textContent=state.missed.length;", "el('errCount').textContent=countVisible;");
+replace('if(!state.cases||q.scenario)','if(!q.hidden&&(!state.cases||q.scenario))');
+replace('questions.filter(q=>q.scenario','questions.filter(q=>!q.hidden&&q.scenario');
+replace('const area=el(\'errors\'),ids=state.missed;', "const area=el('errors'),ids=state.missed.filter(id=>questions[id]&&!questions[id].hidden);");
+replace("if(!state.missed.length)return page('mistakes');s=create(true,[...state.missed])","const todo=state.missed.filter(id=>questions[id]&&!questions[id].hidden);if(!todo.length)return page('mistakes');s=create(true,todo)");
+replace('save();if(s.done&&!review)return results();', 'if(!s.ids.length){paper.innerHTML="<p>Bu mavzuda hozircha ochiq savol yo‘q.</p>";return}save();if(s.done&&!review)return results();');
+replace("if(!document.hidden&&!s.done","if(!document.hidden&&s.ids.length&&!s.done");
 const split=html.indexOf('state.sessions??=');
 assert(split>0);
 const original=html.slice(split,html.lastIndexOf('</script>'));
 const statsBundle=[stripExports(read('stats.js')),stripExports(read('stats-ui.js')),read('writing.js'),read('sessiya.js'),'const theoryBank='+JSON.stringify(theory).replaceAll('<','\\u003c')+';'].join('\n');
-const code=read('admin.js')+'\n'+read('client.js').replace('// STATS_MODULES',()=>statsBundle).replace('// ORIGINAL',()=>original);
+const cmsCode=stripExports(read('cms-shared.mjs'))+'\n'+read('cms-ui.js');
+const code=[cmsCode,read('cms-client.js'),read('admin.js'),read('client.js').replace('// STATS_MODULES',()=>statsBundle).replace('// ORIGINAL',()=>original)].join('\n');
 html=html.slice(0,split)+code+'\n</script></body></html>';
 new Function(html.split('<script>')[1].split('</script>')[0]);
 fs.mkdirSync('dist',{recursive:true});
 fs.writeFileSync('dist/index.html',html);
-for(const file of ['admin.html','admin.css','admin.js'])fs.writeFileSync('dist/'+file,read(file));
+for(const file of ['admin.html','admin.css'])fs.writeFileSync('dist/'+file,read(file));
+fs.writeFileSync('dist/admin.js',cmsCode+'\n'+read('admin.js'));
 fs.writeFileSync('dist/_headers',`/admin*
   X-Frame-Options: DENY
   Referrer-Policy: no-referrer

@@ -6,13 +6,14 @@ const dateUZ=t=>new Date(t*1000).toLocaleString('uz-UZ',{timeZone:'Asia/Tashkent
 function reportCard(r,edit){
  return `<article class="mgCard"><div class="mgFlex"><b>№${r.id} · ${safeText(sections[r.area])}</b><small>${dateUZ(r.created)}</small></div>
  <small>${safeText(reasons[r.reason])} · ${safeText(r.ref)}</small><p class="mgText">${safeText(r.note)}</p>
+ ${edit&&cmsReportKey(r)?'<button data-material="'+cmsReportKey(r)+'">Materialni tahrirlash</button>':''}
  ${edit?`<div class="mgFlex"><select aria-label="Murojaat holati">${Object.entries(statuses).map(([k,v])=>'<option value="'+k+'" '+(r.status===k?'selected':'')+'>'+v+'</option>').join('')}</select><button class="mgAction" data-change="${r.id}" data-rev="${r.revision}">Saqlash</button></div>`:'<strong>'+statuses[r.status]+'</strong>'}</article>`;
 }
 function management(root,call,mini=false){
  const q=x=>root.querySelector(x),button=(k,label)=>'<button data-page="'+k+'">'+label+'</button>';
  root.classList.add('mg');
  root.innerHTML=`<div class="mgHead"><strong>Mehnat huquqi</strong><small>${mini?'Tezkor boshqaruv':'Boshqaruv paneli'}</small></div>
- <div class="mgTabs">${button('home','Umumiy')+button('reports','Murojaatlar')+button('notice','E’lon')+(mini?button('access','Veb-kirish'):button('exit','Chiqish'))}</div>
+ <div class="mgTabs">${button('home','Umumiy')+button('cms','Materiallar')+button('reports','Murojaatlar')+button('notice','E’lon')+(mini?button('access','Veb-kirish'):button('exit','Chiqish'))}</div>
  <div class="mgMsg" role="status"></div><div class="mgBody"></div>`;
  let tab='home',filter='all',stack=[],version=0;
  const box=q('.mgBody'),msg=q('.mgMsg');
@@ -41,10 +42,19 @@ function management(root,call,mini=false){
    ${card('Kazuslar · xato ulushi','<small>Saqlangan kazus testlaridagi xatolar / javoblar</small>'+list(d.cases,fraction))}
    </div>`;
  }
- async function open(key){
+ let leave;
+ async function open(key,target){
+   if(leave&&!leave())return;
+   leave=null;
    const v=++version;tab=key;msg.textContent='';box.innerHTML='<p>Yuklanmoqda…</p>';
    root.querySelectorAll('[data-page]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.page===key)));
    try{
+     if(key==='cms'){
+       box.innerHTML='<div class="cms"></div>';
+       const guard=await cmsEditor(box.firstChild,call,target);
+       if(v===version)leave=guard;
+       return;
+     }
      if(key==='exit'){await call('logout');location.reload();return}
      if(key==='access'){
        box.innerHTML=card('Veb-panelga kirish','<p>Brauzerda <a target="_blank" rel="noopener noreferrer" href="/admin.html">'+safeText(location.origin)+'/admin.html</a> manzilini oching. Kodni faqat o‘zingiz ochgan panelga kiriting.</p><button class="mgAction" data-code>Kod yaratish</button><div id="mgSecret"></div>');
@@ -66,7 +76,9 @@ function management(root,call,mini=false){
  root.onchange=e=>{if(e.target.id==='mgFilter'){filter=e.target.value;stack=[];open('reports')}};
  root.onclick=async e=>{
    const b=e.target.closest('button');if(!b)return;
-   const d=b.dataset;if(d.page){stack=[];return open(d.page)}
+   const d=b.dataset;if(d.material)return open('cms',d.material);
+   if(b.closest('.cms'))return;
+   if(d.page){stack=[];return open(d.page)}
    if(d.next){stack.push(+d.next);return open('reports')}
    if('prev' in d){stack.pop();return open('reports')}
    const v=version;b.disabled=true;
