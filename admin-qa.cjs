@@ -87,13 +87,12 @@ const DB={prepare(query){
  const current=async()=>frames[(await Promise.all(frames.map(f=>f.locator('.me .active').count()))).indexOf(1)];
  for(const f of frames)assert.equal(await f.locator('.fan button').count(),6);
  const attacker=await current();
- const match=JSON.parse(sql.prepare('SELECT state FROM hd_rooms ORDER BY updated DESC LIMIT 1').get().state);
- const index=match.players[match.turn].hand.findIndex(id=>match.players[match.defend].hand.includes(match.pair[id]));
+ const index=0;
  await attacker.locator('.fan button').nth(index).evaluate(b=>b.click());
- await attacker.locator('[data-a=flip]').click();await attacker.locator('[data-a=flip]').click();
+ assert.equal(await attacker.locator('[data-a=flip]').count(),0);
  await attacker.locator('[data-a=play]').click();
  await Promise.all(frames.map(f=>f.locator('[data-a=focus]').waitFor()));
- const defender=await current();await defender.locator('[data-a=help]').click();
+ const defender=await current();assert.equal(await defender.locator('.fan button').count(),6);await defender.locator('[data-a=help]').click();
  await defender.locator('.fan .locked').first().waitFor();
  await trio[0].screenshot({path:'durak-test.png'});
  await defender.locator('[data-a=pass]').click();

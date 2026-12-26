@@ -11,7 +11,7 @@ const valid=(v,msg='Yurish mumkin emas.')=>{if(!v)throw Error(msg)};
 export function create(user,size=2){
  valid([2,3,4].includes(size));
  valid(cards.length>=19&&byId.size===cards.length&&new Set(cards.map(x=>x.answer.trim().toLowerCase())).size===cards.length,'Kartalar takrorlangan.');
- return {size,pair:{},players:[member(user)],phase:'wait',deck:[],out:[],table:[],log:[],order:[],round:0,turn:-1,until:0,rev:1};
+ return {size,choices:[],players:[member(user)],phase:'wait',deck:[],out:[],table:[],log:[],order:[],round:0,turn:-1,until:0,rev:1};
 }
 function note(g,t){g.log.unshift(t);g.log.length=Math.min(5,g.log.length)}
 function phase(g,kind,i,now){
@@ -23,7 +23,7 @@ function next(g,i){
 }
 function begin(g,i,now){
  g.round++;g.attack=i;g.defend=next(g,i);g.offers=Array.from({length:g.size},(_,j)=>(i+j)%g.size).filter(k=>k!==g.defend);
- g.table=[];g.disabled=[];g.empty=[];phase(g,'attack',i,now);
+ g.table=[];g.choices=[];g.disabled=[];g.empty=[];phase(g,'attack',i,now);
 }
 function join(g,user,now){
  valid(g.phase==='wait'&&g.players.length<g.size,'Xona band.');
@@ -34,14 +34,6 @@ function join(g,user,now){
  let bottom=g.deck.findIndex(id=>card(id).suit===g.trump);
  [g.deck[bottom],g.deck[0]]=[g.deck[0],g.deck[bottom]];
  for(let i=0;i<6;i++)for(const p of g.players)p.hand.push(g.deck.pop());
- // Pair the initial hands independently of the stock. Stock pairs stay fixed too.
- const pair=(a,b)=>{g.pair[a]=b;g.pair[b]=a};
- for(let i=0;i<g.size;i++){
-   const nextHand=g.players[(i+1)%g.size].hand;
-   for(let j=0;j<3;j++)pair(g.players[i].hand[j],nextHand[3+j]);
- }
- for(const p of g.players)p.hand=shuffle(p.hand);
- for(let j=0;j<g.deck.length;j+=2)pair(g.deck[j],g.deck[j+1]);
  begin(g,number(g.size),now);note(g,'O‘yin boshlandi. Har bir o‘yinchida 6 ta karta.');
 }
 function legal(g,id){
@@ -52,13 +44,12 @@ function ask(g,id,now){
  valid(p.hand.includes(id)&&legal(g,id)&&g.table.length<6);
  p.hand.splice(p.hand.indexOf(id),1);g.table.push({id,from:g.turn});
  const h=g.players[g.defend].hand;
- const other=g.pair[id];
- if(!h.includes(other)){
-   const defender=g.players[g.defend].name;
-   settle(g,true,now);
-   note(g,defender+'da javob kartasi yo‘q. Savol qo‘lga o‘tdi. '+target.question+' — '+target.answer+' · '+target.source);
-   return;
- }
+ const group=g.deck.filter(n=>card(n).suit===target.suit);
+ const pool=new Set([...shuffle([...h.filter(n=>card(n).suit===target.suit),...group]),...shuffle(h),...shuffle(g.deck),...shuffle(cards.map(c=>c.id))]);
+ pool.delete(id);
+ g.choices=shuffle([id,...Array.from(pool).slice(0,h.length-1)]);
+ g.disabled=[];
+ delete g.pair;
  phase(g,'defend',g.defend,now);
 }
 function settle(g,take,now){
@@ -71,7 +62,7 @@ function settle(g,take,now){
  for(const k of fill){
    const h=g.players[k].hand;while(h.length<6&&g.deck.length)h.push(g.deck.pop());
  }
- g.table=[];g.disabled=[];
+ g.table=[];g.choices=[];g.disabled=[];
  // When the stock is exhausted, rank players in the order they emptied their hands.
  if(!g.deck.length){
    for(const k of [...g.empty,...fill])if(!g.players[k].hand.length&&!g.order.includes(k))g.order.push(k);
@@ -97,6 +88,8 @@ function pass(g,now){
  if(g.phase==='extra')return offer(g,g.offers.slice(g.offers.indexOf(g.turn)+1),now);
  valid(g.phase==='attack');note(g,'Yurish vaqti tugadi.');begin(g,g.defend,now);
 }
+// Keep the displayed answers for a defence already underway during deployment.
+function options(g){return g.choices??g.players[g.defend].hand.map(id=>g.pair[id])}
 export function act(g,u,cmd,now=Date.now()){
  const i=g.players.findIndex(p=>p.uid===u.id);
  if(i<0){
@@ -116,9 +109,9 @@ export function act(g,u,cmd,now=Date.now()){
    valid(Number.isInteger(cmd.index)&&cmd.index>=0&&cmd.index<p.hand.length);
    if(g.phase==='defend'){
      valid(!g.disabled.includes(cmd.index));
-     const last=g.table.at(-1),ok=p.hand[cmd.index]===g.pair[last.id];
+     const last=g.table.at(-1),ok=options(g)[cmd.index]===last.id;
      if(ok){
-       last.closed=true;g.out.push(p.hand.splice(cmd.index,1)[0]);if(!p.hand.length)g.empty.push(i);
+       last.closed=true;g.choices=[];g.out.push(p.hand.splice(cmd.index,1)[0]);if(!p.hand.length)g.empty.push(i);
        p.xp+=10;note(g,p.name+' · +10 XP · '+card(last.id).answer+' · '+card(last.id).source);g.disabled=[];
        offer(g,g.offers,now);
      }else{
@@ -130,7 +123,7 @@ export function act(g,u,cmd,now=Date.now()){
    }
  }else if(cmd.op==='help'){
    valid(g.phase==='defend'&&p.help&&p.hand.length>2);
-   p.help=false;g.disabled=shuffle(p.hand.map((_,j)=>j).filter(j=>p.hand[j]!==g.pair[g.table.at(-1).id])).slice(1);
+   p.help=false;g.disabled=shuffle(p.hand.map((_,j)=>j).filter(j=>options(g)[j]!==g.table.at(-1).id)).slice(1);
  }else if(cmd.op==='pass'){valid(g.phase==='defend'||g.phase==='extra');pass(g,now)}
  else valid(false);
  g.rev++;return true;
@@ -143,6 +136,6 @@ export function view(g,u,now=Date.now()){
    players:g.players.map(p=>({name:p.name,count:p.hand.length,xp:p.xp})),
    table:g.table.map(({id,closed,from})=>({suit:card(id).suit,question:card(id).question,source:closed?card(id).source:null,answer:closed?card(id).answer:null,from})),
    help:answering&&self.help&&self.hand.length>2,
-   hand:self.hand.map((id,j)=>({suit:answering?card(g.pair[id]).suit:card(id).suit,
-     text:answering?card(g.pair[id]).answer:card(id).question,back:answering?card(id).question:card(g.pair[id]).answer,enabled:moving&&(answering?!g.disabled.includes(j):legal(g,id))}))};
+   hand:self.hand.map((id,j)=>({suit:answering?card(g.table.at(-1).id).suit:card(id).suit,
+     text:answering?card(options(g)[j]).answer:card(id).question,enabled:moving&&(answering?!g.disabled.includes(j):legal(g,id))}))};
 }

@@ -256,7 +256,7 @@ console.log('CMS ruxsatlari, qoralama, nashr, yashirish, versiyalar va tiklash t
  assert.equal(new Set(all).size,36);
  for(const suit of ['green','blue','red','purple'])assert.equal(all.filter(id=>cards.find(c=>c.id===id).suit===suit).length,9);
  assert(seats.every(s=>s.hand.length===6&&s.players.every(p=>!p.uid&&!p.hand)));
- const play={match,rev,index:initial.players[turn].hand.findIndex(id=>initial.players[initial.defend].hand.includes(initial.pair[id]))};
+ const play={match,rev,index:0};
  assert.equal((await game(3,'play',play)).status,409);
  assert.equal((await game((turn+1)%3,'play',play)).status,409);
  const v=await game(turn,'play',play);
@@ -264,7 +264,7 @@ console.log('CMS ruxsatlari, qoralama, nashr, yashirish, versiyalar va tiklash t
  assert.equal((await game(turn,'play',play)).status,409);
  const h=await game(v.turn,'help',{match,rev:v.rev});
  assert.equal(h.hand.filter(c=>c.enabled).length,2);
- const d=state(),index=d.players[v.turn].hand.indexOf(d.pair[d.table[0].id]);
+ const d=state(),index=d.choices.indexOf(d.table[0].id);
  const after=await game(v.turn,'play',{match,rev:h.rev,index});
  assert.equal(after.players[v.turn].xp,10);
  assert.equal((await game(0,'leave',{match,rev:after.rev})).phase,'idle');

@@ -9,7 +9,7 @@ const crest='<div class="art">'+[-26,26,0].map(n=>'<div class="back" style="--a:
 function toast(msg){clearTimeout(timer);$('#toast').textContent=msg;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,3000)}
 function show(text){$('#inside').innerHTML=text;if(!modal.open)modal.showModal()}
 $('#close').onclick=()=>modal.close();
-function rules(){show(`<h2>Qanday o‘ynaladi?</h2><p>Qizil — konstitutsiyaviy va ma’muriy huquq. Ko‘k — fuqarolik va notariat. Yashil — mehnat. Binafsha — jinoyat va jinoyat protsessi.</p><p>2–4 kishi 6 tadan karta oladi. Har kartaning oldida savol, orqasida juft kartaning javobi bor. «Ag‘darish» bilan ikkala tomonni ko‘ring. Hujumda kartani bir marta bosing, o‘qib bo‘lgach yana bosing.</p><p>Himoyada kartalar javob tomoni bilan ochiladi. Juftlik topilsa, ikkala karta chiqadi. Qo‘lingizda juft karta bo‘lmasa, savolni avtomatik olasiz. Xato qilsangiz yoki 45 soniya tugasa, ochiq savolni olasiz.</p><p>Qo‘shimcha savolni avval hujumchi, keyin qolgan hujumchilar tashlashi mumkin. Stoldagi soha yoki kozir mos keladi. Bir raundda ko‘pi bilan 6 ta savol.</p><p>«Pas» uchun 20 soniya bor. 50/50 bir partiyada bir marta ikki variant qoldiradi. To‘g‘ri javob uchun 10 XP beriladi. XP faqat shu partiyada hisoblanadi.</p><p>Zaxira tugagach, kartasini birinchi tugatgan g‘olib. Oxirgi karta egasi — Durak.</p>`)}
+function rules(){show(`<h2>Qanday o‘ynaladi?</h2><p>Qizil — konstitutsiyaviy va ma’muriy huquq. Ko‘k — fuqarolik va notariat. Yashil — mehnat. Binafsha — jinoyat va jinoyat protsessi.</p><p>2–4 kishi 6 tadan karta oladi. Hujumda kartani bir marta bosing, o‘qib bo‘lgach yana bosing.</p><p>Himoyada qo‘lingizdagi kartalar sonicha javob varianti chiqadi. Faqat bitta javob to‘g‘ri. Har yangi savolda variantlar yangilanadi. Xato qilsangiz yoki 45 soniya tugasa, ochiq savolni olasiz.</p><p>Qo‘shimcha savolni avval hujumchi, keyin qolgan hujumchilar tashlashi mumkin. Stoldagi soha yoki kozir mos keladi. Bir raundda ko‘pi bilan 6 ta savol.</p><p>«Pas» uchun 20 soniya bor. 50/50 bir partiyada bir marta ikki variant qoldiradi. To‘g‘ri javob uchun 10 XP beriladi. XP faqat shu partiyada hisoblanadi.</p><p>Zaxira tugagach, kartasini birinchi tugatgan g‘olib. Oxirgi karta egasi — Durak.</p>`)}
 
 const setup=new URLSearchParams(location.hash.slice(1)),mode=setup.get('mode');
 const start=()=>move('start',{size:Number(setup.get('size'))||2,private:mode==='private',code:setup.get('code')||''});
@@ -109,11 +109,11 @@ function draw(){
 }
 function select(k){
  const c=g.hand[k];if(!c)return;
- if(selected===k&&c.enabled&&$('.flip')?.dataset.show!=='1')return move('play',{index:k});
+ if(selected===k&&c.enabled)return move('play',{index:k});
  selected=k;$('.zoom')?.remove();
  document.querySelectorAll('.fan button').forEach((b,n)=>b.classList.toggle('selected',k===n));
  $('.board').insertAdjacentHTML('beforeend',`<div class="zoom"><div class="row"><strong style="color:${suits[c.suit][1]}">${suits[c.suit][0]} · ${k+1}</strong><button data-a="cancel">×</button></div>
- <button class="flip" data-a="flip">Ag‘darish</button><p id="face">${esc(c.text)}</p><div class="row"><button data-a="prev" aria-label="Oldingi karta">‹</button>${c.enabled?'<button class="cta" data-a="play">'+(g.phase==='defend'?'Javob berish':'Stolga tashlash')+'</button>':g.turn===g.me?'Mos kelmaydi':'Navbatingizni kuting.'}<button data-a="next" aria-label="Keyingi karta">›</button></div></div>`);
+ <p id="face">${esc(c.text)}</p><div class="row"><button data-a="prev" aria-label="Oldingi karta">‹</button>${c.enabled?'<button class="cta" data-a="play">'+(g.phase==='defend'?'Javob berish':'Stolga tashlash')+'</button>':g.turn===g.me?'Mos kelmaydi':'Navbatingizni kuting.'}<button data-a="next" aria-label="Keyingi karta">›</button></div></div>`);
 }
 app.onclick=async e=>{
  const b=e.target.closest('[data-a]');if(!b)return;
@@ -122,13 +122,6 @@ app.onclick=async e=>{
 
  if(a==='share')return send('hd-share',{body:{code:g.code}});
  if(a==='copy'){try{await navigator.clipboard.writeText(g.code);toast('Kod nusxalandi')}catch{show('<p>Taklif kodi</p><input readonly value="'+esc(g.code)+'">')}return}
- if(a==='flip'){
-   const flipped=b.dataset.show!=='1';
-   b.dataset.show=flipped?'1':'0';
-   b.textContent=flipped?'Qaytarish':'Ag‘darish';
-   $('#face').textContent=flipped?g.hand[selected].back:g.hand[selected].text;
-   $('.zoom .cta')?.toggleAttribute('disabled',flipped);return
- }
  if(a==='retry')return start();
  if(a==='close')return closeGame();
  if(['home','cancelWait','leave'].includes(a)){selected=-1;return exit()}

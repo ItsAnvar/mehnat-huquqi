@@ -13,7 +13,7 @@ replace('</style>',read('ui.css')+'\n'+read('stats.css')+'\n'+read('sessiya.css'
 replace('<main class="wrap">','<main class="wrap"><div id="noticeBar" role="status" hidden></div>');
 replace('<footer>','<button id="reportLink">Xatolik haqida xabar berish</button><footer>');
 replace('<section id="game" class="card" hidden aria-label="Atamalar bellashuvi"></section>',`<section id="game" hidden aria-label="O‘yinlar">
-<div class="hdLaunch"><div><strong>Huquqiy Durak</strong><p>2–4 o‘yinchi · 36 karta</p><small>Har savolning bitta javob kartasi bor.</small></div>
+<div class="hdLaunch"><div><strong>Huquqiy Durak</strong><p>2–4 o‘yinchi · 36 karta</p><small>Himoyada variantlardan to‘g‘ri javobni toping.</small></div>
 <div class="hdOptions"><label>O‘yinchilar soni <select id="hdSize"><option value="2">2 kishi</option><option value="3">3 kishi</option><option value="4">4 kishi</option></select></label>
 <div><button id="hdStart">O‘ynash</button> <button id="hdInvite">Do‘stni taklif qilish</button></div>
 <form id="hdJoin"><input id="hdCode" placeholder="Taklif kodi" aria-label="Taklif kodi" required maxlength="12" autocapitalize="characters"><button>Kod bilan kirish</button></form></div></div>
