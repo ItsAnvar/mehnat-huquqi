@@ -163,21 +163,35 @@ async function run(){
 
   let hdFrame=null;
   const hdKey='lexora.durak.'+ctx.login?.user.id;
-  function openTable(resume=false){
-    if(!ctx.login)return popup('Huquqiy Durak','<p>Uch kishi bilan o‘ynash uchun Telegram bot menyusidan ilovani oching.</p><a href="https://t.me/nuu_legal_help_bot" target="_blank" rel="noopener">Telegramda ochish</a>');
+  function openTable(resume=false,mode="open",code=""){
+    if(!ctx.login)return popup('Huquqiy Durak','<p>Do‘stlar bilan o‘ynash uchun Telegram bot menyusidan ilovani oching.</p><a href="https://t.me/nuu_legal_help_bot" target="_blank" rel="noopener">Telegramda ochish</a>');
     if(hdFrame)return;
     hdFrame=document.createElement('iframe');
     hdFrame.id='hdFrame';hdFrame.title='Huquqiy Durak';
-    hdFrame.src='/durak.html'+(resume?'#resume':'');
+    hdFrame.src='/durak.html#'+new URLSearchParams({mode:resume?'resume':mode,size:el('hdSize').value,code});
     document.body.append(hdFrame);
     try{sessionStorage.setItem(hdKey,'1')}catch{}
     adjustTgBack?.();
   }
   el('hdStart').onclick=()=>openTable();
+  el('hdInvite').onclick=()=>openTable(false,'private');
+  el('hdJoin').onsubmit=e=>{
+    e.preventDefault();
+    const code=el('hdCode').value.trim().toUpperCase();
+    if(!/^[A-F0-9]{12}$/.test(code))return popup('Taklif kodi','12 belgili kodni tekshiring.');
+    openTable(false,'join',code);
+  };
   window.addEventListener('message',async event=>{
     const frame=hdFrame;
     if(!frame||event.source!==frame.contentWindow||event.origin!==location.origin)return;
     const {type,id,body}=event.data||{};
+    if(type==='hd-share'&&/^[A-F0-9]{12}$/.test(body?.code)){
+      const url='https://t.me/nuu_legal_help_bot?startapp=hd_'+body.code;
+      const share='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent('Huquqiy Durak o‘ynaymiz! Havola ochilmasa, bot menyusida O‘yin → Kod bilan kirish. Kod '+body.code);
+      const tg=window.Telegram?.WebApp;
+      if(tg?.openTelegramLink)tg.openTelegramLink(share);else window.open(share,'_blank','noopener');
+      return;
+    }
     if(type==='hd-close'){
       frame.remove();hdFrame=null;
       try{sessionStorage.removeItem(hdKey)}catch{}
@@ -189,7 +203,15 @@ async function run(){
     catch(e){result.error=e.status||503}
     if(hdFrame===frame)frame.contentWindow.postMessage(result,location.origin);
   });
-  if(ctx.login){try{if(sessionStorage.getItem(hdKey)){page('play');openTable(true)}}catch{}}
+  if(ctx.login){
+    const param=new URLSearchParams(telegram()).get('start_param')||new URLSearchParams(location.search).get('tgWebAppStartParam')||'';
+    try{
+      if(sessionStorage.getItem(hdKey)){page('play');openTable(true)}
+      else if(/^hd_[A-F0-9]{12}$/.test(param)&&sessionStorage.getItem(hdKey+'.invite')!==param){
+        sessionStorage.setItem(hdKey+'.invite',param);page('play');el('hdCode').value=param.slice(3);openTable(false,'join',param.slice(3));
+      }
+    }catch{}
+  }
 
   statsEngine=createStatsEngine({subject:'mehnat',topics,questions,caseBank,terms});
   statsUI=createStatsUI({

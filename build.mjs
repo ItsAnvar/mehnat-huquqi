@@ -13,10 +13,14 @@ replace('</style>',read('ui.css')+'\n'+read('stats.css')+'\n'+read('sessiya.css'
 replace('<main class="wrap">','<main class="wrap"><div id="noticeBar" role="status" hidden></div>');
 replace('<footer>','<button id="reportLink">Xatolik haqida xabar berish</button><footer>');
 replace('<section id="game" class="card" hidden aria-label="Atamalar bellashuvi"></section>',`<section id="game" hidden aria-label="O‘yinlar">
-<div class="hdLaunch"><div><strong>Huquqiy Durak</strong><p>3 o‘yinchi · 4 soha · 36 karta</p><small>Raqiblar avtomatik topiladi.</small></div><button id="hdStart">O‘ynash</button></div>
+<div class="hdLaunch"><div><strong>Huquqiy Durak</strong><p>2–4 o‘yinchi · 36 karta</p><small>Har savolning bitta javob kartasi bor.</small></div>
+<div class="hdOptions"><label>O‘yinchilar soni <select id="hdSize"><option value="2">2 kishi</option><option value="3">3 kishi</option><option value="4">4 kishi</option></select></label>
+<div><button id="hdStart">O‘ynash</button> <button id="hdInvite">Do‘stni taklif qilish</button></div>
+<form id="hdJoin"><input id="hdCode" placeholder="Taklif kodi" aria-label="Taklif kodi" required maxlength="12" autocapitalize="characters"><button>Kod bilan kirish</button></form></div></div>
 <h2>Atamalar bellashuvi</h2><div class="card" id="termBoard"></div></section>`);
 replace("const board=el('game');","const board=el('termBoard');");
 replace("play:['Atamalar bellashuvi','Avval ta’rifni tanlang, keyin atamani vaziyatdan toping.',icon('book')+terms.length+' ta atama <b></b>'+icon('pad')+'2 bosqich']", "play:['O‘yinlar','Stolda bellashing yoki atamalarni mustaqil takrorlang.',icon('pad')+'2 ta o‘yin']");
+replace("document.querySelectorAll('form').forEach((f,i)=>{","document.querySelectorAll('form:not(#hdJoin)').forEach((f,i)=>{");
 const theory=JSON.parse(read('theory.json'));
 const [gaps,prof,reasoning]=['gaps','prof','reasoning'].map(n=>JSON.parse(read(n+'.json')));
 assert.equal(theory.length,200);
@@ -90,4 +94,3 @@ fs.writeFileSync('dist/_headers',`/admin*
   Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'
 `);
 console.log('Tayyor · dist/index.html');
-

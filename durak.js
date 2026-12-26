@@ -9,8 +9,10 @@ const crest='<div class="art">'+[-26,26,0].map(n=>'<div class="back" style="--a:
 function toast(msg){clearTimeout(timer);$('#toast').textContent=msg;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,3000)}
 function show(text){$('#inside').innerHTML=text;if(!modal.open)modal.showModal()}
 $('#close').onclick=()=>modal.close();
-function rules(){show(`<h2>Qanday o‘ynaladi?</h2><p>Qizil — konstitutsiyaviy va ma’muriy huquq. Ko‘k — fuqarolik va notariat. Yashil — mehnat. Binafsha — jinoyat va jinoyat protsessi.</p><p>Uch kishi 6 tadan karta oladi. Hujumda kartani bir marta bosing, o‘qib bo‘lgach yana bosing.</p><p>Himoyada shu kartalar javob variantlariga aylanadi. Bitta to‘g‘ri javob bor. Xato qilsangiz yoki 45 soniya tugasa, ochiq savolni olasiz.</p><p>Qo‘shimcha savolni avval hujumchi, keyin uchinchi ishtirokchi tashlashi mumkin. Stoldagi soha yoki kozir mos keladi. Bir raundda ko‘pi bilan 6 ta savol.</p><p>«Pas» uchun 20 soniya bor. 50/50 bir partiyada bir marta ikki variant qoldiradi. To‘g‘ri javob uchun 10 XP beriladi. XP faqat shu partiyada hisoblanadi.</p><p>Zaxira tugagach, kartasini birinchi tugatgan g‘olib. Oxirgi karta egasi — Durak.</p>`)}
+function rules(){show(`<h2>Qanday o‘ynaladi?</h2><p>Qizil — konstitutsiyaviy va ma’muriy huquq. Ko‘k — fuqarolik va notariat. Yashil — mehnat. Binafsha — jinoyat va jinoyat protsessi.</p><p>2–4 kishi 6 tadan karta oladi. Har kartaning oldida savol, orqasida juft kartaning javobi bor. «Ag‘darish» bilan ikkala tomonni ko‘ring. Hujumda kartani bir marta bosing, o‘qib bo‘lgach yana bosing.</p><p>Himoyada kartalar javob tomoni bilan ochiladi. Juftlik topilsa, ikkala karta chiqadi. Qo‘lingizda juft karta bo‘lmasa, savolni avtomatik olasiz. Xato qilsangiz yoki 45 soniya tugasa, ochiq savolni olasiz.</p><p>Qo‘shimcha savolni avval hujumchi, keyin qolgan hujumchilar tashlashi mumkin. Stoldagi soha yoki kozir mos keladi. Bir raundda ko‘pi bilan 6 ta savol.</p><p>«Pas» uchun 20 soniya bor. 50/50 bir partiyada bir marta ikki variant qoldiradi. To‘g‘ri javob uchun 10 XP beriladi. XP faqat shu partiyada hisoblanadi.</p><p>Zaxira tugagach, kartasini birinchi tugatgan g‘olib. Oxirgi karta egasi — Durak.</p>`)}
 
+const setup=new URLSearchParams(location.hash.slice(1)),mode=setup.get('mode');
+const start=()=>move('start',{size:Number(setup.get('size'))||2,private:mode==='private',code:setup.get('code')||''});
 let g=null,selected=-1,timer,until=0,seq=0,pending;
 function send(type,data={}){parent.postMessage({type,...data},location.origin)}
 function closeGame(){send('hd-close')}
@@ -39,15 +41,15 @@ addEventListener('message',e=>{
  if(!value){
    if(!g||error===401){
     g=null;
-    app.innerHTML='<div class="enter">'+crest+'<p>'+(error===401?'Telegram orqali qayta kiring.':'Aloqa uzildi. Internetni tekshiring.')+'</p><button data-a="retry">Qayta urinish</button> <button data-a="close">Orqaga</button></div>';
+    app.innerHTML='<div class="enter">'+crest+'<p>'+(error===404?'Taklif eskirgan yoki stol band.':error===401?'Telegram orqali qayta kiring.':'Aloqa uzildi. Internetni tekshiring.')+'</p><button data-a="retry">Qayta urinish</button> <button data-a="close">Orqaga</button></div>';
    }else toast('Aloqa uzildi. Qayta ulanmoqda…');
    return
  }
  if(value.phase==='idle')return closeGame();
  until=Date.now()+(value.ms||0);
  if(g&&g.phase===value.phase&&g.match===value.match&&g.rev===value.rev&&g.count===value.count)return;
- if(g?.phase==='defend'&&value.log?.[0]!==g.log[0])toast(value.log[0]);
- if(modal.open&&value.phase==='end')modal.close();
+ if(g?.log&&value.log?.[0]!==g.log[0]&&value.log?.length)toast(value.log[0]);
+ if(modal.open&&(value.phase==='end'||g?.phase==='wait'))modal.close();
  g=value;selected=-1;draw()
 });
 function seat(i){
@@ -71,8 +73,9 @@ function draw(){
 
  if(g.phase==='wait'){
  app.innerHTML=`<div class="enter" id="waiting"><div class="brand">LEXORA · HUQUQIY DURAK</div>${crest}
- <h1>Raqiblar kutilmoqda</h1><div class="slots">${[0,1,2].map(i=>'<b class="'+(i<g.count?'ready':'')+'">'+(i===0?'Siz':i<g.count?'✓':'…')+'</b>').join('')}</div>
- <strong role="status">${g.count} / 3 o‘yinchi</strong><p>Uchinchi o‘yinchi qo‘shilishi bilan kartalar avtomatik tarqatiladi.</p>
+ <h1>Raqiblar kutilmoqda</h1><div class="slots">${Array.from({length:g.size},(_,i)=>i).map(i=>'<b class="'+(i<g.count?'ready':'')+'">'+(i===0?'Siz':i<g.count?'✓':'…')+'</b>').join('')}</div>
+ <strong role="status">${g.count} / ${g.size} o‘yinchi</strong><p>Yana ${g.size-g.count} kishi qo‘shilsa, o‘yin boshlanadi.</p>
+ ${g.code?'<button class="cta" data-a="share">Do‘stni taklif qilish</button><p>Taklif kodi <button data-a="copy" class="gold">'+esc(g.code)+'</button></p><p><small>Kodni nusxalash uchun bosing. O‘yin boshlanguncha shu oynani ochiq qoldiring.</small></p>':''}
  <button data-a="rules">Qoidalar</button> <button data-a="cancelWait">Navbatdan chiqish</button></div>`;return
  }
  if(g.phase==='end'){
@@ -88,7 +91,7 @@ function draw(){
  const position=$('.hand')?.scrollLeft||0;
  app.innerHTML=`<div class="board">
  <header><button data-a="leave" aria-label="Chiqish">←</button><strong>Huquqiy Durak</strong><span class="xp">✦ ${p.xp} XP</span><button data-a="rules">?</button></header>
- <div class="foes">${foe((g.me+1)%3)+foe((g.me+2)%3)}</div>
+ <div class="foes n${g.players.length}">${Array.from({length:g.players.length-1},(_,i)=>foe((g.me+i+1)%g.players.length)).join("")}</div>
  <div class="felt"><div class="water">${symbol}</div>
  <div class="stock">${back}<em>${g.stock}</em><span class="trump" style="--s:${suits[g.trump][1]}">${symbol}${short[g.trump]}</span>Kozir</div>
  <div class="center"><div class="played">${g.table.map((x,k)=>x.answer?'<button aria-label="'+(k+1)+'-javobni ko‘rish" style="--s:'+suits[x.suit][1]+'" data-a="past" data-k="'+k+'">'+symbol+'<i>✓</i></button>':'').join('')}</div>${open}
@@ -106,18 +109,27 @@ function draw(){
 }
 function select(k){
  const c=g.hand[k];if(!c)return;
- if(selected===k&&c.enabled)return move('play',{index:k});
+ if(selected===k&&c.enabled&&$('.flip')?.dataset.show!=='1')return move('play',{index:k});
  selected=k;$('.zoom')?.remove();
  document.querySelectorAll('.fan button').forEach((b,n)=>b.classList.toggle('selected',k===n));
  $('.board').insertAdjacentHTML('beforeend',`<div class="zoom"><div class="row"><strong style="color:${suits[c.suit][1]}">${suits[c.suit][0]} · ${k+1}</strong><button data-a="cancel">×</button></div>
- <p>${esc(c.text)}</p><div class="row"><button data-a="prev" aria-label="Oldingi karta">‹</button>${c.enabled?'<button class="cta" data-a="play">'+(g.phase==='defend'?'Javob berish':'Stolga tashlash')+'</button>':g.turn===g.me?'Mos kelmaydi':'Navbatingizni kuting.'}<button data-a="next" aria-label="Keyingi karta">›</button></div></div>`);
+ <button class="flip" data-a="flip">Ag‘darish</button><p id="face">${esc(c.text)}</p><div class="row"><button data-a="prev" aria-label="Oldingi karta">‹</button>${c.enabled?'<button class="cta" data-a="play">'+(g.phase==='defend'?'Javob berish':'Stolga tashlash')+'</button>':g.turn===g.me?'Mos kelmaydi':'Navbatingizni kuting.'}<button data-a="next" aria-label="Keyingi karta">›</button></div></div>`);
 }
 app.onclick=async e=>{
  const b=e.target.closest('[data-a]');if(!b)return;
  const a=b.dataset.a,k=Number(b.dataset.k);
  if(a==='rules')return rules();
 
- if(a==='retry')return move('start');
+ if(a==='share')return send('hd-share',{body:{code:g.code}});
+ if(a==='copy'){try{await navigator.clipboard.writeText(g.code);toast('Kod nusxalandi')}catch{show('<p>Taklif kodi</p><input readonly value="'+esc(g.code)+'">')}return}
+ if(a==='flip'){
+   const flipped=b.dataset.show!=='1';
+   b.dataset.show=flipped?'1':'0';
+   b.textContent=flipped?'Qaytarish':'Ag‘darish';
+   $('#face').textContent=flipped?g.hand[selected].back:g.hand[selected].text;
+   $('.zoom .cta')?.toggleAttribute('disabled',flipped);return
+ }
+ if(a==='retry')return start();
  if(a==='close')return closeGame();
  if(['home','cancelWait','leave'].includes(a)){selected=-1;return exit()}
  if(a==='choose')return select(k);
@@ -137,7 +149,7 @@ app.onclick=async e=>{
 app.innerHTML='<div class="enter">'+crest+'<h1>Ulanmoqda…</h1></div>';
 if(parent===window)app.innerHTML='<div class="enter"><a class="gold" href="/">Ilovaga qaytish</a></div>';
 else{
- move(location.hash==='#resume'?'poll':'start');
+ if(mode==='resume')move('poll');else start();
  const poll=()=>{if(g&&!document.hidden&&g.phase!=='end')move('poll')};
  setInterval(poll,1600);setInterval(clock,250);document.addEventListener('visibilitychange',poll)
 }

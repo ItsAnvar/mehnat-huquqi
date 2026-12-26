@@ -1,40 +1,42 @@
 import assert from 'node:assert/strict';
-import cards from './durak-cards.mjs';
 import {create,act,view} from './durak-engine.mjs';
-const users=['A','B','C'].map(id=>({id,name:id}));
-let g,now=1;
-function init(){
- g=create(users[0]);
- for(let i=1;i<3;i++)act(g,users[i],{op:'join'},now);
- assert.equal(g.deck.length,18);assert.deepEqual(g.players.map(p=>p.hand.length),[6,6,6]);
- assert.throws(()=>act(g,{id:'4'},{op:'join'},now));
-}
-const turn=(op,index)=>act(g,users[g.turn],{op,index,rev:g.rev},now);
-const correct=()=>g.choices.indexOf(g.table.at(-1).id);
-function check(){
- const ids=[...g.table.map(x=>x.id),...g.out,...g.deck,...g.players.flatMap(p=>p.hand)];
- assert.equal(ids.length,36);assert.equal(new Set(ids).size,36);
- assert(g.table.length<=6);
- for(let i=0;i<3;i++)assert(view(g,users[i],now).players.every(p=>!p.hand&&!p.uid));
- if(g.phase==='defend'){
-  assert.equal(g.choices.length,g.players[g.defend].hand.length);
-  assert.equal(new Set(g.choices).size,g.choices.length);assert(correct()>=0);
+import cards from './durak-cards.mjs';
+const users=Array.from({length:4},(_,i)=>({id:String(i),name:'Sinov '+i}));
+const answer=id=>cards.find(c=>c.id===id).answer;
+for(const size of [2,3,4]){
+ let taken=0,closed=0;
+ for(let n=0;n<100;n++){
+  const g=create(users[0],size);
+  for(let i=1;i<size;i++)act(g,users[i],{op:'join'},1);
+  assert.equal(g.deck.length,36-size*6);
+  const pair={...g.pair};
+  const check=()=>{
+    const ids=[...g.deck,...g.out,...g.players.flatMap(p=>p.hand),...g.table.map(t=>t.id)];
+    assert.equal(ids.length,36);assert.equal(new Set(ids).size,36);
+    assert.deepEqual(pair,g.pair);
+    for(const id of ids){assert.notEqual(id,pair[id]);assert.equal(pair[pair[id]],id)}
+  };
+  for(let j=0;g.phase!=='end'&&j<500;j++){
+   check();
+   const u=users[g.turn],v=view(g,u,2),p=g.players[g.turn],d=g.players[g.defend];
+   assert(v.players.every(x=>!x.hand&&!x.uid));
+   if(g.phase==='defend'){
+     const target=g.table.at(-1).id,index=p.hand.indexOf(pair[target]);
+     assert(index>=0);assert.equal(v.hand[index].text,answer(target));
+     assert.equal(v.hand.filter(c=>c.text===answer(target)).length,1);
+     if(v.help){act(g,u,{op:'help',rev:g.rev},2);assert(!g.disabled.includes(index))}
+     act(g,u,{op:'play',index,rev:g.rev},2);closed++;
+     assert(g.out.includes(pair[target]));
+   }else{
+     const index=v.hand.findIndex(x=>x.enabled),id=p.hand[index];
+     assert(index>=0);assert.equal(v.hand[index].back,answer(pair[id]));
+     const missing=!d.hand.includes(pair[id]);
+     act(g,u,{op:'play',index,rev:g.rev},2);
+     if(missing){assert(d.hand.includes(id));taken++}
+     else assert.equal(g.phase,'defend');
+   }
+  }
+  check();assert.equal(g.phase,'end');assert(g.order.length>=size-1);assert.equal(g.deck.length,0);
  }
+ assert(taken&&closed);console.log(size,'o‘yinchi · 100 partiya',taken,closed);
 }
-init();turn('play',0);const id=g.table[0].id,d=g.defend;
-turn('help');assert.equal(g.disabled.length,4);assert(!g.disabled.includes(correct()));
-turn('play',(correct()+1)%6===correct()?0:g.choices.findIndex((x,i)=>x!==id&&!g.disabled.includes(i)));
-assert(g.players[d].hand.includes(id));check();
-init();turn('play',0);const defender=g.defend;now=g.until+1;act(g,users[0],{op:'poll'},now);assert.equal(g.players[defender].hand.length,7);check();
-for(let i=0;i<100;i++){
- init();let n=0;
- while(g.phase!=='end'&&n++<500){
-   check();const player=g.players[g.turn];
-   if(g.phase==='defend')turn('play',n%7===0&&player.hand.length>1?(correct()+1)%player.hand.length:correct());
-   else if(g.phase==='extra'&&n%3===0)turn('pass');
-   else turn('play',view(g,users[g.turn],now).hand.findIndex(x=>x.enabled));
- }
- check();assert.equal(g.phase,'end');assert.equal(g.deck.length,0);assert(g.order.length>=2);
- assert.equal(g.players.filter(p=>p.hand.length>0).length,g.loser<0?0:1);
-}
-console.log('100 ta partiya, kozir, vaqt, pas, 50/50, ko‘tarish va maxfiylik sinovlari o‘tdi.')

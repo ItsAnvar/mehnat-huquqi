@@ -11,9 +11,9 @@ const DB={prepare(query){
  const worker=(await import('./worker.mjs')).makeWorker(async id=>({id,name:id==='801'?'Dilnoza Aliyeva':({'850':'Aziza','851':'Sardor','852':'Madina'})[id]||'Admin'}));
  const browser=await chromium.launch({channel:'chrome',headless:true});
  const errors=[];
- async function device(id,width){
+ async function device(id,width,param=''){
   const p=await browser.newPage({viewport:{width,height:820}});
-  p.setDefaultTimeout(7500);p.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});
+  p.setDefaultTimeout(7500);p.on('pageerror',e=>{errors.push(e.message);console.error(e.stack)});
   await p.route('**/*',async route=>{
     const req=route.request(),url=new URL(req.url());
     if(url.hostname!=='test.local')return route.fulfill({contentType:'application/javascript',body:''});
@@ -25,7 +25,7 @@ const DB={prepare(query){
     const res=await worker.fetch(new Request(req.url(),{method:'POST',body:req.postData(),headers:req.headers()}),{DB,BOT_ID:'1',ADMIN_ID:'800',ASSETS});
     return route.fulfill({status:res.status,contentType:'application/json',body:await res.text()});
   });
-  await p.goto('https://test.local/'+(id?'#tgWebAppData='+id:'admin.html'));return p;
+  await p.goto('https://test.local/'+(id?param+'#tgWebAppData='+id:'admin.html'));return p;
  }
  try{
  const a=await device('801',320);await a.click('#profileBtn');assert.equal(await a.locator('#mgOpen').count(),0);
@@ -74,7 +74,7 @@ const DB={prepare(query){
  const trio=[],frames=[];
  for(const [i,width] of [320,390,768].entries()){
    const p=await device(String(850+i),width);
-   trio.push(p);await p.click('#play');await p.click('#hdStart');
+   trio.push(p);await p.click('#play');await p.selectOption('#hdSize','3');await p.click('#hdStart');
    const f=p.frameLocator('#hdFrame');frames.push(f);
    if(i===0){
      await f.locator('[data-a=cancelWait]').click();
@@ -87,7 +87,10 @@ const DB={prepare(query){
  const current=async()=>frames[(await Promise.all(frames.map(f=>f.locator('.me .active').count()))).indexOf(1)];
  for(const f of frames)assert.equal(await f.locator('.fan button').count(),6);
  const attacker=await current();
- await attacker.locator('.fan button').last().click();
+ const match=JSON.parse(sql.prepare('SELECT state FROM hd_rooms ORDER BY updated DESC LIMIT 1').get().state);
+ const index=match.players[match.turn].hand.findIndex(id=>match.players[match.defend].hand.includes(match.pair[id]));
+ await attacker.locator('.fan button').nth(index).evaluate(b=>b.click());
+ await attacker.locator('[data-a=flip]').click();await attacker.locator('[data-a=flip]').click();
  await attacker.locator('[data-a=play]').click();
  await Promise.all(frames.map(f=>f.locator('[data-a=focus]').waitFor()));
  const defender=await current();await defender.locator('[data-a=help]').click();
@@ -98,10 +101,17 @@ const DB={prepare(query){
  trio[0].once('dialog',d=>d.accept());await frames[0].locator('[data-a=leave]').click();
  await frames[1].locator('[data-a=home]').click();
  console.log('Durak · uch mobil oyna OK');
+ const group=[];
+ for(let i=0;i<4;i++){
+   const p=await device(String(860+i),320,i===3?'?tgWebAppStartParam=hd_'+await group[0].locator('[data-a=copy]').innerText():'');if(i!==3)await p.click('#play');
+   if(!i){await p.selectOption('#hdSize','4');await p.click('#hdInvite')}
+   else if(i!==3){await p.fill('#hdCode',await group[0].locator('[data-a=copy]').innerText());await p.click('#hdJoin button')}
+   group.push(p.frameLocator('#hdFrame'));
+ }
+ await Promise.all(group.map(f=>f.locator('.foes.n4').waitFor()));
+ await group[0].locator('.board').screenshot({path:'durak-four.png'});
+ console.log('Durak · yopiq to‘rt kishilik stol OK');
  assert.deepEqual(errors,[]);console.log('Admin panel, mobil kirish, murojaat, xabar, veb-kod va chiqish OK');
  }finally{await browser.close();sql.close()}
 })()
-
-
-
 

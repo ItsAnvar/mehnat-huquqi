@@ -246,7 +246,7 @@ console.log('CMS ruxsatlari, qoralama, nashr, yashirish, versiyalar va tiklash t
  assert.equal((await game(0,'start')).count,1);
  assert.equal((await game(0,'cancel')).phase,'idle');
  assert.equal((await game(0,'poll')).phase,'idle');
- for(let i=0;i<6;i++)await game(i,'start');
+ for(let i=0;i<6;i++)await game(i,'start',{size:3});
  const seats=await Promise.all(players.map((_,i)=>game(i,'poll')));
  assert.equal(new Set(seats.map(s=>s.match)).size,2);
  const {match,rev,turn}=seats[0];
@@ -256,7 +256,7 @@ console.log('CMS ruxsatlari, qoralama, nashr, yashirish, versiyalar va tiklash t
  assert.equal(new Set(all).size,36);
  for(const suit of ['green','blue','red','purple'])assert.equal(all.filter(id=>cards.find(c=>c.id===id).suit===suit).length,9);
  assert(seats.every(s=>s.hand.length===6&&s.players.every(p=>!p.uid&&!p.hand)));
- const play={match,rev,index:0};
+ const play={match,rev,index:initial.players[turn].hand.findIndex(id=>initial.players[initial.defend].hand.includes(initial.pair[id]))};
  assert.equal((await game(3,'play',play)).status,409);
  assert.equal((await game((turn+1)%3,'play',play)).status,409);
  const v=await game(turn,'play',play);
@@ -264,7 +264,7 @@ console.log('CMS ruxsatlari, qoralama, nashr, yashirish, versiyalar va tiklash t
  assert.equal((await game(turn,'play',play)).status,409);
  const h=await game(v.turn,'help',{match,rev:v.rev});
  assert.equal(h.hand.filter(c=>c.enabled).length,2);
- const d=state(),index=d.choices.indexOf(d.table[0].id);
+ const d=state(),index=d.players[v.turn].hand.indexOf(d.pair[d.table[0].id]);
  const after=await game(v.turn,'play',{match,rev:h.rev,index});
  assert.equal(after.players[v.turn].xp,10);
  assert.equal((await game(0,'leave',{match,rev:after.rev})).phase,'idle');
@@ -272,4 +272,18 @@ console.log('CMS ruxsatlari, qoralama, nashr, yashirish, versiyalar va tiklash t
  assert.equal((await game(1,'finish',{match})).phase,'idle');
  assert.equal((await game(3,'poll')).phase,'attack');
  console.log('Durak · ikki stol, navbat, maxfiy qo‘l, ranglar, yurish va chiqish OK');
+
+ assert.equal((await game(0,'start',{size:5})).status,400);
+ const invite=await game(0,'start',{size:4,private:true});
+ assert.match(invite.code,/^[A-F0-9]{12}$/);
+ assert.equal((await game(1,'start',{size:4})).count,1);
+ await game(1,'cancel');
+ assert.equal((await game(1,'start',{code:'FFFF00001234'})).status,404);
+ assert.equal((await game(1,'start',{code:invite.code})).count,2);
+ assert.equal((await game(0,'cancel')).phase,'idle');
+ assert.equal((await game(1,'poll')).phase,'idle');
+ assert.equal((await game(1,'start',{code:invite.code})).status,404);
+ const pair=await game(0,'start',{private:true,size:2});
+ assert.equal((await game(1,'start',{code:pair.code})).players.length,2);
+ console.log('Taklif, yopiq stol va bekor qilish OK');
 }
