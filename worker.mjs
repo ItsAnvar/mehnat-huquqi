@@ -2,6 +2,7 @@
 import {owner,manage} from './management.mjs';
 import {publications} from './cms.mjs';
 import {matchmaking} from './durak-match.mjs';
+import {validNotariat} from './subject-api.mjs';
 const TG_KEY = 'e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d';
 const utf = new TextEncoder();
 const hex = bytes => Array.from(bytes, b => b.toString(16).padStart(2,'0')).join('');
@@ -124,7 +125,7 @@ async function handle(req,env,authenticate){
   const db=env.DB, sql=(s,...args)=>db.prepare(s).bind(...args);
   const read=(id,subject)=>sql('SELECT data,revision,updated FROM progress WHERE user_id=? AND subject=?',id,subject);
   const subject=body.subject;
-  if(subject!=='mehnat') return err(404);
+  if(subject!=='mehnat'&&!(subject==='notariat'&&(path==='/api/subject'||path==='/api/progress'))) return err(404);
   if(path==='/api/materials')return publications({db,sql,body,reply});
   if(path==='/api/login'){
     const user=await authenticate(body.initData,env.BOT_ID);
@@ -153,6 +154,11 @@ async function handle(req,env,authenticate){
   }
   if(!session)return err(401);
   const id=session.user_id, rev=body.revision;
+  if(path==='/api/subject'){
+    if(subject!=='notariat')return err(404);
+    const row=await read(id,subject).first();
+    return reply({data:row?JSON.parse(row.data):null,revision:row?.revision??0,updated:row?.updated??null});
+  }
   if(path==='/api/durak')return matchmaking({db,sql,id,body,reply,err});
   if(path==='/api/writing')return writtenAnswers(sql,id,subject,body);
   if(!natural(rev))return err(400);
@@ -163,14 +169,19 @@ async function handle(req,env,authenticate){
     return res.meta.changes===1?reply({profile,revision:rev+1}):err(409);
   }
   if(path!=='/api/progress')return err(404);
-  if(!safeSnapshot(body.data))return err(400);
+  const validate=subject==='notariat'?validNotariat:safeSnapshot;
+  if(!validate(body.data))return err(400);
   const data=JSON.stringify(body.data);
   const change=rev===0
     ?sql('INSERT OR IGNORE INTO progress VALUES (?,?,?,1,?)',id,subject,data,now())
     :sql('UPDATE progress SET data=?,revision=revision+1,updated=? WHERE user_id=? AND subject=? AND revision=?',data,now(),id,subject,rev);
-  const [result,latest]=await db.batch([change,read(id,subject)]);
+  const batch=[change,read(id,subject)];
+  // Amaldagi D1 bazasida faqat mehnat fani bo‘lishi mumkin. Birinchi saqlashda
+  // yetishmayotgan fan va natija bitta tranzaksiyada qo‘shiladi.
+  if(subject==='notariat'&&rev===0)batch.unshift(sql('INSERT OR IGNORE INTO subjects(id,title) VALUES(?,?)',subject,'Notariat'));
+  const [result,latest]=(await db.batch(batch)).slice(-2);
   const current=latest.results[0];
-  if(!result.meta.changes&&current?.data!==data)return reply({revision:current?.revision??0,updated:current?.updated},409);
+  if(!result.meta.changes&&current?.data!==data)return reply(subject==='notariat'?{data:current?JSON.parse(current.data):null,revision:current?.revision??0,updated:current?.updated??null}:{revision:current?.revision??0,updated:current?.updated},409);
   return reply({revision:current.revision});
 }
 

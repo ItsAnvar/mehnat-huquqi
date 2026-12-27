@@ -10,7 +10,7 @@ function replace(find,by){
 const stripExports=src=>src.replace(/^export\s+/gm,'');
 replace('<style>:root','<style>html:has(body.loading){background:#101a21}:root');
 replace('initial-scale=1','initial-scale=1, viewport-fit=cover');
-replace('</style>',read('ui.css')+'\n'+read('stats.css')+'\n'+read('sessiya.css')+'\n'+read('admin.css')+'</style>');
+replace('</style>',read('ui.css')+'\n'+read('stats.css')+'\n'+read('sessiya.css')+'\n'+read('admin.css')+'\n'+read('lexora.css')+'</style>');
 replace('<main class="wrap">','<main class="wrap"><div id="noticeBar" role="status" hidden></div>');
 replace('<footer>','<button id="reportLink">Xatolik haqida xabar berish</button><footer>');
 replace('<section id="game" class="card" hidden aria-label="Atamalar bellashuvi"></section>',`<section id="game" hidden aria-label="O‘yinlar">
@@ -45,7 +45,8 @@ replace('<header>',`<body class="loading">
 <div id="loader" role="status" aria-label="Ilova yuklanmoqda">${read('loading-book.svg')}</div>
 <header>`);
 replace('</header>','</header><button id="syncAlert" hidden></button>');
-replace('id="historyBtn"','id="historyBtn" title="Natijalarim" aria-label="Natijalarim"');
+replace('<i data-i="chart"></i>Natijalarim','<i data-i="clock"></i>Tarix');
+replace('id="historyBtn"','id="historyBtn" title="Testlar tarixi" aria-label="Testlar tarixi"');
 replace('<button id="theme" class="square"></button>',`<button id="theme" class="square"></button>
 <button class="square" id="profileBtn" aria-label="Shaxsiy kabinet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="8" r="4"/><path d="M4.5 21v-2a7.5 5 0 0 1 15 0v2" stroke-linecap="round"/></svg></button>`);
 replace('Kalkulyatorlar</button>','Hisoblash</button>');
@@ -76,17 +77,25 @@ replace('const area=el(\'errors\'),ids=state.missed;', "const area=el('errors'),
 replace("if(!state.missed.length)return page('mistakes');s=create(true,[...state.missed])","const todo=state.missed.filter(id=>questions[id]&&!questions[id].hidden);if(!todo.length)return page('mistakes');s=create(true,todo)");
 replace('save();if(s.done&&!review)return results();', 'if(!s.ids.length){paper.innerHTML="<p>Bu mavzuda hozircha ochiq savol yo‘q.</p>";return}save();if(s.done&&!review)return results();');
 replace("if(!document.hidden&&!s.done","if(!document.hidden&&s.ids.length&&!s.done");
+replace('<title>Mehnat huquqi — Testlar, kazuslar, sessiya, xatolar, o‘yin va kalkulyatorlar</title>','<title>Lexora — Yuridik fanlar</title>');
+const art=html.match(/<svg class="art"[\s\S]*?<\/svg>/)[0].replace('class="art"','class="lxArt"').replace('0 0 560 200','74 0 486 200').replace(/(id="|#)(g|b|p|col|leaf|sprig|pan|book)(?=["\)])/g,'$1lx$2');
+const home=read('lexora.html').replace('<!-- LABOUR_ART -->',art);
+replace('<div class="brand"><span data-i="scales"></span>Mehnat huquqi</div>',`<button id="lexBack" class="brand" aria-label="Lexora bosh sahifasi"><i class="lxArrow" data-i="left"></i><span data-i="scales"></span>Lexora</button>`);
+replace('<div class="tools">','<div class="tools"><button id="lexResults" title="Umumiy natijalar" aria-label="Umumiy natijalar"><i data-i="chart"></i><span>Umumiy natijalar</span></button>');
+replace('<main class="wrap"><div id="noticeBar" role="status" hidden></div>', '<div class="wrap"><div id="noticeBar" role="status" hidden></div></div>'+home+'<main class="wrap">');
+replace('function page(key){',"function page(key){\n showArea(key==='play'?'games':'mehnat');");
+replace('if(!document.hidden&&s.ids.length','if(el(\'lexHome\').hidden&&!document.hidden&&s.ids.length');
 const split=html.indexOf('state.sessions??=');
 assert(split>0);
 const original=html.slice(split,html.lastIndexOf('</script>'));
 const statsBundle=[stripExports(read('stats.js')),stripExports(read('stats-ui.js')),read('writing.js'),read('sessiya.js'),'const theoryBank='+JSON.stringify(theory).replaceAll('<','\\u003c')+';'].join('\n');
 const cmsCode=stripExports(read('cms-shared.mjs'))+'\n'+read('cms-ui.js');
-const code=[cmsCode,read('cms-client.js'),read('admin.js'),read('client.js').replace('// STATS_MODULES',()=>statsBundle).replace('// ORIGINAL',()=>original)].join('\n');
+const code=[cmsCode,read('lexora.js'),read('cms-client.js'),read('admin.js'),read('client.js').replace('// STATS_MODULES',()=>statsBundle).replace('// ORIGINAL',()=>original)].join('\n');
 html=html.slice(0,split)+code+'\n</script></body></html>';
 new Function(html.split('<script>')[1].split('</script>')[0]);
 fs.mkdirSync('dist',{recursive:true});
 fs.writeFileSync('dist/index.html',html);
-for(const file of ['admin.html','admin.css','durak.html','durak.css','durak.js'])fs.writeFileSync('dist/'+file,read(file));
+for(const file of ['admin.html','admin.css','notariat.html','durak.html','durak.css','durak.js'])fs.writeFileSync('dist/'+file,read(file));
 fs.writeFileSync('dist/admin.js',cmsCode+'\n'+read('admin.js'));
 fs.writeFileSync('dist/_headers',`/admin*
   X-Frame-Options: DENY

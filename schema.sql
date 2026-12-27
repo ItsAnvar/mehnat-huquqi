@@ -5,6 +5,8 @@ CREATE TABLE IF NOT EXISTS users (
 );
 CREATE TABLE IF NOT EXISTS subjects (id TEXT PRIMARY KEY, title TEXT NOT NULL);
 INSERT OR IGNORE INTO subjects VALUES ('mehnat','Mehnat huquqi');
+INSERT OR IGNORE INTO subjects(id,title) VALUES
+  ('notariat','Notariat');
 CREATE TABLE IF NOT EXISTS progress (
   user_id TEXT NOT NULL REFERENCES users(id),
   subject TEXT NOT NULL REFERENCES subjects(id),

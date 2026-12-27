@@ -1,0 +1,4223 @@
+<!doctype html>
+<html lang="uz" data-subject="notariat" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lexora — Notariat</title>
+  <meta name="description" content="O‘zbekiston Respublikasi qonunchilik hujjatlariga asoslangan Lexora yuridik o‘quv platformasining Notariat moduli." />
+  <meta property="og:title" content="Lexora — Notariat" />
+  <meta property="og:description" content="O‘zbekiston Respublikasi qonunchilik hujjatlariga asoslangan Lexora yuridik o‘quv platformasining Notariat moduli." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    /* =====================================================================
+       LEXORA (lp-) — MINIMALIST DIZAYN VA DINAMIK FAN TEMALARI TIZIMI
+       ===================================================================== */
+    :root {
+      --lp-font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      --lp-font-doc: Georgia, 'Times New Roman', 'Liberation Serif', serif;
+
+      /* Yorug‘ rejim: yengil minimalist oq va havorang-kulrang sirtlar */
+      --lp-bg: #F4F6FB;
+      --lp-surface: #FFFFFF;
+      --lp-surface-soft: #EEF1F8;
+      --lp-surface-hover: #E7ECF6;
+      --lp-text: #0F172A;
+      --lp-text-secondary: #475569;
+      --lp-text-muted: #64748B;
+      --lp-border: #E5E9F2;
+      --lp-border-strong: #CBD5E1;
+      --lp-header-bg: rgba(244, 246, 251, 0.88);
+      --lp-nav-bg: rgba(255, 255, 255, 0.94);
+
+      /* Dinamik fan aksentlari (standart: Notariat) */
+      --lp-primary: #4353E8;
+      --lp-primary-hover: #3544CC;
+      --lp-primary-contrast: #FFFFFF;
+      --lp-primary-soft: #EEF0FD;
+      --lp-primary-ring: rgba(67, 83, 232, 0.22);
+      --lp-ink-btn: #111827;
+      --lp-ink-btn-hover: #1E293B;
+
+      /* Semantik ranglar */
+      --lp-ok: #059669;
+      --lp-ok-bg: #ECFDF5;
+      --lp-ok-border: #A7F3D0;
+      --lp-err: #DC2626;
+      --lp-err-bg: #FEF2F2;
+      --lp-err-border: #FECACA;
+      --lp-warn: #B45309;
+      --lp-warn-bg: #FFFBEB;
+      --lp-warn-border: #FDE68A;
+      --lp-sky: #0284C7;
+      --lp-sky-bg: #F0F9FF;
+
+      /* Mini oq yuridik hujjat varag‘i (har doim aniq oq list!) */
+      --lp-sheet-bg: #FFFFFF;
+      --lp-sheet-ink: #111827;
+      --lp-sheet-muted: #4B5563;
+      --lp-sheet-rule: #D1D5DB;
+      --lp-sheet-err: #C81E1E;
+      --lp-sheet-err-bg: rgba(220, 38, 38, 0.08);
+      --lp-sheet-ok: #047857;
+      --lp-sheet-ok-bg: rgba(5, 150, 105, 0.07);
+      --lp-sheet-active-bg: rgba(67, 83, 232, 0.06);
+
+      --lp-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --lp-shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --lp-shadow-md: 0 14px 36px rgba(15, 23, 42, 0.12);
+      --lp-shadow-sheet: 0 10px 30px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.06);
+
+      --lp-radius-sm: 10px;
+      --lp-radius-md: 14px;
+      --lp-radius-lg: 20px;
+      --lp-radius-pill: 999px;
+    }
+
+    /* Kelajakdagi fanlar uchun tayyor dinamik aksentlar */
+    html[data-subject="notariat"] {
+      --lp-primary: #4353E8;
+      --lp-primary-hover: #3544CC;
+      --lp-primary-soft: #EEF0FD;
+      --lp-primary-ring: rgba(67, 83, 232, 0.22);
+    }
+
+    html[data-subject="mehnat"] {
+      --lp-primary: #059669;
+      --lp-primary-hover: #047857;
+      --lp-primary-soft: #ECFDF5;
+      --lp-primary-ring: rgba(5, 150, 105, 0.22);
+    }
+
+    html[data-subject="fuqarolik"] {
+      --lp-primary: #C2410C;
+      --lp-primary-hover: #9A3412;
+      --lp-primary-soft: #FFF7ED;
+      --lp-primary-ring: rgba(194, 65, 12, 0.22);
+    }
+
+    html[data-subject="jinoyat"] {
+      --lp-primary: #0F766E;
+      --lp-primary-hover: #115E59;
+      --lp-primary-soft: #F0FDFA;
+      --lp-primary-ring: rgba(15, 118, 110, 0.22);
+    }
+
+    /* Tungi rejim */
+    html[data-theme="dark"] {
+      --lp-bg: #0D111A;
+      --lp-surface: #151B28;
+      --lp-surface-soft: #1D2536;
+      --lp-surface-hover: #263147;
+      --lp-text: #F1F5F9;
+      --lp-text-secondary: #B7C2D4;
+      --lp-text-muted: #8B9BB3;
+      --lp-border: #232E42;
+      --lp-border-strong: #32405A;
+      --lp-header-bg: rgba(13, 17, 26, 0.88);
+      --lp-nav-bg: rgba(21, 27, 40, 0.94);
+
+      --lp-ink-btn: #F1F5F9;
+      --lp-ink-btn-hover: #E2E8F0;
+
+      --lp-ok: #34D399;
+      --lp-ok-bg: rgba(16, 185, 129, 0.14);
+      --lp-ok-border: rgba(52, 211, 153, 0.35);
+      --lp-err: #F87171;
+      --lp-err-bg: rgba(239, 68, 68, 0.15);
+      --lp-err-border: rgba(248, 113, 113, 0.36);
+      --lp-warn: #FBBF24;
+      --lp-warn-bg: rgba(245, 158, 11, 0.14);
+      --lp-warn-border: rgba(251, 191, 36, 0.35);
+      --lp-sky: #38BDF8;
+      --lp-sky-bg: rgba(56, 189, 248, 0.14);
+
+      /* Tungi rejimda ham mini oq hujjat varag‘i aniq oq/ivory list bo‘lib qoladi */
+      --lp-sheet-bg: #F8FAFC;
+      --lp-sheet-ink: #0F172A;
+      --lp-sheet-muted: #475569;
+      --lp-sheet-rule: #CBD5E1;
+      --lp-sheet-err: #C81E1E;
+      --lp-sheet-err-bg: rgba(220, 38, 38, 0.10);
+      --lp-sheet-ok: #047857;
+      --lp-sheet-ok-bg: rgba(5, 150, 105, 0.08);
+      --lp-sheet-active-bg: rgba(67, 83, 232, 0.08);
+
+      --lp-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --lp-shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.28);
+      --lp-shadow-md: 0 16px 40px rgba(0, 0, 0, 0.45);
+      --lp-shadow-sheet: 0 12px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    html[data-theme="dark"][data-subject="notariat"] {
+      --lp-primary: #7382F6;
+      --lp-primary-hover: #8996F8;
+      --lp-primary-soft: rgba(115, 130, 246, 0.16);
+      --lp-primary-ring: rgba(115, 130, 246, 0.3);
+    }
+
+    html[data-theme="dark"][data-subject="mehnat"] {
+      --lp-primary: #34D399;
+      --lp-primary-hover: #6EE7B7;
+      --lp-primary-soft: rgba(52, 211, 153, 0.16);
+      --lp-primary-ring: rgba(52, 211, 153, 0.3);
+    }
+
+    html[data-theme="dark"][data-subject="fuqarolik"] {
+      --lp-primary: #FB923C;
+      --lp-primary-hover: #FDBA74;
+      --lp-primary-soft: rgba(251, 146, 60, 0.16);
+      --lp-primary-ring: rgba(251, 146, 60, 0.3);
+    }
+
+    html[data-theme="dark"][data-subject="jinoyat"] {
+      --lp-primary: #2DD4BF;
+      --lp-primary-hover: #5EEAD4;
+      --lp-primary-soft: rgba(45, 212, 191, 0.16);
+      --lp-primary-ring: rgba(45, 212, 191, 0.3);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--lp-bg);
+      color: var(--lp-text);
+      font-family: var(--lp-font-ui);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--lp-primary);
+      outline-offset: 2px;
+    }
+
+    .lp-tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lp-container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ---------------- YUQORI PANEL (MINIMALIST HEADER) ---------------- */
+    .lp-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--lp-header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--lp-border);
+    }
+
+    .lp-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 62px;
+      padding: 8px 0;
+    }
+
+    .lp-brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .lp-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .lp-brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--lp-primary);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px var(--lp-primary-ring);
+    }
+
+    .lp-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.12;
+    }
+
+    .lp-brand-title {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+      color: var(--lp-text);
+    }
+
+    .lp-brand-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--lp-text-muted);
+      white-space: nowrap;
+    }
+
+    .lp-subject-switcher {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding-left: 12px;
+      border-left: 1px solid var(--lp-border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .lp-subject-switcher::-webkit-scrollbar {
+      display: none;
+    }
+
+    .lp-subject-btn {
+      background: transparent;
+      border: 0;
+      border-radius: var(--lp-radius-pill);
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--lp-text-secondary);
+      white-space: nowrap;
+      transition: background-color 0.16s, color 0.16s;
+    }
+
+    .lp-subject-btn:hover {
+      background: var(--lp-surface-soft);
+      color: var(--lp-text);
+    }
+
+    .lp-subject-btn[aria-pressed="true"] {
+      background: var(--lp-primary-soft);
+      color: var(--lp-primary);
+    }
+
+    .lp-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lp-chip-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--lp-radius-pill);
+      background: var(--lp-surface);
+      border: 1px solid var(--lp-border);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--lp-text);
+      white-space: nowrap;
+      box-shadow: var(--lp-shadow-xs);
+    }
+
+    .lp-streak-dot {
+      color: var(--lp-warn);
+      display: inline-flex;
+    }
+
+    .lp-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--lp-radius-pill);
+      background: var(--lp-surface);
+      border: 1px solid var(--lp-border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--lp-text);
+      white-space: nowrap;
+      box-shadow: var(--lp-shadow-xs);
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .lp-icon-btn:hover {
+      background: var(--lp-surface-soft);
+      border-color: var(--lp-border-strong);
+    }
+
+    .lp-icon-btn-circle {
+      width: 36px;
+      padding: 0;
+    }
+
+    .lp-mistake-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--lp-radius-pill);
+      background: var(--lp-surface-soft);
+      color: var(--lp-text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .lp-mistake-badge.lp-has-items {
+      background: var(--lp-err);
+      color: #FFFFFF;
+    }
+
+    /* ---------------- DESKTOP MASHQ TABLARI (SEGMENTED BAR) ---------------- */
+    .lp-tabs-desktop {
+      padding: 16px 0 0;
+    }
+
+    .lp-tabs-track {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      background: var(--lp-surface);
+      border: 1px solid var(--lp-border);
+      border-radius: var(--lp-radius-pill);
+      box-shadow: var(--lp-shadow-xs);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .lp-tabs-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .lp-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      flex: 1 0 auto;
+      min-height: 38px;
+      padding: 8px 14px;
+      border: 0;
+      border-radius: var(--lp-radius-pill);
+      background: transparent;
+      color: var(--lp-text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.16s, color 0.16s, box-shadow 0.16s;
+    }
+
+    .lp-tab-btn:hover {
+      background: var(--lp-surface-soft);
+      color: var(--lp-text);
+    }
+
+    .lp-tab-btn[aria-selected="true"] {
+      background: var(--lp-primary);
+      color: var(--lp-primary-contrast);
+      box-shadow: 0 4px 12px var(--lp-primary-ring);
+    }
+
+    .lp-tab-btn[aria-selected="true"] .lp-tab-prog {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .lp-tab-prog {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--lp-text-muted);
+    }
+
+    .lp-tab-btn[data-complete="true"]:not([aria-selected="true"]) .lp-tab-prog {
+      color: var(--lp-ok);
+    }
+
+    .lp-tab-icon {
+      display: inline-flex;
+    }
+
+    /* ---------------- MOBIL PASTKI NAVIGATSIYA ---------------- */
+    .lp-bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: var(--lp-nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--lp-border);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .lp-bottom-nav-inner {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 2px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .lp-bnav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 50px;
+      padding: 4px 2px;
+      border: 0;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--lp-text-muted);
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.1;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .lp-bnav-btn[aria-selected="true"] {
+      color: var(--lp-primary);
+      background: var(--lp-primary-soft);
+    }
+
+    .lp-bnav-icon {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 22px;
+    }
+
+    /* ---------------- ASOSIY MAYDON ---------------- */
+    .lp-main {
+      padding: 16px 0 48px;
+    }
+
+    /* ---------------- OVERVIEW DASHBOARD KARTASI (MINIMALIST RING + 4 TILE) ---------------- */
+    .lp-overview {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.35fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .lp-overview-card {
+      background: var(--lp-surface);
+      border: 1px solid var(--lp-border);
+      border-radius: var(--lp-radius-lg);
+      box-shadow: var(--lp-shadow-sm);
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .lp-ring-wrap {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+    }
+
+    .lp-ring-svg {
+      width: 78px;
+      height: 78px;
+      transform: rotate(-90deg);
+    }
+
+    .lp-ring-track {
+      fill: none;
+      stroke: var(--lp-surface-soft);
+      stroke-width: 8;
+    }
+
+    .lp-ring-fill {
+      fill: none;
+      stroke: var(--lp-primary);
+      stroke-width: 8;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.4s ease;
+    }
+
+    .lp-ring-label {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--lp-text);
+      letter-spacing: -0.02em;
+    }
+
+    .lp-overview-copy {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .lp-overview-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 0 0 2px;
+      line-height: 1.15;
+    }
+
+    .lp-overview-sub {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--lp-text-secondary);
+      line-height: 1.4;
+    }
+
+    .lp-overview-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--lp-text-muted);
+    }
+
+    .lp-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .lp-stat-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 13px 14px;
+      background: var(--lp-surface);
+      border: 1px solid var(--lp-border);
+      border-radius: var(--lp-radius-md);
+      box-shadow: var(--lp-shadow-sm);
+      text-align: left;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+
+    .lp-stat-tile:hover {
+      border-color: var(--lp-primary);
+      transform: translateY(-1px);
+    }
+
+    .lp-tile-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    .lp-tile-indigo { background: var(--lp-primary-soft); color: var(--lp-primary); }
+    .lp-tile-green { background: var(--lp-ok-bg); color: var(--lp-ok); }
+    .lp-tile-amber { background: var(--lp-warn-bg); color: var(--lp-warn); }
+    .lp-tile-sky { background: var(--lp-sky-bg); color: var(--lp-sky); }
+
+    .lp-tile-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--lp-text-muted);
+    }
+
+    .lp-tile-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--lp-text);
+      line-height: 1.1;
+    }
+
+    /* ---------------- UMUMIY BO‘LIM VA TUGMALAR ---------------- */
+    .lp-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .lp-section-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 2px;
+    }
+
+    .lp-section-sub {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--lp-text-secondary);
+      max-width: 64ch;
+    }
+
+    .lp-card {
+      background: var(--lp-surface);
+      border: 1px solid var(--lp-border);
+      border-radius: var(--lp-radius-lg);
+      box-shadow: var(--lp-shadow-sm);
+      padding: 20px;
+    }
+
+    .lp-sub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .lp-sub-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      min-height: 40px;
+      background: var(--lp-surface);
+      border: 1px solid var(--lp-border);
+      border-radius: var(--lp-radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--lp-text-secondary);
+      box-shadow: var(--lp-shadow-xs);
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .lp-sub-btn:hover {
+      background: var(--lp-surface-soft);
+      color: var(--lp-text);
+    }
+
+    .lp-sub-btn[aria-pressed="true"] {
+      background: var(--lp-primary);
+      border-color: var(--lp-primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px var(--lp-primary-ring);
+    }
+
+    .lp-sub-status {
+      font-size: 11.5px;
+      opacity: 0.88;
+    }
+
+    .lp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--lp-radius-pill);
+      border: 1px solid var(--lp-border);
+      background: var(--lp-surface);
+      color: var(--lp-text);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: var(--lp-shadow-xs);
+      transition: background-color 0.15s, border-color 0.15s, transform 0.08s;
+    }
+
+    .lp-btn:hover:not(:disabled) {
+      background: var(--lp-surface-soft);
+      border-color: var(--lp-border-strong);
+    }
+
+    .lp-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .lp-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .lp-btn-primary {
+      background: var(--lp-primary);
+      border-color: var(--lp-primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px var(--lp-primary-ring);
+    }
+
+    .lp-btn-primary:hover:not(:disabled) {
+      background: var(--lp-primary-hover);
+      border-color: var(--lp-primary-hover);
+    }
+
+    .lp-btn-ink {
+      background: var(--lp-ink-btn);
+      border-color: var(--lp-ink-btn);
+      color: var(--lp-surface);
+    }
+
+    .lp-btn-ink:hover:not(:disabled) {
+      background: var(--lp-ink-btn-hover);
+      border-color: var(--lp-ink-btn-hover);
+    }
+
+    .lp-btn-ok {
+      background: var(--lp-ok-bg);
+      border-color: var(--lp-ok-border);
+      color: var(--lp-ok);
+    }
+
+    .lp-btn-err {
+      background: var(--lp-err-bg);
+      border-color: var(--lp-err-border);
+      color: var(--lp-err);
+    }
+
+    .lp-btn-sm {
+      min-height: 36px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+    }
+
+    .lp-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* ---------------- 1-MASHQ: MINI OQ YURIDIK HUJJAT (SHEET) ---------------- */
+    .lp-audit-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .lp-doc-desk {
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Haqiqiy mini oq yuridik list */
+    .lp-sheet {
+      width: 100%;
+      max-width: 600px;
+      background: var(--lp-sheet-bg);
+      color: var(--lp-sheet-ink);
+      border: 1px solid var(--lp-sheet-rule);
+      border-radius: 6px;
+      padding: 28px 30px 24px;
+      box-shadow: var(--lp-shadow-sheet);
+      font-family: var(--lp-font-doc);
+      position: relative;
+    }
+
+    .lp-sheet-header {
+      text-align: center;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1.5px solid var(--lp-sheet-ink);
+    }
+
+    .lp-sheet-country {
+      font-family: var(--lp-font-ui);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lp-sheet-muted);
+      margin-bottom: 4px;
+    }
+
+    .lp-sheet-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin: 0 0 6px;
+      color: var(--lp-sheet-ink);
+    }
+
+    .lp-sheet-subrow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--lp-font-ui);
+      font-size: 11px;
+      color: var(--lp-sheet-muted);
+    }
+
+    .lp-sheet-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lp-sheet-clause {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--lp-sheet-ink);
+      font-family: var(--lp-font-doc);
+      font-size: 14.5px;
+      line-height: 1.62;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .lp-sheet-clause:hover {
+      background: rgba(15, 23, 42, 0.035);
+      border-color: var(--lp-sheet-rule);
+    }
+
+    .lp-sheet-clause[aria-current="true"] {
+      background: var(--lp-sheet-active-bg);
+      border-color: rgba(67, 83, 232, 0.45);
+    }
+
+    /* Hujjatda xato aniqlanganda yoki xato belgilanganda yozuvlar QIZIL rangga o'zgaradi! */
+    .lp-sheet-clause[data-state="found"],
+    .lp-sheet-clause[data-state="wrong-attempt"] {
+      color: var(--lp-sheet-err);
+      background: var(--lp-sheet-err-bg);
+      border-color: rgba(200, 30, 30, 0.35);
+    }
+
+    .lp-sheet-clause[data-state="found"] .lp-clause-text,
+    .lp-sheet-clause[data-state="wrong-attempt"] .lp-clause-text {
+      color: var(--lp-sheet-err);
+      text-decoration: underline;
+      text-decoration-color: rgba(200, 30, 30, 0.42);
+      text-underline-offset: 3px;
+    }
+
+    .lp-sheet-clause[data-state="clean-checked"] {
+      background: var(--lp-sheet-ok-bg);
+      border-color: rgba(4, 120, 87, 0.25);
+    }
+
+    .lp-clause-num {
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .lp-clause-mark {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-family: var(--lp-font-ui);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .lp-clause-mark-err {
+      background: rgba(200, 30, 30, 0.14);
+      color: var(--lp-sheet-err);
+    }
+
+    .lp-clause-mark-ok {
+      background: rgba(4, 120, 87, 0.14);
+      color: var(--lp-sheet-ok);
+    }
+
+    .lp-sheet-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--lp-sheet-rule);
+      font-family: var(--lp-font-ui);
+      font-size: 11px;
+      color: var(--lp-sheet-muted);
+    }
+
+    .lp-sheet-sign {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .lp-sign-line {
+      width: 120px;
+      border-bottom: 1px solid var(--lp-sheet-muted);
+      height: 14px;
+    }
+
+    .lp-sheet-seal {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(67, 83, 232, 0.35);
+      color: rgba(67, 83, 232, 0.55);
+      display: grid;
+      place-items: center;
+      font-family: var(--lp-font-ui);
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-align: center;
+      line-height: 1.1;
+      flex-shrink: 0;
+    }
+
+    .lp-sheet-hint {
+      font-family: var(--lp-font-ui);
+      font-size: 11.5px;
+      color: var(--lp-sheet-muted);
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* Ekspertiza tahlil paneli */
+    .lp-inspector {
+      position: sticky;
+      top: 78px;
+      background: var(--lp-surface);
+      border: 1px solid var(--lp-border);
+      border-radius: var(--lp-radius-lg);
+      padding: 20px;
+      box-shadow: var(--lp-shadow-sm);
+    }
+
+    .lp-inspector-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .lp-inspector-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .lp-inspector-text {
+      font-size: 13.5px;
+      color: var(--lp-text-secondary);
+      margin: 0 0 12px;
+    }
+
+    .lp-legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--lp-text-muted);
+    }
+
+    .lp-legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: -1px;
+    }
+
+    .lp-option-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lp-option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--lp-radius-md);
+      border: 1px solid var(--lp-border);
+      background: var(--lp-surface);
+      font-size: 13.5px;
+      line-height: 1.42;
+      color: var(--lp-text);
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .lp-option-btn:hover:not(:disabled) {
+      background: var(--lp-primary-soft);
+      border-color: var(--lp-primary);
+    }
+
+    .lp-option-btn[data-grade="ok"] {
+      background: var(--lp-ok-bg);
+      border-color: var(--lp-ok-border);
+      color: var(--lp-ok);
+      font-weight: 600;
+    }
+
+    .lp-option-btn[data-grade="err"] {
+      background: var(--lp-err-bg);
+      border-color: var(--lp-err-border);
+      color: var(--lp-err);
+    }
+
+    /* ---------------- IZOH / FEEDBACK QUTISI ---------------- */
+    .lp-feedback {
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-radius: var(--lp-radius-md);
+      border: 1px solid var(--lp-border);
+      background: var(--lp-surface-soft);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    .lp-feedback-ok {
+      background: var(--lp-ok-bg);
+      border-color: var(--lp-ok-border);
+    }
+
+    .lp-feedback-err {
+      background: var(--lp-err-bg);
+      border-color: var(--lp-err-border);
+    }
+
+    .lp-feedback-warn {
+      background: var(--lp-warn-bg);
+      border-color: var(--lp-warn-border);
+    }
+
+    .lp-feedback-head {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lp-feedback-ok .lp-feedback-head { color: var(--lp-ok); }
+    .lp-feedback-err .lp-feedback-head { color: var(--lp-err); }
+    .lp-feedback-warn .lp-feedback-head { color: var(--lp-warn); }
+
+    .lp-citation {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--lp-text-secondary);
+    }
+
+    /* ---------------- 2-MASHQ: SIMULYATOR ---------------- */
+    .lp-case-scenario {
+      font-family: var(--lp-font-doc);
+      font-size: 15.5px;
+      line-height: 1.62;
+      padding: 16px 18px;
+      border: 1px solid var(--lp-border);
+      background: var(--lp-surface-soft);
+      border-radius: var(--lp-radius-md);
+      margin-bottom: 16px;
+    }
+
+    .lp-decision-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 10px 0 16px;
+    }
+
+    .lp-decision-btn {
+      padding: 13px 14px;
+      min-height: 48px;
+      border-radius: var(--lp-radius-md);
+      border: 1.5px solid var(--lp-border);
+      background: var(--lp-surface);
+      font-weight: 700;
+      font-size: 14px;
+      text-align: center;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .lp-decision-btn:hover {
+      background: var(--lp-surface-soft);
+      border-color: var(--lp-border-strong);
+    }
+
+    .lp-decision-btn[aria-pressed="true"] {
+      background: var(--lp-primary);
+      border-color: var(--lp-primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px var(--lp-primary-ring);
+    }
+
+    .lp-field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--lp-text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .lp-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 9px 36px 9px 14px;
+      border-radius: var(--lp-radius-md);
+      border: 1px solid var(--lp-border-strong);
+      background-color: var(--lp-surface);
+      color: var(--lp-text);
+      font-size: 14px;
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, var(--lp-text-secondary) 50%),
+                        linear-gradient(135deg, var(--lp-text-secondary) 50%, transparent 50%);
+      background-position: calc(100% - 18px) 52%, calc(100% - 13px) 52%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+
+    .lp-select-inline {
+      display: inline-block;
+      width: auto;
+      min-width: 165px;
+      max-width: 100%;
+      margin: 2px 4px;
+      padding: 5px 32px 5px 12px;
+      min-height: 36px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    /* ---------------- 3-MASHQ & 4-MASHQ ---------------- */
+    .lp-notice-box {
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      border-radius: var(--lp-radius-md);
+      border: 1px solid var(--lp-warn-border);
+      background: var(--lp-warn-bg);
+      font-size: 13px;
+      color: var(--lp-text);
+    }
+
+    .lp-notice-box strong {
+      color: var(--lp-warn);
+    }
+
+    .lp-match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lp-match-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(220px, 0.85fr);
+      gap: 12px;
+      align-items: center;
+      padding: 14px 16px;
+      border: 1px solid var(--lp-border);
+      border-radius: var(--lp-radius-md);
+      background: var(--lp-surface);
+      box-shadow: var(--lp-shadow-xs);
+    }
+
+    .lp-match-row[data-grade="ok"] {
+      background: var(--lp-ok-bg);
+      border-color: var(--lp-ok-border);
+    }
+
+    .lp-match-row[data-grade="err"] {
+      background: var(--lp-err-bg);
+      border-color: var(--lp-err-border);
+    }
+
+    .lp-match-text {
+      font-size: 14px;
+      line-height: 1.48;
+    }
+
+    .lp-match-num {
+      font-weight: 800;
+      color: var(--lp-primary);
+      margin-right: 6px;
+    }
+
+    .lp-match-note {
+      grid-column: 1 / -1;
+      font-size: 12.5px;
+      color: var(--lp-text-secondary);
+      padding-top: 8px;
+      border-top: 1px solid var(--lp-border);
+    }
+
+    .lp-match-note-ok { color: var(--lp-ok); font-weight: 700; }
+    .lp-match-note-err { color: var(--lp-err); font-weight: 700; }
+
+    .lp-deadline-row {
+      padding: 14px 16px;
+      border: 1px solid var(--lp-border);
+      border-radius: var(--lp-radius-md);
+      background: var(--lp-surface);
+      font-size: 14.5px;
+      line-height: 1.72;
+      box-shadow: var(--lp-shadow-xs);
+    }
+
+    .lp-deadline-row[data-grade="ok"] {
+      background: var(--lp-ok-bg);
+      border-color: var(--lp-ok-border);
+    }
+
+    .lp-deadline-row[data-grade="err"] {
+      background: var(--lp-err-bg);
+      border-color: var(--lp-err-border);
+    }
+
+    .lp-deadline-note {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--lp-border);
+      font-size: 12.5px;
+      color: var(--lp-text-secondary);
+    }
+
+    /* ---------------- 5-MASHQ: ALGORITM ---------------- */
+    .lp-algo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .lp-algo-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--lp-border);
+      border-radius: var(--lp-radius-md);
+      background: var(--lp-surface);
+    }
+
+    .lp-algo-item[data-grade="ok"] {
+      background: var(--lp-ok-bg);
+      border-color: var(--lp-ok-border);
+    }
+
+    .lp-algo-item[data-grade="err"] {
+      background: var(--lp-err-bg);
+      border-color: var(--lp-err-border);
+    }
+
+    .lp-algo-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .lp-algo-pos {
+      width: 30px;
+      height: 30px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      background: var(--lp-primary-soft);
+      color: var(--lp-primary);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .lp-algo-text {
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .lp-algo-cite {
+      font-size: 12px;
+      color: var(--lp-text-secondary);
+      margin-top: 4px;
+      font-weight: 600;
+    }
+
+    .lp-algo-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .lp-move-btn {
+      width: 36px;
+      height: 32px;
+      border: 1px solid var(--lp-border);
+      border-radius: 9px;
+      background: var(--lp-surface-soft);
+      display: grid;
+      place-items: center;
+      font-size: 13px;
+      line-height: 1;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .lp-move-btn:hover:not(:disabled) {
+      background: var(--lp-primary-soft);
+      border-color: var(--lp-primary);
+    }
+
+    .lp-move-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* ---------------- 6-MASHQ: BLITS ---------------- */
+    .lp-blitz-hud {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .lp-hud-cell {
+      background: var(--lp-surface-soft);
+      border-radius: var(--lp-radius-md);
+      padding: 12px 14px;
+    }
+
+    .lp-hud-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--lp-text-muted);
+    }
+
+    .lp-hud-val {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--lp-text);
+      margin-top: 2px;
+    }
+
+    .lp-timer-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--lp-surface-soft);
+      border-radius: var(--lp-radius-pill);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .lp-timer-fill {
+      height: 100%;
+      background: var(--lp-primary);
+      border-radius: var(--lp-radius-pill);
+      transition: width 0.25s linear;
+    }
+
+    .lp-timer-fill.lp-low {
+      background: var(--lp-err);
+    }
+
+    .lp-blitz-qbox {
+      padding: 26px 22px;
+      border: 1px solid var(--lp-border);
+      background: var(--lp-surface-soft);
+      border-radius: var(--lp-radius-lg);
+      font-family: var(--lp-font-doc);
+      font-size: 19px;
+      line-height: 1.5;
+      min-height: 126px;
+      display: flex;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .lp-blitz-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .lp-blitz-btn {
+      min-height: 54px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: var(--lp-radius-pill);
+    }
+
+    .lp-review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .lp-review-item {
+      padding: 12px 14px;
+      border-radius: var(--lp-radius-md);
+      border: 1px solid var(--lp-border);
+      font-size: 13.5px;
+    }
+
+    .lp-review-item[data-ok="true"] {
+      background: var(--lp-ok-bg);
+      border-color: var(--lp-ok-border);
+    }
+
+    .lp-review-item[data-ok="false"] {
+      background: var(--lp-err-bg);
+      border-color: var(--lp-err-border);
+    }
+
+    /* ---------------- XATOLARIM MODALI ---------------- */
+    .lp-dialog {
+      width: min(640px, calc(100vw - 24px));
+      max-height: calc(100vh - 40px);
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--lp-border);
+      border-radius: var(--lp-radius-lg);
+      background: var(--lp-surface);
+      color: var(--lp-text);
+      box-shadow: var(--lp-shadow-md);
+    }
+
+    .lp-dialog::backdrop {
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(4px);
+    }
+
+    .lp-dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--lp-border);
+    }
+
+    .lp-dialog-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .lp-dialog-body {
+      padding: 16px 20px;
+      max-height: calc(100vh - 180px);
+      overflow-y: auto;
+    }
+
+    .lp-dialog-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 20px;
+      border-top: 1px solid var(--lp-border);
+      background: var(--lp-surface-soft);
+    }
+
+    .lp-mistake-card {
+      padding: 14px 16px;
+      border: 1px solid var(--lp-border);
+      border-radius: var(--lp-radius-md);
+      background: var(--lp-surface);
+      margin-bottom: 10px;
+    }
+
+    .lp-mistake-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--lp-primary);
+      margin-bottom: 6px;
+    }
+
+    .lp-mistake-q {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+
+    .lp-mistake-line {
+      font-size: 13px;
+      color: var(--lp-text-secondary);
+      margin: 2px 0;
+    }
+
+    .lp-empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--lp-text-secondary);
+    }
+
+    /* ---------------- PASTKI QISM VA TOAST ---------------- */
+    .lp-footer {
+      padding: 14px 0 28px;
+      font-size: 12px;
+      color: var(--lp-text-muted);
+    }
+
+    .lp-footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--lp-border);
+    }
+
+    .lp-toast {
+      position: fixed;
+      top: 72px;
+      right: 16px;
+      transform: translateY(-10px);
+      background: var(--lp-ink-btn);
+      color: var(--lp-surface);
+      padding: 10px 16px;
+      border-radius: var(--lp-radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--lp-shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 80;
+      max-width: min(340px, calc(100vw - 32px));
+    }
+
+    .lp-toast.lp-show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------------- RESPONSIVE (TELEFON / TELEGRAM MINI APP) ---------------- */
+    @media (max-width: 920px) {
+      .lp-overview {
+        grid-template-columns: 1fr;
+      }
+      .lp-audit-layout {
+        grid-template-columns: 1fr;
+      }
+      .lp-inspector {
+        position: static;
+      }
+      .lp-match-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .lp-tabs-desktop {
+        display: none;
+      }
+      .lp-bottom-nav {
+        display: block;
+      }
+      .lp-main {
+        padding: 14px 0 calc(84px + env(safe-area-inset-bottom));
+      }
+      .lp-footer {
+        padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      }
+      .lp-quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .lp-blitz-hud {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .lp-container {
+        padding: 0 12px;
+      }
+      .lp-header-inner {
+        min-height: 56px;
+        gap: 8px;
+      }
+      .lp-brand-mark {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+      }
+      .lp-brand-title {
+        font-size: 15px;
+      }
+      .lp-subject-switcher {
+        display: none;
+      }
+      .lp-header[data-multi-subject="true"] .lp-header-inner {
+        flex-wrap: wrap;
+      }
+      .lp-header[data-multi-subject="true"] .lp-subject-switcher {
+        display: flex;
+        order: 3;
+        width: 100%;
+        padding-left: 0;
+        border-left: 0;
+        padding-top: 4px;
+      }
+      .lp-chip-stat {
+        height: 34px;
+        padding: 0 9px;
+        font-size: 12px;
+        gap: 4px;
+      }
+      .lp-icon-btn {
+        height: 34px;
+        padding: 0 9px;
+        font-size: 12px;
+      }
+      .lp-icon-btn-circle {
+        width: 34px;
+        padding: 0;
+      }
+      .lp-hide-xs {
+        display: none;
+      }
+      .lp-overview-card {
+        padding: 14px 15px;
+        gap: 14px;
+      }
+      .lp-ring-wrap, .lp-ring-svg {
+        width: 66px;
+        height: 66px;
+      }
+      .lp-ring-label {
+        font-size: 14px;
+      }
+      .lp-overview-title {
+        font-size: 19px;
+      }
+      .lp-overview-sub {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .lp-card {
+        padding: 14px;
+        border-radius: 16px;
+      }
+      .lp-sheet {
+        padding: 18px 16px 16px;
+      }
+      .lp-sheet-title {
+        font-size: 18px;
+      }
+      .lp-sheet-subrow {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .lp-sheet-clause {
+        font-size: 13.8px;
+        padding: 8px 9px;
+      }
+      .lp-decision-grid {
+        grid-template-columns: 1fr;
+      }
+      .lp-blitz-qbox {
+        font-size: 16.5px;
+        padding: 18px 14px;
+        min-height: 108px;
+      }
+      .lp-select-inline {
+        display: block;
+        width: 100%;
+        margin: 6px 0;
+      }
+      .lp-toast {
+        top: 64px;
+        left: 12px;
+        right: 12px;
+        max-width: none;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+    .lp-header-inner { padding-inline: 16px; }
+    #notaryBack { color: var(--lp-primary); flex-shrink: 0; }
+    #notaryStatus { padding-bottom: 5px; font-size: 12px; text-align: right; color: var(--lp-text-secondary); overflow-wrap:anywhere; }
+    #notaryStatus:empty { display:none; }
+    @media(max-width: 600px){
+      .lp-header-inner { padding-inline: 10px; flex-wrap:wrap; }
+      .lp-brand-group,.lp-header-actions { gap:6px; }
+    }
+    @media(max-width: 435px){
+      .lp-header .lp-brand-mark { display:none; }
+      .lp-header .lp-chip-stat, #notaryBack, #lp-open-mistakes { padding-inline: 6px; }
+    }
+    @media(max-width: 389px){
+      .lp-header .lp-brand { display:none; }
+      .lp-header .lp-brand-sub { font-weight:700; font-size:13px; }
+      .lp-header-inner,.lp-header-actions { gap:4px; }
+    }
+  </style>
+</head>
+<body hidden>
+  <header class="lp-header" id="lp-header">
+    <div class="lp-container lp-header-inner">
+      <div class="lp-brand-group">
+        <button class="lp-icon-btn" id="notaryBack" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Fanlar</button>
+        <div class="lp-brand">
+          <div class="lp-brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18"/>
+              <path d="M5 7h14"/>
+              <path d="M6 7l-3 7a3 3 0 0 0 6 0L6 7z"/>
+              <path d="M18 7l-3 7a3 3 0 0 0 6 0l-3-7z"/>
+              <path d="M8 21h8"/>
+            </svg>
+          </div>
+          <div class="lp-brand-text">
+            <span class="lp-brand-title">Lexora</span>
+            <span class="lp-brand-sub" id="lp-brand-sub">Notariat</span>
+          </div>
+        </div>
+        <nav class="lp-subject-switcher" id="lp-subject-switcher" aria-label="Fan tanlash"></nav>
+      </div>
+
+      <div class="lp-header-actions">
+        <div class="lp-chip-stat lp-tabular" title="Kunlik seriya">
+          <span class="lp-streak-dot" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2c.7 3.2-.8 5.2-2.2 6.8C8.3 10.6 7 12.1 7 14.5A5 5 0 0 0 12 19.5a5 5 0 0 0 5-5c0-2.6-1.4-4.7-2.6-6.2-.3 1.4-1.1 2.4-2 3 .3-3.2-1.1-6.2-3.1-8.5.7 0 2-.1 2.7-.8z"/>
+            </svg>
+          </span>
+          <span id="lp-streak-count">0 kun</span>
+        </div>
+
+        <button type="button" class="lp-icon-btn" id="lp-open-mistakes" aria-haspopup="dialog" aria-controls="lp-mistakes-dialog">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 9v4"/>
+            <path d="M12 17h.01"/>
+            <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>
+          </svg>
+          <span class="lp-hide-xs">Xatolarim</span>
+          <span class="lp-mistake-badge lp-tabular" id="lp-mistake-count">0</span>
+        </button>
+
+        <button type="button" class="lp-icon-btn lp-icon-btn-circle" id="notaryResults" title="Umumiy natijalar" aria-label="Umumiy natijalar"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10m8 10V4m8 16v-7"/></svg></button>
+        <button type="button" class="lp-icon-btn lp-icon-btn-circle" id="lp-theme-toggle" aria-label="Tungi rejimga o‘tish" title="Yorug‘ / Tungi rejim">
+          <span id="lp-theme-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    <div class="lp-container" id="notaryStatus" role="status"></div>
+  </header>
+
+  <nav class="lp-tabs-desktop" aria-label="Mashq turlari">
+    <div class="lp-container">
+      <div class="lp-tabs-track" role="tablist" id="lp-exercise-tabs"></div>
+    </div>
+  </nav>
+
+  <main class="lp-main" id="lp-main">
+    <div class="lp-container">
+      <section class="lp-overview" aria-label="Fan statistikasi">
+        <div class="lp-overview-card">
+          <div class="lp-ring-wrap" aria-label="Umumiy o‘zlashtirish">
+            <svg class="lp-ring-svg" viewBox="0 0 88 88" role="progressbar" id="lp-mastery-bar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <circle class="lp-ring-track" cx="44" cy="44" r="36"></circle>
+              <circle class="lp-ring-fill" id="lp-ring-fill" cx="44" cy="44" r="36" stroke-dasharray="226.19" stroke-dashoffset="226.19"></circle>
+            </svg>
+            <div class="lp-ring-label lp-tabular" id="lp-mastery-pct">0%</div>
+          </div>
+          <div class="lp-overview-copy">
+            <h1 class="lp-overview-title" id="lp-subject-title">Notariat</h1>
+            <p class="lp-overview-sub" id="lp-subject-desc"></p>
+            <div class="lp-overview-meta lp-tabular">
+              <span id="lp-level-xp">1-daraja · 0 XP</span>
+              <span id="lp-mastery-detail">0 / 40 topshiriq</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lp-quick-grid" id="lp-quick-grid" aria-label="Tezkor bo‘limlar"></div>
+      </section>
+
+      <div id="lp-workspace" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer class="lp-footer">
+    <div class="lp-container lp-footer-inner">
+      <span id="lp-sources-line"></span>
+      <span>Lexora · Ma’lumotlar qurilmangizda saqlanadi</span>
+    </div>
+  </footer>
+
+  <nav class="lp-bottom-nav" aria-label="Mobil mashqlar menyusi">
+    <div class="lp-bottom-nav-inner" id="lp-bottom-nav"></div>
+  </nav>
+
+  <dialog class="lp-dialog" id="lp-mistakes-dialog" aria-labelledby="lp-mistakes-heading">
+    <div class="lp-dialog-head">
+      <h2 class="lp-dialog-title" id="lp-mistakes-heading">Xatolarim daftari</h2>
+      <button type="button" class="lp-icon-btn lp-icon-btn-circle" id="lp-close-mistakes" aria-label="Yopish">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="lp-dialog-body" id="lp-mistakes-body"></div>
+    <div class="lp-dialog-foot">
+      <button type="button" class="lp-btn lp-btn-sm" id="lp-clear-mistakes">Barchasini tozalash</button>
+      <button type="button" class="lp-btn lp-btn-primary lp-btn-sm" id="lp-done-mistakes">Yopish</button>
+    </div>
+  </dialog>
+
+  <div class="lp-toast" id="lp-toast" role="status" aria-live="polite"></div>
+
+  <script id="lp-core-script">
+/* === CORE PURE ENGINE START === */
+'use strict';
+
+/**
+ * Kelajakdagi barcha yuridik fanlar (mehnat, fuqarolik, jinoyat va h.k.)
+ * ushbu yagona LAW_SUBJECTS obyektiga yangi kalit sifatida qo‘shiladi.
+ */
+const LAW_SUBJECTS = {
+  notariat: {
+    id: 'notariat',
+    title: 'Notariat',
+    shortTitle: 'Notariat',
+    eyebrow: 'O‘zbekiston Respublikasi qonunchiligi',
+    description: '«Notariat to‘g‘risida»gi Qonun № 343-I (2026-yil 12-sentabrgacha), PQ-280 qarori va 2002-yilgi Kishinyov konvensiyasi asosida interaktiv mashqlar.',
+    sourcesText: 'Manbalar: «Notariat to‘g‘risida»gi Qonun № 343-I (O‘RQ-1174, O‘RQ-1175) · PQ-280 (09.09.2025) · Kishinyov konvensiyasi (07.10.2002).',
+    modules: {
+      audit: {
+        title: 'Hujjatdagi xatoni toping',
+        subtitle: 'Mini oq yuridik hujjatdagi har bir bandni bosing. Xato aniqlangan bandlar qizil rangga o‘zgaradi.',
+        documents: [
+          {
+            id: 'will_doc',
+            title: '1. Vasiyatnoma',
+            docType: 'VASIYATNOMA (Namuna loyiha)',
+            docHeading: 'VASIYATNOMA',
+            agency: 'O‘zbekiston Respublikasi',
+            meta: 'Reyestr loyihasi № 142 · 1 nusxa',
+            cityDate: 'Toshkent sh., 2026-yil',
+            footerLeft: 'Notarius imzosi',
+            clauses: [
+              {
+                id: 'w1',
+                label: '1-band',
+                text: 'Men, fuqaro Karimov Sardor Alisherovich (1968-yilda tug‘ilgan), sog‘lig‘im tufayli notarius huzuriga shaxsan bormasdan, notarial tasdiqlanmagan oddiy xat orqali vakilim orqali ushbu vasiyatnomani tasdiqlatmoqdaman.',
+                isError: true,
+                options: [
+                  'Vasiyatnomani vakil orqali tasdiqlashga yo‘l qo‘yilmaydi; muomalaga layoqatli fuqaro uni notariusga shaxsan taqdim etishi shart.',
+                  'Vasiyatnomani faqat ikki nafar guvoh ishtirokida pochta orqali yuborib tasdiqlatish mumkin.',
+                  'Barcha bitimlar kabi vasiyatnomani ham ishonchnoma asosida vakil imzolashi mumkin.'
+                ],
+                correctIndex: 0,
+                explanation: 'Qonunning 45-moddasi birinchi qismiga ko‘ra, notarius muomalaga layoqatli fuqarolarning o‘zlari shaxsan taqdim etgan vasiyatnomalarini tasdiqlaydi; vasiyatnomalarni vakillar orqali tasdiqlashga yo‘l qo‘yilmaydi. (Notariusga bora olmasa, 30-modda asosida notarius fuqaro turgan joyga boradi.)',
+                article: '«Notariat to‘g‘risida»gi Qonun, 45-modda 1-qism (shuningdek, 30-modda)'
+              },
+              {
+                id: 'w2',
+                label: '2-band',
+                text: 'Vasiyat qilinayotgan uy-joy va pul jamg‘armalariga bo‘lgan mulk huquqini tasdiqlovchi hujjatlar ushbu vasiyatnomani tasdiqlash chog‘ida taqdim etilmadi.',
+                isError: false,
+                explanation: 'Bu band qonunga muvofiq. 45-moddaning ikkinchi qismiga binoan, vasiyatnomani tasdiqlab berishda vasiyat qiluvchidan vasiyat qilinayotgan mol-mulkka bo‘lgan huquqini tasdiqlovchi dalillarni taqdim etish talab qilinmaydi.',
+                article: '«Notariat to‘g‘risida»gi Qonun, 45-modda 2-qism'
+              },
+              {
+                id: 'w3',
+                label: '3-band',
+                text: 'Vasiyat qiluvchining shaxsi pasport yoki ID-karta rekvizitlari asosida hamda tegishli axborot resurslari orqali aniqlanadi.',
+                isError: false,
+                explanation: 'Bu band qonunchilikka muvofiq. 32-moddaga ko‘ra fuqaroning shaxsi pasport yoki ID-karta hamda tegishli axborot resurslari orqali aniqlanadi (PQ-280ning 3-bandi «b» kichik bandiga binoan 2026-yil 1-yanvardan asl hujjat talab etilmasdan biometrik verifikatsiya joriy etiladi).',
+                article: '«Notariat to‘g‘risida»gi Qonun, 32-modda; PQ-280, 3-band «b»'
+              },
+              {
+                id: 'w4',
+                label: '4-band',
+                text: 'Ushbu vasiyatnoma faqat bir nusxada tuzilib, to‘g‘ridan-to‘g‘ri vasiyat qiluvchiga beriladi; notarial idoraning yig‘majildlarida nusxasi qoldirilmaydi.',
+                isError: true,
+                options: [
+                  'Vasiyatnomalar notariusga kamida ikki nusxada taqdim etilib, ulardan bittasi notarial idoraning yig‘majildlarida qolishi shart.',
+                  'Vasiyatnoma har doim uch nusxada tuzilib, biri mahalla raisiga beriladi.',
+                  'Nusxalar sonini faqat vasiyat qiluvchi belgilaydi, bir nusxa kifoya qiladi.'
+                ],
+                correctIndex: 0,
+                explanation: '48-moddaga muvofiq, vasiyatnomalar hamda garov va ko‘chmas mulkni boshqa shaxsga o‘tkazish shartnomalari notariusga kamida ikki nusxada taqdim etiladi, ulardan bittasi notarial idoraning yig‘majildlarida saqlanadi.',
+                article: '«Notariat to‘g‘risida»gi Qonun, 48-modda'
+              },
+              {
+                id: 'w5',
+                label: '5-band',
+                text: 'Mazkur vasiyatnoma merosxo‘r etib ko‘rsatilgan fuqaroning tug‘ishgan singlisi — xususiy amaliyot bilan shug‘ullanuvchi notarius S. Karimova tomonidan o‘z nomidan va turmush o‘rtog‘i nomiga tasdiqlandi.',
+                isError: true,
+                options: [
+                  'Notarius o‘z nomiga, eri (xotini) hamda ularning yaqin qarindoshlari nomiga notarial harakatlarni amalga oshirishga haqli emas.',
+                  'Notarius faqat meros qiymati 500 BHMdan oshmasa qarindoshlari uchun vasiyatnoma tasdiqlashi mumkin.',
+                  'Bu cheklov faqat davlat notariuslariga tegishli bo‘lib, xususiy notariuslarga tatbiq etilmaydi.'
+                ],
+                correctIndex: 0,
+                explanation: '37-moddaga ko‘ra, notarius o‘z nomiga va o‘z nomidan, xotini (eri) nomiga, o‘zining va erining (xotinining) ota-onasi, bolalari, nabiralari, tug‘ishgan aka-uka va opa-singillari hamda vasiylik/homiylikdagi shaxslar nomiga notarial harakatlarni amalga oshirishga haqli emas.',
+                article: '«Notariat to‘g‘risida»gi Qonun, 37-modda'
+              },
+              {
+                id: 'w6',
+                label: '6-band',
+                text: 'Notarial harakat alohida tartib raqami bilan reyestrda ro‘yxatga olinadi hamda notarius ishtirokida imzolanadi.',
+                isError: false,
+                explanation: 'Bu band qonunga muvofiq. 34-moddaga asosan hujjat notarius ishtirokida imzolanadi, 40-moddaga ko‘ra esa har bir notarial harakat alohida tartib raqami bilan reyestrda ro‘yxatga olinadi.',
+                article: '«Notariat to‘g‘risida»gi Qonun, 34 va 40-moddalar'
+              }
+            ]
+          },
+          {
+            id: 'poa_doc',
+            title: '2. Ishonchnoma',
+            docType: 'ISHONCHNOMA (Vakolatni ishonib topshirish)',
+            docHeading: 'ISHONCHNOMA',
+            agency: 'O‘zbekiston Respublikasi',
+            meta: 'Asosiy muddat: 1 yil · Boshqarish huquqi',
+            cityDate: 'Samarqand sh., 2026-yil',
+            footerLeft: 'Notarius imzosi',
+            clauses: [
+              {
+                id: 'p1',
+                label: '1-band',
+                text: 'Asosiy ishonchnoma 2026-yil 1-sentabrgacha (faqat mulkni boshqarish huquqi bilan) berilgan bo‘lsa-da, ushbu ishonib topshirish ishonchnomasi 2028-yil 1-sentabrgacha hamda mulkni sotish huquqi bilan rasmiylashtirildi.',
+                isError: true,
+                options: [
+                  'Ishonib topshirish tartibidagi ishonchnoma asosiy ishonchnomadan ko‘proq huquqni qamrab olmasligi va muddati undan ortiq bo‘lmasligi shart.',
+                  'Notarius roziligi bilan ishonib topshirish muddati ikki baravar uzaytirilishi mumkin.',
+                  'Ishonib topshirish tartibida faqat muddat cheklanadi, huquqlar hajmini oshirishga ruxsat etiladi.'
+                ],
+                correctIndex: 0,
+                explanation: '47-moddaning ikkinchi qismiga ko‘ra, o‘z vakolatini boshqa shaxsga ishonib topshirish tartibida berilgan ishonchnoma asosiy ishonchnoma bo‘yicha berilganidan ko‘proq huquqni qamrab olmasligi va uning amal qilish muddati asosiy ishonchnoma muddatidan ortiq bo‘lmasligi kerak.',
+                article: '«Notariat to‘g‘risida»gi Qonun, 47-modda 2-qism'
+              },
+              {
+                id: 'p2',
+                label: '2-band',
+                text: 'Hujjat matnidagi muddat va sanalar faqat raqamlar bilan yozilib, 2-betdagi familiya qalam bilan o‘zgartirildi; 3 varaqli hujjat tikilmasdan va raqamlanmasdan topshirildi.',
+                isError: true,
+                options: [
+                  'Sana va muddatlar kamida bir marta so‘z bilan yozilishi, qalamdagi/izohsiz tuzatishlar qabul qilinmasligi va 1 varaqdan ortiq hujjat tikilib, raqamlanib muhrlanishi shart.',
+                  'Hujjatda faqat raqamlardan foydalanish va 3 varaqgacha tikmaslik qonun bilan ruxsat etilgan.',
+                  'Qalam bilan tuzatish kiritish mumkin, agar notarius og‘zaki rozilik bersa.'
+                ],
+                correctIndex: 0,
+                explanation: '35-moddaga ko‘ra, qalamda yozilgan yoki izoh berilmagan tuzatishli hujjatlar qabul qilinmaydi; sana va muddatlar kamida bir marta so‘z bilan, F.I.Sh. va nomlar to‘liq yoziladi; bir varaqdan ortiq hujjat ip o‘tkazib tikilgan, raqamlangan va muhrlangan bo‘lishi shart.',
+                article: '«Notariat to‘g‘risida»gi Qonun, 35-modda'
+              },
+              {
+                id: 'p3',
+                label: '3-band',
+                text: 'Ushbu ishonchnoma ikki nafar hammuallif nomidan bir nafar vakil nomiga tuzildi.',
+                isError: false,
+                explanation: 'Bu band qonunga muvofiq. 47-moddaning birinchi qismiga binoan, notariuslar bir yoki bir necha shaxs nomidan bir yoki bir necha shaxs nomiga yozilgan ishonchnomalarni tasdiqlaydi.',
+                article: '«Notariat to‘g‘risida»gi Qonun, 47-modda 1-qism'
+              },
+              {
+                id: 'p4',
+                label: '4-band',
+                text: 'Ishonchnoma o‘rniga ko‘chmas mulk oldi-sotdi shartnomasining matni tayyorlanib, notarius bitimni tasdiqlamasdan undagi imzoning haqiqiyligini shahodatlab berdi.',
+                isError: true,
+                options: [
+                  'Bitimni ifodalovchi hujjatlardagi imzoning haqiqiyligini shahodatlashga yo‘l qo‘yilmaydi.',
+                  'Taraflar xohlasa oldi-sotdi shartnomasida faqat imzoni shahodatlash bilan kifoyalanish mumkin.',
+                  'Imzoni shahodatlash hujjatda bayon etilgan barcha faktlarni ham avtomatik tasdiqlaydi.'
+                ],
+                correctIndex: 0,
+                explanation: '67-moddaga ko‘ra, notarius imzoning haqiqiyligini shahodatlaganda hujjatdagi faktlarni emas, faqat imzoning muayyan shaxs tomonidan qo‘yilganini tasdiqlaydi. Bitimni ifodalovchi hujjatlardagi imzoning haqiqiyligini shahodatlash qat’iyan taqiqlanadi.',
+                article: '«Notariat to‘g‘risida»gi Qonun, 67-modda'
+              },
+              {
+                id: 'p5',
+                label: '5-band',
+                text: 'Chet elda amal qilishga mo‘ljallangan ishonchnomada amal qilish muddati ko‘rsatilmagan bo‘lsa, u bekor qilinguniga qadar o‘z kuchida qoladi.',
+                isError: false,
+                explanation: 'Bu band qonunga muvofiq. 90-moddaga binoan, notarius tomonidan tasdiqlangan, chet elda amal qilishga mo‘ljallangan va muddati ko‘rsatilmagan ishonchnomalar uni bergan shaxs bekor qilguniga qadar o‘z kuchida qoladi.',
+                article: '«Notariat to‘g‘risida»gi Qonun, 90-modda'
+              }
+            ]
+          },
+          {
+            id: 'exec_doc',
+            title: '3. Ijro xati',
+            docType: 'IJRO XATI (Nizosiz talab)',
+            docHeading: 'IJRO XATI',
+            agency: 'O‘zbekiston Respublikasi',
+            meta: 'Da’vo muddati: 4 yil oldin vujudga kelgan',
+            cityDate: 'Buxoro sh., 2026-yil',
+            footerLeft: 'Notarius imzosi',
+            clauses: [
+              {
+                id: 'e1',
+                label: '1-band',
+                text: 'Ijro xatini yozgan xususiy amaliyot bilan shug‘ullanuvchi notarius: R. T. Qodirov, Buxoro shahar notarial okrugi.',
+                isError: false,
+                explanation: 'Bu band qonunga muvofiq. 79-moddaga ko‘ra, ijro xatida uni yozayotgan notarius ism-sharifining bosh harflari, familiyasi va lavozimi ko‘rsatilishi shart.',
+                article: '«Notariat to‘g‘risida»gi Qonun, 79-modda'
+              },
+              {
+                id: 'e2',
+                label: '2-band',
+                text: 'Qarzdor: fuqaro M. X. Tursunov, manzili: Buxoro shahri (JShShIR ko‘rsatilmagan) hamda kafil yuridik shaxs «Nur» MChJ (STIR ko‘rsatilmagan).',
+                isError: true,
+                options: [
+                  'Ijro xatida qarzdor jismoniy shaxsning JShShIRi, yuridik shaxsning esa STIRi majburiy tartibda ko‘rsatilishi shart.',
+                  'Qarzdorning JShShIRi faqat qarz 100 BHMdan oshganda yoziladi.',
+                  'Faqat undirib oluvchining manzili yetarli, qarzdorning soliq/identifikatsiya raqami talab etilmaydi.'
+                ],
+                correctIndex: 0,
+                explanation: '79-moddaga (O‘RQ-711 tahriri) muvofiq, ijro xatida qarzdor jismoniy shaxsning shaxsiy identifikatsiya raqami (JShShIR) hamda qarzdor yuridik shaxsning soliq to‘lovchi identifikatsiya raqami (STIR) albatta ko‘rsatilishi lozim.',
+                article: '«Notariat to‘g‘risida»gi Qonun, 79-modda'
+              },
+              {
+                id: 'e3',
+                label: '3-band',
+                text: 'Qarzdorlik 2022-yil 10-yanvarda yuzaga kelgan (oradan 4 yildan ortiq vaqt o‘tgan) bo‘lib, da’vo qilish huquqi vujudga kelganidan beri 3 yillik muddat o‘tib ketgan.',
+                isError: true,
+                options: [
+                  'Ijro xati da’vo qilish huquqi vujudga kelgan kundan boshlab uch yildan ortiq vaqt o‘tmagan bo‘lsa yoziladi.',
+                  'Ijro xati yozish uchun umumiy muddat o‘n yilni tashkil etadi.',
+                  'Qarz hujjati mavjud bo‘lsa, vaqt o‘tishining ahamiyati yo‘q.'
+                ],
+                correctIndex: 0,
+                explanation: '78-moddaga ko‘ra, ijro xati qarz shubhasiz tasdiqlansa hamda da’vo qilish huquqi vujudga kelgan kundan boshlab o‘tgan vaqt uch yildan ortiq bo‘lmasa yoziladi (qonunchilikda boshqa muddat belgilanmagan bo‘lsa).',
+                article: '«Notariat to‘g‘risida»gi Qonun, 78-modda'
+              },
+              {
+                id: 'e4',
+                label: '4-band',
+                text: 'Undirilishi lozim bo‘lgan asosiy qarz, penya va foizlar hamda undirib oluvchi to‘lagan davlat boji va tarif summalari alohida ko‘rsatilgan.',
+                isError: false,
+                explanation: 'Bu band qonunga muvofiq. 79-moddada undiriladigan summalar (penya va foizlar bilan), shuningdek davlat boji yoki tarif summalari hamda undirish muddati alohida ko‘rsatilishi belgilangan.',
+                article: '«Notariat to‘g‘risida»gi Qonun, 79-modda'
+              },
+              {
+                id: 'e5',
+                label: '5-band',
+                text: 'Ushbu ijro xati reyestrda qayd etilmadi va notarius muhri bilan tasdiqlanmasdan, faqat kompyuterda terilgan holda undiruvchiga topshirildi.',
+                isError: true,
+                options: [
+                  'Ijro xatida yozilgan sana, reyestrdagi tartib raqami, notarius imzosi va muhri bo‘lishi shart.',
+                  'Ijro xati faqat og‘zaki ko‘rsatma asosida ham majburiy ijroga yuboriladi.',
+                  'Elektron chop etilgan ijro xatiga reyestr raqami qo‘yilishi shart emas.'
+                ],
+                correctIndex: 0,
+                explanation: '79-moddaning yakuniy talablariga ko‘ra, ijro xatida yozilgan sana (yil, oy, kun), reyestrda qayd etilgan tartib raqami, notariusning imzosi va muhri albatta bo‘lishi shart (shuningdek PQ-280 2-band «z» — QR kod bilan tasdiqlash tartibi).',
+                article: '«Notariat to‘g‘risida»gi Qonun, 79-modda (va PQ-280, 2-band «z»)'
+              }
+            ]
+          }
+        ]
+      },
+
+      simulator: {
+        title: 'Notarius qarorini qabul qiling',
+        subtitle: 'Har bir amaliy vaziyatda notarius sifatida to‘g‘ri qarorni tanlang va aniq huquqiy asosni ko‘rsating.',
+        decisions: [
+          { value: 'tasdiqlash', label: 'Tasdiqlash' },
+          { value: 'kechiktirish', label: 'Kechiktirish' },
+          { value: 'rad_etish', label: 'Rad etish' }
+        ],
+        cases: [
+          {
+            id: 'sim1',
+            title: '1-vaziyat · Taqiq ostidagi kvartira',
+            scenario: 'Fuqaro A. bank kreditiga garovga qo‘yilgan va boshqa shaxsga o‘tkazishga taqiq qo‘yilgan kvartirasini fuqaro B. ga sotish uchun notariusga murojaat qildi. Biroq bank (kreditor) va xaridor qarzni xaridor hisobiga o‘tkazishga yozma rozilik bermagan.',
+            correctDecision: 'rad_etish',
+            bases: [
+              { value: 'art44_no_consent', label: '44-modda: taqiq mavjud bo‘lganda kreditor va oluvchining roziligisiz bitim tasdiqlanmaydi' },
+              { value: 'art31_ten_days', label: '31-modda 4-qism: sudga murojaat qilish uchun 10 kunga kechiktiriladi' },
+              { value: 'art45_no_proof', label: '45-modda 2-qism: mulk huquqi hujjati talab qilinmaydi' },
+              { value: 'art37_conflict', label: '37-modda: qarindoshlar o‘rtasidagi manfaatlar to‘qnashuvi' }
+            ],
+            correctBasis: 'art44_no_consent',
+            explanation: '44-moddaga ko‘ra, taqiq mavjud bo‘lgan mol-mulkni boshqa shaxsga o‘tkazish bitimi faqat kreditor bilan oluvchi shaxs qarzni oluvchining hisobiga o‘tkazishga rozi bo‘lgandagina tasdiqlanadi. Rozilik bo‘lmaganda notarius 38-modda asosida harakatni rad etadi (3 kun ichida qaror chiqaradi).',
+            article: '«Notariat to‘g‘risida»gi Qonun, 44 va 38-moddalar'
+          },
+          {
+            id: 'sim2',
+            title: '2-vaziyat · Huquq ustida sudga da’volashish istagi',
+            scenario: 'Merosga bo‘lgan huquq guvohnomasini berish jarayonida boshqa bir manfaatdor shaxs notariusga yozma ariza topshirib, ushbu huquq ustida da’volashish uchun sudga murojaat qilmoqchi ekanini ma’lum qildi (suddan hali ma’lumotnoma kelmagan).',
+            correctDecision: 'kechiktirish',
+            bases: [
+              { value: 'art31_delay_10d', label: '31-modda 4-qism: manfaatdor shaxs arizasiga ko‘ra bir marotaba ko‘pi bilan 10 kunga kechiktiriladi' },
+              { value: 'art38_illegal', label: '38-modda: harakat qonunga zid bo‘lgani uchun darhol rad etiladi' },
+              { value: 'art34_video', label: '34-modda: videokonferensaloqa orqali zudlik bilan tasdiqlanadi' },
+              { value: 'art78_three_years', label: '78-modda: 3 yillik da’vo muddati o‘tganligi sababli rad etiladi' }
+            ],
+            correctBasis: 'art31_delay_10d',
+            explanation: '31-modda to‘rtinchi qismiga ko‘ra, sudga murojaat qilish istagidagi manfaatdor shaxsning arizasiga binoan notarial harakat bir marotaba ko‘pi bilan 10 kun muddatga kechiktiriladi. Shu muddatda suddan ariza tushgani haqida ma’lumot olinmasa, harakat amalga oshiriladi.',
+            article: '«Notariat to‘g‘risida»gi Qonun, 31-modda 4-qism'
+          },
+          {
+            id: 'sim3',
+            title: '3-vaziyat · Vakil orqali olib kelingan vasiyatnoma',
+            scenario: 'Fuqaro D. notariusga otasi nomidan berilgan umumiy ishonchnomani ko‘rsatib, otasi nomidan vasiyatnomani tasdiqlab berishni so‘radi. Vasiyat qiluvchining o‘zi notariusga kelmagan.',
+            correctDecision: 'rad_etish',
+            bases: [
+              { value: 'art45_personal', label: '45-modda 1-qism: vasiyatnomani vakillar orqali tasdiqlashga yo‘l qo‘yilmaydi' },
+              { value: 'art31_month', label: '31-modda 3-qism: 1 oygacha kechiktiriladi' },
+              { value: 'art47_sub', label: '47-modda: asosiy ishonchnoma mavjud bo‘lsa vakil tasdiqlata oladi' },
+              { value: 'art48_copies', label: '48-modda: kamida 2 nusxada bo‘lsa tasdiqlanadi' }
+            ],
+            correctBasis: 'art45_personal',
+            explanation: '45-moddaning birinchi qismiga binoan, vasiyatnoma faqat muomalaga layoqatli fuqaroning o‘zi tomonidan shaxsan taqdim etilganda tasdiqlanadi; vakil orqali tasdiqlash taqiqlanadi. Shu bois 38-modda asosida rad etish qarori chiqariladi.',
+            article: '«Notariat to‘g‘risida»gi Qonun, 45-modda 1-qism va 38-modda'
+          },
+          {
+            id: 'sim4',
+            title: '4-vaziyat · Hujjatsiz vasiyatnoma va shaxsiy murojaat',
+            scenario: 'Muomalaga layoqatli fuqaro Z. shaxsan notariusga kelib, ikki nusxada tuzilgan vasiyatnomani tasdiqlashni so‘radi, biroq vasiyat qilinayotgan avtomobil va uyning mulk hujjatlarini o‘zi bilan olib kelmagan. Davlat boji to‘langan, shaxs biometrik tasdiqlandi.',
+            correctDecision: 'tasdiqlash',
+            bases: [
+              { value: 'art45_no_ownership', label: '45-modda 2-qism: vasiyatnomada mulk huquqi dalillarini talab qilish mumkin emas' },
+              { value: 'art44_ownership', label: '44-modda: mulk huquqi hujjati yo‘qligi uchun rad etish' },
+              { value: 'art31_expertise', label: '31-modda 2-qism: qo‘shimcha ma’lumot so‘rab kechiktirish' },
+              { value: 'art67_signature', label: '67-modda: faqat imzoning haqiqiyligini shahodatlash' }
+            ],
+            correctBasis: 'art45_no_ownership',
+            explanation: '45-moddaning ikkinchi qismi aniq belgilaydi: vasiyatnomani tasdiqlab berishda mol-mulkka bo‘lgan huquqni tasdiqlovchi dalillar talab qilinmaydi. Shaxs shaxsan kelgan, ikki nusxa taqdim etilgan va boj to‘langanligi uchun 31-modda 1-qismiga ko‘ra o‘sha kuni tasdiqlanadi.',
+            article: '«Notariat to‘g‘risida»gi Qonun, 45-modda 2-qism, 48-modda va 31-modda 1-qism'
+          },
+          {
+            id: 'sim5',
+            title: '5-vaziyat · Manfaatdor shaxslardan e’tiroz so‘rash',
+            scenario: 'Notarius qonunga muvofiq amalga oshirilishi kerak bo‘lgan notarial harakat yuzasidan manfaatdor shaxslardan ushbu harakatga e’tiroz bor-yo‘qligini so‘rab aniqlashtirish zaruratiga duch keldi.',
+            correctDecision: 'kechiktirish',
+            bases: [
+              { value: 'art31_month_inquiry', label: '31-modda 3-qism: manfaatdor shaxslardan e’tiroz so‘rash uchun 1 oydan oshmaydigan muddatga kechiktiriladi' },
+              { value: 'art38_refuse', label: '38-modda: murojaat qiluvchining arizasini butunlay rad etish' },
+              { value: 'art15_suspend', label: '15²-modda: notarius litsenziyasini 6 oyga to‘xtatish' },
+              { value: 'art80_exec', label: '80-modda: 3 yillik ijroga taqdim etish muddati qo‘llanadi' }
+            ],
+            correctBasis: 'art31_month_inquiry',
+            explanation: '31-moddaning uchinchi qismiga ko‘ra, qonunga binoan manfaatdor shaxslardan e’tiroz bor-yo‘qligini so‘rash zarur bo‘lganda notarial harakat kechiktiriladi. Kechiktirish muddati bir oydan oshmasligi kerak va talabga ko‘ra kechiktirish qarori beriladi.',
+            article: '«Notariat to‘g‘risida»gi Qonun, 31-modda 3-qism'
+          }
+        ]
+      },
+
+      competency: {
+        title: 'Vakolatlarni taqsimlash',
+        subtitle: 'Quyidagi 12 ta notarial harakatni amaldagi qonunga ko‘ra vakolatli shaxsga moslashtiring.',
+        legalNotice: 'Muhim huquqiy eslatma: amaldagi «Notariat to‘g‘risida»gi Qonundan 24 va 25-moddalar O‘RQ-255-sonli Qonun (14.09.2010) bilan chiqarib tashlangan. Shu sababli fuqarolar yig‘ini raisi (oqsoqol) hozirda notarial harakatlarni amalga oshirish vakolatiga ega emas (59-moddada faqat meros mulki o‘zini o‘zi boshqarish organiga o‘tganda guvohnoma olishi ko‘rsatilgan).',
+        roles: [
+          { value: 'notarius', label: 'Notarius' },
+          { value: 'oqsoqol', label: 'Fuqarolar yig‘ini raisi (oqsoqol)' },
+          { value: 'konsul', label: 'Konsul' },
+          { value: 'tenglashtirilgan', label: 'Kasalxona bosh vrachi (boshqa tenglashtirilgan shaxslar)' }
+        ],
+        items: [
+          {
+            id: 'c1',
+            text: 'Kasalxonada statsionar davolanayotgan fuqaroning vasiyatnomasini tasdiqlash',
+            correctRole: 'tenglashtirilgan',
+            article: '26-modda 1-qism, 2-xatboshi',
+            note: 'Bosh shifokor, uning tibbiyot bo‘yicha o‘rinbosari yoki navbatchi shifokor tasdiqlagan vasiyatnoma notarial tasdiqlanganga tenglashtiriladi.'
+          },
+          {
+            id: 'c2',
+            text: 'O‘zbekiston Respublikasi hududida joylashgan kvartirani boshqa shaxsga o‘tkazish va garovga qo‘yish shartnomasini tasdiqlash',
+            correctRole: 'notarius',
+            article: '23-modda va 28-modda 1-band',
+            note: 'Konsul O‘zbekistonda joylashgan ko‘chmas mulkni o‘tkazish/garovga qo‘yish shartnomalarini tasdiqlay olmaydi — bu vakolat notariusga tegishli.'
+          },
+          {
+            id: 'c3',
+            text: 'Chet eldagi O‘zbekiston konsullik muassasasida fuqaroning tirik ekanligi faktini tasdiqlash',
+            correctRole: 'konsul',
+            article: '28-modda 1-qism, 2-band',
+            note: 'Konsul fuqaroning tirik ekanligi, muayyan joyda ekanligi va fotosuratdagi shaxs ekanligi faktlarini tasdiqlaydi.'
+          },
+          {
+            id: 'c4',
+            text: 'O‘zbekiston Davlat bayrog‘i ostida suzayotgan kemada safardagi fuqaroning vasiyatnomasini tasdiqlash',
+            correctRole: 'tenglashtirilgan',
+            article: '26-modda 1-qism, 3-xatboshi',
+            note: 'Kema kapitanlari tasdiqlagan vasiyatnomalar notarial tasdiqlangan hujjatlarga tenglashtiriladi (27-modda bo‘yicha notarial idoraga yuboriladi).'
+          },
+          {
+            id: 'c5',
+            text: 'Elektron hujjatning qog‘oz shaklidagi hujjat bilan bir xil yuridik kuchga ega ekanligini tasdiqlash',
+            correctRole: 'notarius',
+            article: '23-modda 14²-band va 72²-modda',
+            note: 'Notarius elektron va qog‘oz hujjat teng yuridik kuchga ega ekanligini tasdiqlaydi (oddiy yozma bitimlar va shaxs hujjatlari bundan mustasno).'
+          },
+          {
+            id: 'c6',
+            text: 'Tazyiq va zo‘ravonlikdan jabrlangan xotin-qizlarning bank kartasini tiklash uchun bankka murojaat qilish ishonchnomasini tasdiqlash',
+            correctRole: 'tenglashtirilgan',
+            article: '26-modda 1-qism, 7-xatboshi (O‘RQ-1175, 11.09.2026)',
+            note: '2026-yil 11-sentabrdagi O‘RQ-1175-sonli Qonun bilan «Inson» ijtimoiy xizmatlar markazi direktori tasdiqlagan bunday ishonchnomalar tenglashtirilgan.'
+          },
+          {
+            id: 'c7',
+            text: 'Chet elda konsullik muassasasida meros mol-mulkning qo‘riqlanishiga doir chora-tadbirlar ko‘rish va meros guvohnomasi berish',
+            correctRole: 'konsul',
+            article: '28-modda 1-qism, 6–7-bandlar',
+            note: 'Konsullar meros mol-mulkni qo‘riqlash choralarini ko‘radi va merosga bo‘lgan huquq guvohnomalarini beradi.'
+          },
+          {
+            id: 'c8',
+            text: 'Dalillarni ta’minlash (guvohlarni so‘rash, internet tarmog‘idagi axborot faktlarini tasdiqlash, ekspertiza tayinlash)',
+            correctRole: 'notarius',
+            article: '70²-modda (O‘RQ-1003, 21.11.2024)',
+            note: 'Dalillarni ta’minlash va raqamli axborot faktlarini qayd etish notariusning maxsus vakolatidir.'
+          },
+          {
+            id: 'c9',
+            text: 'Ozodlikdan mahrum etish joyidagi shaxsning avtomototransportdan tashqari ishonchnomasi va vasiyatnomasini tasdiqlash',
+            correctRole: 'tenglashtirilgan',
+            article: '26-modda 1-qism, 6-xatboshi',
+            note: 'Muassasa boshliqlari bunday vasiyatnoma, ishonchnoma va arizalarni tasdiqlaydi (avtomototransport ishonchnomalari bundan mustasno).'
+          },
+          {
+            id: 'c10',
+            text: 'Veksellarning protestlarini amalga oshirish va chek bo‘yicha pul to‘lanmaganligini tasdiqlash',
+            correctRole: 'notarius',
+            article: '23-modda 18 va 20-bandlar',
+            note: 'Veksel protesti va chek to‘lanmaganligini tasdiqlash faqat notariuslar ro‘yxatida (23-modda) nazarda tutilgan.'
+          },
+          {
+            id: 'c11',
+            text: 'Chet eldagi konsullik okrugida hujjatlarning bir tildan boshqa tilga to‘g‘ri tarjima qilinganligini shahodatlash',
+            correctRole: 'konsul',
+            article: '28-modda 1-qism, 11-band',
+            note: 'Konsullik muassasalarining konsullari tarjima to‘g‘riligini shahodatlash huquqiga ega.'
+          },
+          {
+            id: 'c12',
+            text: 'Notariuslar bo‘lmagan punktlardagi harbiy qismda xizmatchi va uning oila a’zolarining vasiyatnoma va ishonchnomalarini (avtotransportdan tashqari) tasdiqlash',
+            correctRole: 'tenglashtirilgan',
+            article: '26-modda 1-qism, 5-xatboshi',
+            note: 'Harbiy qism komandirlari tasdiqlagan vasiyatnoma, ishonchnoma va arizalar tenglashtiriladi (avtomototransport ishonchnomalari bundan mustasno).'
+          }
+        ]
+      },
+
+      deadlines: {
+        title: 'Muddatlar va raqamlar',
+        subtitle: 'Qonun matnidagi aniq son va muddatlarni ochiladigan ro‘yxatdan tanlab, bilimingizni tekshiring.',
+        items: [
+          {
+            id: 'd1',
+            before: 'Notarius lavozimiga tayinlanishi uchun fuqaro kamida',
+            after: 'dan kichik bo‘lmasligi lozim (yuqori chegara Qonunda 65 yosh, PQ-280ga ko‘ra 2026-yil 1-apreldan suhbat va rozilik bilan 70 yoshgacha).',
+            options: ['21 yosh', '25 yosh', '30 yosh', '35 yosh'],
+            correct: '25 yosh',
+            article: '2-modda 1-qism; PQ-280, 2-band «a»'
+          },
+          {
+            id: 'd2',
+            before: 'Notarius bo‘lish uchun oliy yuridik ma’lumot va yuridik mutaxassislik bo‘yicha kamida',
+            after: 'lik ish staji talab etiladi (umumiy tartibda notarial idorada 1 yil stajirovka bilan).',
+            options: ['1 yil', '2 yil', '3 yil', '5 yil'],
+            correct: '3 yil',
+            article: '2-modda 1-qism'
+          },
+          {
+            id: 'd3',
+            before: 'Advokat, prokuror, tergovchi yoki surishtiruvchi sifatida 3 yil ishlagan (vakolati tugaganiga 5 yil o‘tmagan) shaxslar',
+            after: 'muddat stajirovka o‘taydi.',
+            options: ['3 oy', '6 oy', '9 oy', '1 yil'],
+            correct: '6 oy',
+            article: '2-modda 1-qism'
+          },
+          {
+            id: 'd4',
+            before: 'Notarial ish yuritish hujjatlari va materiallari',
+            after: 'o‘tgach idoraviy notarial arxivga topshiriladi.',
+            options: ['1 yil', '3 yil', '5 yil', '10 yil'],
+            correct: '3 yil',
+            article: '10-modda 2-qism'
+          },
+          {
+            id: 'd5',
+            before: 'Adliya vazirligi huzuridagi Oliy malaka komissiyasi',
+            after: 'kishidan iborat tarkibda tuziladi.',
+            options: ['7 nafar', '9 nafar', '11 nafar', '15 nafar'],
+            correct: '11 nafar',
+            article: '3¹-modda'
+          },
+          {
+            id: 'd6',
+            before: 'Malaka imtihonini topshira olmagan talabgor uni takroran topshirishga kamida',
+            after: 'dan keyin qo‘yiladi.',
+            options: ['1 oy', '3 oy', '6 oy', '1 yil'],
+            correct: '6 oy',
+            article: '15¹-modda 4-qism'
+          },
+          {
+            id: 'd7',
+            before: 'Toshkent, Nukus shaharlari va viloyatlar ma’muriy markazlarida xususiy notariusning minimal sug‘urta summasi BHMning kamida',
+            after: 'baravaridan kam bo‘lishi mumkin emas.',
+            options: ['250', '500', '1 000', '2 000'],
+            correct: '1 000',
+            article: '19¹-modda (boshqa joylarda — 500 BHM)'
+          },
+          {
+            id: 'd8',
+            before: 'PQ-280ga ko‘ra, 2026-yil 1-martdan boshlab fuqarolik-huquqiy nizosiz talablar bo‘yicha ijro xati yozish chegarasi BHMning',
+            after: 'baravarigacha etib belgilandi.',
+            options: ['100', '500', '1 000', '1 500'],
+            correct: '1 000',
+            article: 'PQ-280 (09.09.2025), 1-band'
+          },
+          {
+            id: 'd9',
+            before: 'Notarial harakatni amalga oshirish rad etilganda, notarius murojaat qilingan kundan boshlab',
+            after: 'dan kechiktirmasdan qaror chiqaradi.',
+            options: ['1 kun', '3 kun', '10 kun', '1 oy'],
+            correct: '3 kun',
+            article: '38-modda 2-qism'
+          },
+          {
+            id: 'd10',
+            before: 'Dengiz protesti haqidagi ariza kema portga kirgan yoki hodisa portda yuz bergan vaqtdan boshlab',
+            after: 'ichida beriladi (kema daftarini taqdim etish muddati — 7 kun).',
+            options: ['12 soat', '24 soat', '3 kun', '7 kun'],
+            correct: '24 soat',
+            article: '86-modda 1-qism (85-modda — 7 kun)'
+          }
+        ]
+      },
+
+      algorithm: {
+        title: 'Notarial harakat algoritmi',
+        subtitle: 'Aralashtirib berilgan bosqichlarni ⬆️ va ⬇️ tugmalari yordamida qonunda belgilangan to‘g‘ri ketma-ketlikka keltiring.',
+        procedures: [
+          {
+            id: 'alg_realestate',
+            title: '1. Ko‘chmas mulk bitimini tasdiqlash',
+            initialOrder: ['r3', 'r1', 'r5', 'r2', 'r6', 'r4'],
+            steps: [
+              { id: 'r1', text: 'Murojaat etuvchilarning shaxsini aniqlash (pasport/ID-karta rekvizitlari va biometrik verifikatsiya)', article: '32-modda; PQ-280, 3-band «b»' },
+              { id: 'r2', text: 'Fuqarolarning muomala layoqatini, yuridik shaxslarning huquq layoqatini va vakil vakolatini tekshirish', article: '33-modda' },
+              { id: 'r3', text: 'Mulk huquqini tasdiqlovchi hujjatni, taqiq va xatlov yo‘qligini tekshirish', article: '44-modda' },
+              { id: 'r4', text: 'Kamida ikki nusxadagi shartnomani notarius ishtirokida imzolash (barmoq izi / zarur hollarda videoyozuv)', article: '48 va 34-moddalar' },
+              { id: 'r5', text: 'Tasdiqlovchi yozuvni yozish, notarius imzosi va muhri (QR kod) bilan rasmiylashtirish', article: '36-modda; PQ-280, 2-band «z»' },
+              { id: 'r6', text: 'Harakatni reyestrda alohida tartib raqami bilan ro‘yxatga olish va bir nusxasini yig‘majildda saqlash', article: '40 va 48-moddalar' }
+            ]
+          },
+          {
+            id: 'alg_will',
+            title: '2. Vasiyatnomani tasdiqlash',
+            initialOrder: ['w4', 'w2', 'w6', 'w1', 'w5', 'w3'],
+            steps: [
+              { id: 'w1', text: 'Vasiyat qiluvchining shaxsan o‘zi murojaat qilganini tekshirish (vakil orqali mumkin emas)', article: '45-modda 1-qism' },
+              { id: 'w2', text: 'Shaxsini va muomala layoqatini aniqlash (mulk huquqi dalillari talab qilinmaydi)', article: '32, 33 va 45-moddalar' },
+              { id: 'w3', text: 'Matnning 35-modda talablariga muvofiqligini va kamida ikki nusxada ekanini tekshirish', article: '35 va 48-moddalar' },
+              { id: 'w4', text: 'Notarius ishtirokida imzolash (jismoniy sabab bilan o‘zi imzolay olmasa, boshqa fuqaro va videoyozuv)', article: '34-modda' },
+              { id: 'w5', text: 'Tasdiqlovchi yozuvni yozish, imzo va muhr bilan tasdiqlash', article: '36-modda' },
+              { id: 'w6', text: 'Reyestrda alohida tartib raqami bilan ro‘yxatga olish va bir nusxasini idorada saqlash', article: '40 va 48-moddalar' }
+            ]
+          },
+          {
+            id: 'alg_exec',
+            title: '3. Ijro xati yozish',
+            initialOrder: ['x5', 'x2', 'x4', 'x1', 'x6', 'x3'],
+            steps: [
+              { id: 'x1', text: 'Talabning Vazirlar Mahkamasi ro‘yxatiga yoki PQ-280dagi 1 000 BHM nizosiz talablar toifasiga kirishini tekshirish', article: '77-modda; PQ-280, 1-band' },
+              { id: 'x2', text: 'Qarzning shubhasiz tasdiqlanganini va da’vo muddati 3 yildan oshmaganini tekshirish', article: '78-modda' },
+              { id: 'x3', text: 'Undirib oluvchi va qarzdor rekvizitlarini (JShShIR/STIR), summani, penya/foiz va davlat bojini ko‘rsatish', article: '79-modda' },
+              { id: 'x4', text: 'Ijro xatiga sana, notariusning ism-sharifi, lavozimi, imzosi va muhrini qo‘yish', article: '79-modda' },
+              { id: 'x5', text: 'Ijro xatini notarial harakatlarni ro‘yxatga olish reyestrida tartib raqami bilan qayd etish', article: '40 va 79-moddalar' },
+              { id: 'x6', text: 'Hujjatni yozilgan kundan boshlab 3 yil ichida majburiy ijroga taqdim etish uchun topshirish', article: '80-modda' }
+            ]
+          }
+        ]
+      },
+
+      blitz: {
+        title: 'Blits: Ha yoki Yo‘q',
+        subtitle: '60 soniya ichida qisqa yuridik da’volarga tezkor javob bering. Xatolar «Xatolarim» daftariga avtomatik yoziladi.',
+        durationSec: 60,
+        questions: [
+          {
+            id: 'b1',
+            statement: 'Notarius vasiyatnomani tasdiqlayotganda vasiyat qilinayotgan mol-mulkka bo‘lgan mulk huquqi hujjatlarini talab qilishga haqli emas.',
+            answer: true,
+            article: '45-modda 2-qism',
+            explanation: '45-moddaning 2-qismiga ko‘ra, vasiyatnomani tasdiqlab berishda mol-mulkka huquqni tasdiqlovchi dalillar talab qilinmaydi.'
+          },
+          {
+            id: 'b2',
+            statement: 'O‘zbekiston Respublikasi konsullik muassasalarining konsullari O‘zbekiston hududida joylashgan ko‘chmas mulkni sotish va garovga qo‘yish shartnomalarini tasdiqlay oladi.',
+            answer: false,
+            article: '28-modda 1-qism, 1-band',
+            explanation: 'Konsullar O‘zbekistonda joylashgan ko‘chmas mulkni boshqa shaxsga o‘tkazish va garovga qo‘yish shartnomalarini tasdiqlamaydi.'
+          },
+          {
+            id: 'b3',
+            statement: 'Amaldagi «Notariat to‘g‘risida»gi Qonunga ko‘ra, fuqarolar yig‘ini raisi (oqsoqol) vasiyatnomalarni tasdiqlash huquqiga ega.',
+            answer: false,
+            article: '24 va 25-moddalar (O‘RQ-255, 14.09.2010)',
+            explanation: '24–25-moddalar O‘RQ-255-sonli Qonun bilan chiqarib tashlangan; oqsoqollarda bunday vakolat yo‘q.'
+          },
+          {
+            id: 'b4',
+            statement: 'Vasiyatnomani notarial tasdiqlash uchun vakil orqali murojaat qilishga yo‘l qo‘yilmaydi.',
+            answer: true,
+            article: '45-modda 1-qism',
+            explanation: 'Vasiyatnomani faqat muomalaga layoqatli fuqaro shaxsan taqdim etishi shart.'
+          },
+          {
+            id: 'b5',
+            statement: 'Notarius o‘zining xotini (eri) yoki tug‘ishgan aka-ukasining nomiga notarial harakatni amalga oshirishi mumkin.',
+            answer: false,
+            article: '37-modda',
+            explanation: '37-modda o‘zi, turmush o‘rtog‘i, yaqin qarindoshlari va vasiylik/homiylikdagi shaxslar nomiga harakat qilishni taqiqlaydi.'
+          },
+          {
+            id: 'b6',
+            statement: 'Bitimni ifodalovchi hujjatdagi imzoning haqiqiyligini shahodatlashga yo‘l qo‘yilmaydi.',
+            answer: true,
+            article: '67-modda 2-qism',
+            explanation: '67-moddaga ko‘ra, bitimni ifodalovchi hujjatlardagi imzoning haqiqiyligini shahodatlash taqiqlanadi.'
+          },
+          {
+            id: 'b7',
+            statement: 'Notarius ilmiy, ijodiy va pedagogik faoliyatdan tashqari tadbirkorlik faoliyati bilan shug‘ullanishi mumkin.',
+            answer: false,
+            article: '7-modda (va 15³-modda)',
+            explanation: 'Notarius tadbirkorlik bilan shug‘ullana olmaydi (ilmiy, ijodiy, pedagogik va Notarial palatadagi faoliyat bundan mustasno).'
+          },
+          {
+            id: 'b8',
+            statement: 'Chet elda amal qilishga mo‘ljallangan va muddati ko‘rsatilmagan ishonchnoma uni bergan shaxs bekor qilguniga qadar kuchda qoladi.',
+            answer: true,
+            article: '90-modda',
+            explanation: '90-modda aynan shunday tartibni belgilaydi.'
+          },
+          {
+            id: 'b9',
+            statement: 'Vasiyatnoma notariusga faqat bir nusxada topshirilsa kifoya, idorada nusxa qolmaydi.',
+            answer: false,
+            article: '48-modda',
+            explanation: 'Vasiyatnoma kamida ikki nusxada taqdim etilib, bittasi notarial idoraning yig‘majildlarida qoladi.'
+          },
+          {
+            id: 'b10',
+            statement: 'Notarial harakatni amalga oshirishni rad etish haqida notarius 3 kundan kechiktirmasdan qaror chiqaradi.',
+            answer: true,
+            article: '38-modda 2-qism',
+            explanation: 'Murojaat qilingan kundan boshlab uch kundan kechiktirmasdan rad etish qarori chiqariladi.'
+          },
+          {
+            id: 'b11',
+            statement: 'Sudga da’volashish niyatidagi manfaatdor shaxsning arizasiga ko‘ra notarial harakat ko‘pi bilan 10 kunga bir marotaba kechiktirilishi mumkin.',
+            answer: true,
+            article: '31-modda 4-qism',
+            explanation: '31-moddaning 4-qismiga binoan, bir marotaba ko‘pi bilan o‘n kunga kechiktiriladi.'
+          },
+          {
+            id: 'b12',
+            statement: 'Ishonib topshirish tartibidagi ishonchnoma muddati asosiy ishonchnoma muddatidan uzunroq bo‘lishi mumkin.',
+            answer: false,
+            article: '47-modda 2-qism',
+            explanation: 'Ishonib topshirish muddati asosiy ishonchnoma muddatidan ortiq bo‘lishi mumkin emas.'
+          },
+          {
+            id: 'b13',
+            statement: 'Ijro xati yozilgan kundan boshlab 3 yil muddat ichida majburiy ijro uchun taqdim etilishi mumkin.',
+            answer: true,
+            article: '80-modda 1-qism',
+            explanation: 'Agar qonunchilikda boshqa muddat belgilanmagan bo‘lsa, ijro xatini taqdim etish muddati uch yil.'
+          },
+          {
+            id: 'b14',
+            statement: 'PQ-280 qaroriga ko‘ra, 2026-yil 1-apreldan notarius lavozimidagi eng yuqori yosh chegarasi 65 yoshdan 70 yoshga oshiriladi.',
+            answer: true,
+            article: 'PQ-280 (09.09.2025), 2-band «a»',
+            explanation: 'Oliy malaka komissiyasi suhbati natijasi va notarius roziligi bilan 70 yoshgacha ishlash mumkin.'
+          },
+          {
+            id: 'b15',
+            statement: '«Inson» ijtimoiy xizmatlar markazi direktori tazyiq va zo‘ravonlikdan jabrlangan xotin-qizlarning bank kartasini tiklash ishonchnomasini tasdiqlashi mumkin.',
+            answer: true,
+            article: '26-modda 1-qism, 7-xatboshi (O‘RQ-1175)',
+            explanation: '2026-yil 11-sentabrdagi O‘RQ-1175-sonli Qonun bilan 26-moddaga ushbu yettinchi xatboshi kiritilgan.'
+          },
+          {
+            id: 'b16',
+            statement: 'Kishinyov konvensiyasining 12-moddasiga ko‘ra, Ahdlashuvchi tomonlar hududida vakolatli organ tomonidan berilgan rasmiy hujjatlar o‘zaro maxsus tasdiqsiz qabul qilinadi.',
+            answer: true,
+            article: 'Kishinyov konvensiyasi (2002), 12-modda; Qonun 91-modda',
+            explanation: 'Xalqaro shartnomada nazarda tutilgan hollarda hujjatlar apostil/legallashtirishsiz qabul qilinadi.'
+          },
+          {
+            id: 'b17',
+            statement: 'Qalam bilan yozilgan yoki izohsiz tuzatishlar kiritilgan muhim hujjatlarni notarius cheklovsiz qabul qilishga majbur.',
+            answer: false,
+            article: '35-modda 1-qism',
+            explanation: '35-moddaga ko‘ra, qirib o‘chirilgan, izohsiz tuzatishli va qalamda yozilgan hujjatlar qabul qilinmaydi.'
+          },
+          {
+            id: 'b18',
+            statement: 'PQ-280 qaroriga ko‘ra, 2026-yil 1-yanvardan O‘zbekiston fuqarosining shaxsini tasdiqlovchi hujjatning aslini notariusga taqdim etish talabi bekor qilinadi.',
+            answer: true,
+            article: 'PQ-280 (09.09.2025), 3-band «b»',
+            explanation: 'Shaxs rekvizitlar va biometrik ma’lumotlar (barmoq izi, Face-ID) orqali identifikatsiya va verifikatsiya qilinadi.'
+          }
+        ]
+      }
+    }
+  }
+};
+
+
+
+const LP_EXERCISE_META = [
+  { id: 'audit', label: 'Hujjat ekspertizasi', shortLabel: 'Hujjat' },
+  { id: 'simulator', label: 'Notarius qarori', shortLabel: 'Qaror' },
+  { id: 'competency', label: 'Vakolatlar', shortLabel: 'Vakolat' },
+  { id: 'deadlines', label: 'Muddat va raqamlar', shortLabel: 'Muddat' },
+  { id: 'algorithm', label: 'Algoritm', shortLabel: 'Algoritm' },
+  { id: 'blitz', label: 'Blits: Ha / Yo‘q', shortLabel: 'Blits' }
+];
+
+function lpEscapeHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function lpGetTodayIso(nowDate) {
+  const d = nowDate instanceof Date ? nowDate : new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+function lpDaysBetween(isoA, isoB) {
+  if (!isoA || !isoB) return null;
+  const a = new Date(isoA + 'T00:00:00Z').getTime();
+  const b = new Date(isoB + 'T00:00:00Z').getTime();
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
+  return Math.round((b - a) / 86400000);
+}
+
+function lpCalculateLevel(xp) {
+  const safeXp = Math.max(0, Math.floor(Number(xp) || 0));
+  return Math.floor(safeXp / 150) + 1;
+}
+
+function lpCreateEmptySubjectProgress() {
+  return {
+    audit: { foundErrors: [], checkedClean: [], rewardedKeys: [] },
+    simulator: { completed: [], rewardedKeys: [] },
+    competency: { completed: [], rewardedKeys: [] },
+    deadlines: { completed: [], rewardedKeys: [] },
+    algorithm: { completed: [], rewardedKeys: [] },
+    blitz: { bestScore: 0, bestAccuracy: 0, plays: 0 }
+  };
+}
+
+function lpCreateDefaultState() {
+  const firstSubject = Object.keys(LAW_SUBJECTS)[0] || 'notariat';
+  return {
+    xp: 0,
+    level: 1,
+    streak: 0,
+    lastActiveDate: '',
+    theme: 'light',
+    activeSubject: firstSubject,
+    subjects: {},
+    mistakes: []
+  };
+}
+
+function lpNormalizeState(raw) {
+  const base = lpCreateDefaultState();
+  if (!raw || typeof raw !== 'object') return base;
+  const xp = Math.max(0, Math.floor(Number(raw.xp) || 0));
+  const theme = raw.theme === 'dark' ? 'dark' : 'light';
+  const activeSubject = (typeof raw.activeSubject === 'string' && LAW_SUBJECTS[raw.activeSubject])
+    ? raw.activeSubject
+    : base.activeSubject;
+  const subjects = {};
+  if (raw.subjects && typeof raw.subjects === 'object') {
+    for (const [k, v] of Object.entries(raw.subjects)) {
+      if (!v || typeof v !== 'object') continue;
+      const e = lpCreateEmptySubjectProgress();
+      if (v.audit) {
+        e.audit.foundErrors = Array.isArray(v.audit.foundErrors) ? v.audit.foundErrors : [];
+        e.audit.checkedClean = Array.isArray(v.audit.checkedClean) ? v.audit.checkedClean : [];
+        e.audit.rewardedKeys = Array.isArray(v.audit.rewardedKeys) ? v.audit.rewardedKeys : [];
+      }
+      if (v.simulator) {
+        e.simulator.completed = Array.isArray(v.simulator.completed) ? v.simulator.completed : [];
+        e.simulator.rewardedKeys = Array.isArray(v.simulator.rewardedKeys) ? v.simulator.rewardedKeys : [];
+      }
+      if (v.competency) {
+        e.competency.completed = Array.isArray(v.competency.completed) ? v.competency.completed : [];
+        e.competency.rewardedKeys = Array.isArray(v.competency.rewardedKeys) ? v.competency.rewardedKeys : [];
+      }
+      if (v.deadlines) {
+        e.deadlines.completed = Array.isArray(v.deadlines.completed) ? v.deadlines.completed : [];
+        e.deadlines.rewardedKeys = Array.isArray(v.deadlines.rewardedKeys) ? v.deadlines.rewardedKeys : [];
+      }
+      if (v.algorithm) {
+        e.algorithm.completed = Array.isArray(v.algorithm.completed) ? v.algorithm.completed : [];
+        e.algorithm.rewardedKeys = Array.isArray(v.algorithm.rewardedKeys) ? v.algorithm.rewardedKeys : [];
+      }
+      if (v.blitz) {
+        e.blitz.bestScore = Math.max(0, Number(v.blitz.bestScore) || 0);
+        e.blitz.bestAccuracy = Math.max(0, Math.min(100, Number(v.blitz.bestAccuracy) || 0));
+        e.blitz.plays = Math.max(0, Number(v.blitz.plays) || 0);
+      }
+      subjects[k] = e;
+    }
+  }
+  const mistakes = Array.isArray(raw.mistakes)
+    ? raw.mistakes.filter(m => m && typeof m.id === 'string' && typeof m.question === 'string').slice(0, 120)
+    : [];
+
+  return {
+    xp,
+    level: lpCalculateLevel(xp),
+    streak: Math.max(0, Math.floor(Number(raw.streak) || 0)),
+    lastActiveDate: typeof raw.lastActiveDate === 'string' ? raw.lastActiveDate : '',
+    theme,
+    activeSubject,
+    subjects,
+    mistakes
+  };
+}
+
+function lpEnsureSubjectProgress(state, subjectId) {
+  if (!state.subjects[subjectId]) {
+    state.subjects[subjectId] = lpCreateEmptySubjectProgress();
+  }
+  return state.subjects[subjectId];
+}
+
+function lpUpdateStreak(state, todayIso) {
+  const today = todayIso || lpGetTodayIso();
+  if (!state.lastActiveDate) {
+    state.streak = 1;
+    state.lastActiveDate = today;
+    return state;
+  }
+  const diff = lpDaysBetween(state.lastActiveDate, today);
+  if (diff === 0) {
+    if (state.streak < 1) state.streak = 1;
+  } else if (diff === 1) {
+    state.streak += 1;
+    state.lastActiveDate = today;
+  } else if (diff !== null && diff > 1) {
+    state.streak = 1;
+    state.lastActiveDate = today;
+  }
+  return state;
+}
+
+function lpAddXp(state, amount, todayIso) {
+  const delta = Math.max(0, Math.floor(Number(amount) || 0));
+  state.xp += delta;
+  state.level = lpCalculateLevel(state.xp);
+  if (delta > 0) lpUpdateStreak(state, todayIso);
+  return state;
+}
+
+function lpRecordMistake(state, entry) {
+  if (!entry || !entry.id) return state;
+  const idx = state.mistakes.findIndex(m => m.id === entry.id && m.subjectId === entry.subjectId);
+  const record = {
+    id: String(entry.id),
+    subjectId: String(entry.subjectId || state.activeSubject),
+    module: String(entry.module || ''),
+    moduleLabel: String(entry.moduleLabel || ''),
+    question: String(entry.question || ''),
+    yourAnswer: String(entry.yourAnswer || ''),
+    correctAnswer: String(entry.correctAnswer || ''),
+    article: String(entry.article || ''),
+    explanation: String(entry.explanation || ''),
+    timestamp: entry.timestamp || Date.now()
+  };
+  if (idx >= 0) {
+    state.mistakes[idx] = record;
+  } else {
+    state.mistakes.unshift(record);
+  }
+  if (state.mistakes.length > 120) {
+    state.mistakes = state.mistakes.slice(0, 120);
+  }
+  return state;
+}
+
+function lpRemoveMistake(state, id, subjectId) {
+  state.mistakes = state.mistakes.filter(m => !(m.id === id && m.subjectId === subjectId));
+  return state;
+}
+
+function lpGradeAuditChoice(clause, selectedIndex) {
+  if (!clause) return { ok: false, message: 'Band topilmadi.' };
+  if (!clause.isError) {
+    return { ok: true, isClean: true, explanation: clause.explanation, article: clause.article };
+  }
+  const ok = Number(selectedIndex) === Number(clause.correctIndex);
+  return {
+    ok,
+    isClean: false,
+    correctText: clause.options[clause.correctIndex],
+    pickedText: clause.options[selectedIndex] || '',
+    explanation: clause.explanation,
+    article: clause.article
+  };
+}
+
+function lpGradeSimulator(caseItem, decision, basis) {
+  const decisionOk = decision === caseItem.correctDecision;
+  const basisOk = basis === caseItem.correctBasis;
+  const correctBasisObj = caseItem.bases.find(b => b.value === caseItem.correctBasis);
+  return {
+    ok: decisionOk && basisOk,
+    decisionOk,
+    basisOk,
+    correctDecision: caseItem.correctDecision,
+    correctBasisLabel: correctBasisObj ? correctBasisObj.label : '',
+    explanation: caseItem.explanation,
+    article: caseItem.article
+  };
+}
+
+function lpGradeCompetency(items, answersMap) {
+  let correctCount = 0;
+  const results = items.map(item => {
+    const picked = answersMap[item.id] || '';
+    const ok = picked === item.correctRole;
+    if (ok) correctCount += 1;
+    return { id: item.id, ok, picked, correctRole: item.correctRole, answered: Boolean(picked) };
+  });
+  return { correctCount, total: items.length, results };
+}
+
+function lpGradeDeadlines(items, answersMap) {
+  let correctCount = 0;
+  const results = items.map(item => {
+    const picked = answersMap[item.id] || '';
+    const ok = picked === item.correct;
+    if (ok) correctCount += 1;
+    return { id: item.id, ok, picked, correct: item.correct, answered: Boolean(picked) };
+  });
+  return { correctCount, total: items.length, results };
+}
+
+function lpGradeAlgorithm(procedure, currentOrderIds) {
+  const expected = procedure.steps.map(s => s.id);
+  let correctCount = 0;
+  const stepResults = currentOrderIds.map((id, idx) => {
+    const ok = id === expected[idx];
+    if (ok) correctCount += 1;
+    return { id, index: idx, expectedId: expected[idx], ok };
+  });
+  return {
+    allCorrect: correctCount === expected.length && currentOrderIds.length === expected.length,
+    correctCount,
+    total: expected.length,
+    stepResults
+  };
+}
+
+function lpComputeSubjectTotals(subject, progress) {
+  const m = subject.modules;
+  const totalAuditErrors = m.audit.documents.reduce(
+    (sum, doc) => sum + doc.clauses.filter(c => c.isError).length, 0
+  );
+  const doneAudit = progress.audit.foundErrors.length;
+  const totalSim = m.simulator.cases.length;
+  const doneSim = progress.simulator.completed.length;
+  const totalComp = m.competency.items.length;
+  const doneComp = progress.competency.completed.length;
+  const totalDead = m.deadlines.items.length;
+  const doneDead = progress.deadlines.completed.length;
+  const totalAlgo = m.algorithm.procedures.length;
+  const doneAlgo = progress.algorithm.completed.length;
+  const doneBlitz = progress.blitz.plays > 0 ? 1 : 0;
+  const totalBlitz = 1;
+
+  const done = doneAudit + doneSim + doneComp + doneDead + doneAlgo + doneBlitz;
+  const total = totalAuditErrors + totalSim + totalComp + totalDead + totalAlgo + totalBlitz;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+  return {
+    done, total, pct,
+    tabs: {
+      audit: { done: doneAudit, total: totalAuditErrors },
+      simulator: { done: doneSim, total: totalSim },
+      competency: { done: doneComp, total: totalComp },
+      deadlines: { done: doneDead, total: totalDead },
+      algorithm: { done: doneAlgo, total: totalAlgo },
+      blitz: { done: progress.blitz.bestScore, total: m.blitz.questions.length, complete: progress.blitz.plays > 0 }
+    }
+  };
+}
+/* === CORE PURE ENGINE END === */
+
+function lpNotifyParent(type, data) {
+  parent.postMessage({type, data}, location.origin);
+}
+
+function initLexoraPlatform(initial) {
+  const state = lpNormalizeState(initial.data);
+  state.activeSubject = 'notariat';
+  if (typeof initial.dark === 'boolean') state.theme = initial.dark ? 'dark' : 'light';
+
+  // Only the host knows who is signed in and where the state is saved.
+  function lpSaveState() {
+    lpNotifyParent('notary-save', state);
+  }
+  function lpHaptic(type) {
+    const feedback = window.Telegram?.WebApp?.HapticFeedback;
+    try { feedback?.notificationOccurred(type); } catch (_) {}
+  }
+
+  function lpGetSubject() {
+    return LAW_SUBJECTS[state.activeSubject] || LAW_SUBJECTS[Object.keys(LAW_SUBJECTS)[0]];
+  }
+
+  function lpGetTabIconSvg(tabId) {
+    const map = {
+      audit: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>',
+      simulator: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m5 7 3 7h-6l3-7z"/><path d="m19 7 3 7h-6l3-7z"/><path d="M4 7h16"/></svg>',
+      competency: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+      deadlines: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+      algorithm: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+      blitz: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'
+    };
+    return map[tabId] || '';
+  }
+
+  let toastTimer = null;
+  function lpToast(msg) {
+    const el = document.getElementById('lp-toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('lp-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('lp-show'), 2300);
+  }
+
+  const ui = {
+    activeTab: 'audit',
+    auditDocIdx: 0,
+    auditClauseId: null,
+    auditFeedback: {},
+    simCaseIdx: 0,
+    simDraft: {},
+    simResult: {},
+    compAnswers: {},
+    compResult: null,
+    deadAnswers: {},
+    deadResult: null,
+    algoIdx: 0,
+    algoOrders: {},
+    algoResult: {},
+    blitz: {
+      phase: 'intro',
+      timeLeft: 60,
+      idx: 0,
+      score: 0,
+      combo: 0,
+      maxCombo: 0,
+      earnedXp: 0,
+      deck: [],
+      history: [],
+      lastFeedback: null,
+      timerId: null
+    },
+    confirmClearMistakes: false
+  };
+
+  function lpStopBlitzTimers() {
+    if (ui.blitz.timerId) {
+      clearInterval(ui.blitz.timerId);
+      ui.blitz.timerId = null;
+    }
+  }
+
+  function lpSwitchTab(nextTab) {
+    if (!nextTab || nextTab === ui.activeTab) return;
+    if (ui.activeTab === 'blitz' && ui.blitz.phase === 'playing') {
+      lpStopBlitzTimers();
+      ui.blitz.phase = 'intro';
+    }
+    ui.activeTab = nextTab;
+    lpRenderAll();
+  }
+
+  function lpApplyThemeAndSubject() {
+    const root = document.documentElement;
+    root.setAttribute('data-theme', state.theme);
+    root.setAttribute('data-subject', state.activeSubject);
+
+    const themeBtn = document.getElementById('lp-theme-toggle');
+    const themeIcon = document.getElementById('lp-theme-icon');
+    if (state.theme === 'dark') {
+      themeBtn.setAttribute('aria-label', 'Yorug‘ rejimga o‘tish');
+      themeIcon.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"/></svg>';
+    } else {
+      themeBtn.setAttribute('aria-label', 'Tungi rejimga o‘tish');
+      themeIcon.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+    }
+  }
+
+  function lpRenderHeaderAndHero() {
+    const subject = lpGetSubject();
+    const prog = lpEnsureSubjectProgress(state, subject.id);
+    const totals = lpComputeSubjectTotals(subject, prog);
+
+    document.getElementById('lp-brand-sub').textContent = subject.title;
+    document.getElementById('lp-subject-title').textContent = subject.title;
+    document.getElementById('lp-subject-desc').textContent = subject.description;
+    document.getElementById('lp-sources-line').textContent = subject.sourcesText;
+
+    document.getElementById('lp-level-xp').textContent = `${state.level}-daraja · ${state.xp} XP`;
+    document.getElementById('lp-streak-count').textContent = `${state.streak} kun`;
+
+    const subjectMistakes = state.mistakes.filter(m => m.subjectId === subject.id);
+    const mCountEl = document.getElementById('lp-mistake-count');
+    mCountEl.textContent = String(subjectMistakes.length);
+    mCountEl.classList.toggle('lp-has-items', subjectMistakes.length > 0);
+
+    // Circular progress ring (r = 36 => C = 226.19)
+    const circumference = 2 * Math.PI * 36;
+    const offset = circumference * (1 - totals.pct / 100);
+    document.getElementById('lp-mastery-pct').textContent = `${totals.pct}%`;
+    document.getElementById('lp-ring-fill').setAttribute('stroke-dashoffset', offset.toFixed(2));
+    document.getElementById('lp-mastery-bar').setAttribute('aria-valuenow', String(totals.pct));
+    document.getElementById('lp-mastery-detail').textContent = `${totals.done} / ${totals.total} topshiriq`;
+
+    // 4 quick stat tiles
+    const quickGrid = document.getElementById('lp-quick-grid');
+    quickGrid.innerHTML = [
+      { id: 'audit', cls: 'lp-tile-indigo', label: 'Ekspertiza', val: `${totals.tabs.audit.done}/${totals.tabs.audit.total}` },
+      { id: 'simulator', cls: 'lp-tile-green', label: 'Qarorlar', val: `${totals.tabs.simulator.done}/${totals.tabs.simulator.total}` },
+      { id: 'competency', cls: 'lp-tile-amber', label: 'Vakolatlar', val: `${totals.tabs.competency.done}/${totals.tabs.competency.total}` },
+      { id: 'blitz', cls: 'lp-tile-sky', label: 'Blits rekord', val: `${prog.blitz.bestScore}` }
+    ].map(t => `<button type="button" class="lp-stat-tile" data-jump-tab="${t.id}">
+      <span class="lp-tile-icon ${t.cls}" aria-hidden="true">${lpGetTabIconSvg(t.id)}</span>
+      <div>
+        <div class="lp-tile-label">${lpEscapeHtml(t.label)}</div>
+        <div class="lp-tile-val lp-tabular">${lpEscapeHtml(t.val)}</div>
+      </div>
+    </button>`).join('');
+
+    quickGrid.querySelectorAll('[data-jump-tab]').forEach(btn => {
+      btn.addEventListener('click', () => lpSwitchTab(btn.getAttribute('data-jump-tab')));
+    });
+
+    // Dinamik fan tanlash menyusi
+    const allSubjects = Object.values(LAW_SUBJECTS);
+    const headerEl = document.getElementById('lp-header');
+    if (headerEl) headerEl.setAttribute('data-multi-subject', allSubjects.length > 1 ? 'true' : 'false');
+    const switcher = document.getElementById('lp-subject-switcher');
+    switcher.innerHTML = allSubjects.map(s =>
+      `<button type="button" class="lp-subject-btn" data-subject-pick="${lpEscapeHtml(s.id)}" aria-pressed="${s.id === subject.id ? 'true' : 'false'}">${lpEscapeHtml(s.shortTitle || s.title)}</button>`
+    ).join('');
+
+    switcher.querySelectorAll('[data-subject-pick]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextId = btn.getAttribute('data-subject-pick');
+        if (!nextId || !LAW_SUBJECTS[nextId] || nextId === state.activeSubject) return;
+        lpStopBlitzTimers();
+        state.activeSubject = nextId;
+        ui.activeTab = 'audit';
+        ui.auditDocIdx = 0;
+        ui.auditClauseId = null;
+        ui.auditFeedback = {};
+        ui.simCaseIdx = 0;
+        ui.simDraft = {};
+        ui.simResult = {};
+        ui.compAnswers = {};
+        ui.compResult = null;
+        ui.deadAnswers = {};
+        ui.deadResult = null;
+        ui.algoIdx = 0;
+        ui.algoOrders = {};
+        ui.algoResult = {};
+        ui.blitz.phase = 'intro';
+        lpSaveState();
+        lpRenderAll();
+      });
+    });
+
+    // Desktop tablar
+    const tabsEl = document.getElementById('lp-exercise-tabs');
+    tabsEl.innerHTML = LP_EXERCISE_META.map(meta => {
+      const t = totals.tabs[meta.id];
+      const progText = meta.id === 'blitz'
+        ? (t.complete ? `${t.done}/${t.total}` : '60s')
+        : `${t.done}/${t.total}`;
+      const isDone = meta.id === 'blitz' ? t.complete : (t.total > 0 && t.done >= t.total);
+      return `<button type="button" role="tab" class="lp-tab-btn" id="lp-tab-${meta.id}" data-tab="${meta.id}" aria-selected="${ui.activeTab === meta.id ? 'true' : 'false'}" data-complete="${isDone ? 'true' : 'false'}">
+        <span class="lp-tab-icon" aria-hidden="true">${lpGetTabIconSvg(meta.id)}</span>
+        <span>${lpEscapeHtml(meta.label)}</span>
+        <span class="lp-tab-prog lp-tabular">${lpEscapeHtml(progText)}</span>
+      </button>`;
+    }).join('');
+
+    tabsEl.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => lpSwitchTab(btn.getAttribute('data-tab')));
+    });
+
+    // Mobil pastki navigatsiya
+    const bnav = document.getElementById('lp-bottom-nav');
+    bnav.innerHTML = LP_EXERCISE_META.map(meta =>
+      `<button type="button" class="lp-bnav-btn" data-bnav-tab="${meta.id}" aria-selected="${ui.activeTab === meta.id ? 'true' : 'false'}">
+        <span class="lp-bnav-icon" aria-hidden="true">${lpGetTabIconSvg(meta.id)}</span>
+        <span>${lpEscapeHtml(meta.shortLabel)}</span>
+      </button>`
+    ).join('');
+
+    bnav.querySelectorAll('[data-bnav-tab]').forEach(btn => {
+      btn.addEventListener('click', () => lpSwitchTab(btn.getAttribute('data-bnav-tab')));
+    });
+  }
+
+  /* ---------------- 1-MASHQ: MINI OQ YURIDIK HUJJAT EKSPERTIZASI ---------------- */
+  function lpRenderAudit(container) {
+    const subject = lpGetSubject();
+    const mod = subject.modules.audit;
+    const prog = lpEnsureSubjectProgress(state, subject.id);
+    const doc = mod.documents[ui.auditDocIdx] || mod.documents[0];
+
+    const docTabsHtml = mod.documents.map((d, idx) => {
+      const errIds = d.clauses.filter(c => c.isError).map(c => c.id);
+      const found = errIds.filter(id => prog.audit.foundErrors.includes(id)).length;
+      return `<button type="button" class="lp-sub-btn" data-doc-idx="${idx}" aria-pressed="${idx === ui.auditDocIdx ? 'true' : 'false'}">
+        <span>${lpEscapeHtml(d.title)}</span>
+        <span class="lp-sub-status lp-tabular">(${found}/${errIds.length})</span>
+      </button>`;
+    }).join('');
+
+    const clausesHtml = doc.clauses.map((c, idx) => {
+      const isFound = prog.audit.foundErrors.includes(c.id);
+      const isCleanChecked = prog.audit.checkedClean.includes(c.id);
+      const fb = ui.auditFeedback[c.id];
+      const isSelectedError = ui.auditClauseId === c.id && c.isError;
+      let cState = '';
+      let badgeHtml = '';
+
+      if (isFound) {
+        cState = 'found';
+        badgeHtml = '<span class="lp-clause-mark lp-clause-mark-err">Xato aniqlandi</span>';
+      } else if (fb && fb.status === 'err') {
+        cState = 'wrong-attempt';
+        badgeHtml = '<span class="lp-clause-mark lp-clause-mark-err">Xato band</span>';
+      } else if (isSelectedError) {
+        // Xato band tanlanishi bilan ham hujjat ichida qizil rang bilan ajralib ko‘rinadi!
+        cState = 'wrong-attempt';
+        badgeHtml = '<span class="lp-clause-mark lp-clause-mark-err">Xato topildi</span>';
+      } else if (isCleanChecked) {
+        cState = 'clean-checked';
+        badgeHtml = '<span class="lp-clause-mark lp-clause-mark-ok">✓ To‘g‘ri</span>';
+      }
+
+      return `<button type="button" class="lp-sheet-clause" data-clause-id="${lpEscapeHtml(c.id)}" data-state="${cState}" aria-current="${ui.auditClauseId === c.id ? 'true' : 'false'}">
+        <span class="lp-clause-num">${idx + 1}.</span><span class="lp-clause-text">${lpEscapeHtml(c.text)}</span>${badgeHtml}
+      </button>`;
+    }).join('');
+
+    const activeClause = doc.clauses.find(c => c.id === ui.auditClauseId) || null;
+    const docErrCount = doc.clauses.filter(c => c.isError).length;
+    const docFound = doc.clauses.filter(c => c.isError && prog.audit.foundErrors.includes(c.id)).length;
+
+    let inspectorHtml = '';
+    if (!activeClause) {
+      inspectorHtml = `
+        <h3 class="lp-inspector-title">Hujjat tahlili</h3>
+        <p class="lp-inspector-text">Mini oq varaqdagi istalgan bandni bosing. Ushbu hujjatda <strong>${docErrCount} ta</strong> qonunga zid xato yashirilgan (topildi: <strong class="lp-tabular">${docFound}/${docErrCount}</strong>).</p>
+        <div class="lp-feedback">
+          <div class="lp-feedback-head">Qanday ishlaydi?</div>
+          <div>Band ustiga bosganingizda u tekshiriladi. Agar bandda xato bo‘lsa, matni qizil rangga o‘zgaradi va o‘ng/pastki panelda 3 ta sabab varianti ochiladi.</div>
+        </div>
+        <div class="lp-legend-row">
+          <span><span class="lp-legend-dot" style="background:var(--lp-err);"></span>Xato band (qizil)</span>
+          <span><span class="lp-legend-dot" style="background:var(--lp-ok);"></span>Qonunga muvofiq</span>
+        </div>
+      `;
+    } else if (!activeClause.isError) {
+      inspectorHtml = `
+        <div class="lp-inspector-head">
+          <h3 class="lp-inspector-title">${lpEscapeHtml(activeClause.label)} · Muvofiq</h3>
+          <button type="button" class="lp-btn lp-btn-sm" id="lp-close-inspector">Yopish</button>
+        </div>
+        <div class="lp-feedback lp-feedback-ok">
+          <div class="lp-feedback-head">✓ Bu band qonunga muvofiq</div>
+          <div>${lpEscapeHtml(activeClause.explanation)}</div>
+          <div class="lp-citation">Asos: ${lpEscapeHtml(activeClause.article)}</div>
+        </div>
+      `;
+    } else {
+      const fb = ui.auditFeedback[activeClause.id];
+      const isSolved = prog.audit.foundErrors.includes(activeClause.id);
+      const optsHtml = activeClause.options.map((opt, idx) => {
+        let grade = '';
+        if (isSolved && idx === activeClause.correctIndex) grade = 'ok';
+        else if (fb && fb.status === 'err' && fb.pickedIndex === idx) grade = 'err';
+        return `<button type="button" class="lp-option-btn" data-audit-opt="${idx}" data-grade="${grade}" ${isSolved ? 'disabled' : ''}>${lpEscapeHtml(opt)}</button>`;
+      }).join('');
+      let fbHtml = '';
+      if (isSolved) {
+        fbHtml = `<div class="lp-feedback lp-feedback-ok">
+          <div class="lp-feedback-head">✓ To‘g‘ri aniqlandi (+20 XP)</div>
+          <div>${lpEscapeHtml(activeClause.explanation)}</div>
+          <div class="lp-citation">Asos: ${lpEscapeHtml(activeClause.article)}</div>
+        </div>`;
+      } else if (fb && fb.status === 'err') {
+        fbHtml = `<div class="lp-feedback lp-feedback-err">
+          <div class="lp-feedback-head">✗ Sabab noto‘g‘ri tanlandi</div>
+          <div>${lpEscapeHtml(activeClause.explanation)}</div>
+          <div class="lp-citation">Asos: ${lpEscapeHtml(activeClause.article)}</div>
+        </div>`;
+      }
+      inspectorHtml = `
+        <div class="lp-inspector-head">
+          <h3 class="lp-inspector-title" style="color:var(--lp-err);">${lpEscapeHtml(activeClause.label)} · Xato aniqlandi</h3>
+          <button type="button" class="lp-btn lp-btn-sm" id="lp-close-inspector">Yopish</button>
+        </div>
+        <p class="lp-inspector-text">Hujjatdagi qizil belgilangan band qonunga zid. To‘g‘ri huquqiy sababni tanlang:</p>
+        <div class="lp-option-list">${optsHtml}</div>
+        ${fbHtml}
+      `;
+    }
+
+    container.innerHTML = `
+      <div class="lp-section-head">
+        <div>
+          <h2 class="lp-section-title">${lpEscapeHtml(mod.title)}</h2>
+          <p class="lp-section-sub">${lpEscapeHtml(mod.subtitle)}</p>
+        </div>
+        <button type="button" class="lp-btn lp-btn-sm" id="lp-audit-reset">Hujjatni qayta ishlash</button>
+      </div>
+      <div class="lp-sub-nav" role="group" aria-label="Hujjat namunalari">${docTabsHtml}</div>
+      <div class="lp-audit-layout">
+        <div class="lp-doc-desk">
+          <article class="lp-sheet" aria-label="${lpEscapeHtml(doc.docType)}">
+            <header class="lp-sheet-header">
+              <div class="lp-sheet-country">${lpEscapeHtml(doc.agency)}</div>
+              <h3 class="lp-sheet-title">${lpEscapeHtml(doc.docHeading)}</h3>
+              <div class="lp-sheet-subrow">
+                <span>${lpEscapeHtml(doc.cityDate)}</span>
+                <span>${lpEscapeHtml(doc.meta)}</span>
+              </div>
+            </header>
+            <div class="lp-sheet-body">${clausesHtml}</div>
+            <footer class="lp-sheet-footer">
+              <div class="lp-sheet-sign">
+                <span>${lpEscapeHtml(doc.footerLeft)}</span>
+                <span class="lp-sign-line" aria-hidden="true"></span>
+              </div>
+              <div class="lp-sheet-seal" aria-hidden="true">M.O‘.<br/>NOTARIUS</div>
+            </footer>
+            <div class="lp-sheet-hint">Tekshirish uchun hujjatning istalgan bandiga bosing</div>
+          </article>
+        </div>
+        <aside class="lp-inspector" id="lp-inspector-card" aria-label="Band tahlili">${inspectorHtml}</aside>
+      </div>
+    `;
+
+    container.querySelectorAll('[data-doc-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ui.auditDocIdx = Number(btn.getAttribute('data-doc-idx')) || 0;
+        ui.auditClauseId = null;
+        lpRenderAudit(container);
+      });
+    });
+
+    container.querySelectorAll('[data-clause-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cid = btn.getAttribute('data-clause-id');
+        ui.auditClauseId = cid;
+        const clause = doc.clauses.find(c => c.id === cid);
+        if (clause && !clause.isError && !prog.audit.checkedClean.includes(cid)) {
+          prog.audit.checkedClean.push(cid);
+          lpSaveState();
+        }
+        lpRenderHeaderAndHero();
+        lpRenderAudit(container);
+        if (window.innerWidth <= 920) {
+          const insp = document.getElementById('lp-inspector-card');
+          if (insp && typeof insp.scrollIntoView === 'function') {
+            insp.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+      });
+    });
+
+    const closeInsp = document.getElementById('lp-close-inspector');
+    if (closeInsp) {
+      closeInsp.addEventListener('click', () => {
+        ui.auditClauseId = null;
+        lpRenderAudit(container);
+      });
+    }
+
+    container.querySelectorAll('[data-audit-opt]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!activeClause) return;
+        const picked = Number(btn.getAttribute('data-audit-opt'));
+        const res = lpGradeAuditChoice(activeClause, picked);
+        if (res.ok) {
+          if (!prog.audit.foundErrors.includes(activeClause.id)) {
+            prog.audit.foundErrors.push(activeClause.id);
+          }
+          const rewardKey = `audit:${activeClause.id}`;
+          if (!prog.audit.rewardedKeys.includes(rewardKey)) {
+            prog.audit.rewardedKeys.push(rewardKey);
+            lpAddXp(state, 20);
+            lpToast('+20 XP · Xato to‘g‘ri aniqlandi');
+          }
+          ui.auditFeedback[activeClause.id] = { status: 'ok', pickedIndex: picked };
+          lpHaptic('success');
+        } else {
+          ui.auditFeedback[activeClause.id] = { status: 'err', pickedIndex: picked };
+          lpRecordMistake(state, {
+            id: `audit:${activeClause.id}`,
+            subjectId: subject.id,
+            module: 'audit',
+            moduleLabel: 'Hujjat ekspertizasi',
+            question: `${doc.title} — ${activeClause.label}`,
+            yourAnswer: res.pickedText,
+            correctAnswer: res.correctText,
+            article: activeClause.article,
+            explanation: activeClause.explanation
+          });
+          lpHaptic('error');
+        }
+        lpSaveState();
+        lpRenderHeaderAndHero();
+        lpRenderAudit(container);
+      });
+    });
+
+    document.getElementById('lp-audit-reset').addEventListener('click', () => {
+      doc.clauses.forEach(c => {
+        prog.audit.foundErrors = prog.audit.foundErrors.filter(id => id !== c.id);
+        prog.audit.checkedClean = prog.audit.checkedClean.filter(id => id !== c.id);
+        delete ui.auditFeedback[c.id];
+      });
+      ui.auditClauseId = null;
+      lpSaveState();
+      lpRenderHeaderAndHero();
+      lpRenderAudit(container);
+    });
+  }
+
+  /* ---------------- 2-MASHQ: NOTARIUS QARORI (SIMULYATOR) ---------------- */
+  function lpRenderSimulator(container) {
+    const subject = lpGetSubject();
+    const mod = subject.modules.simulator;
+    const prog = lpEnsureSubjectProgress(state, subject.id);
+    const current = mod.cases[ui.simCaseIdx] || mod.cases[0];
+
+    if (!ui.simDraft[current.id]) {
+      ui.simDraft[current.id] = { decision: '', basis: '' };
+    }
+    const draft = ui.simDraft[current.id];
+    const result = ui.simResult[current.id] || null;
+
+    const caseNavHtml = mod.cases.map((c, idx) => {
+      const done = prog.simulator.completed.includes(c.id);
+      return `<button type="button" class="lp-sub-btn" data-sim-idx="${idx}" aria-pressed="${idx === ui.simCaseIdx ? 'true' : 'false'}">
+        <span>Vaziyat ${idx + 1}</span>
+        ${done ? '<span class="lp-sub-status">✓</span>' : ''}
+      </button>`;
+    }).join('');
+
+    const decisionHtml = mod.decisions.map(d =>
+      `<button type="button" class="lp-decision-btn" data-sim-decision="${lpEscapeHtml(d.value)}" aria-pressed="${draft.decision === d.value ? 'true' : 'false'}">${lpEscapeHtml(d.label)}</button>`
+    ).join('');
+
+    const basisOptionsHtml = [
+      '<option value="">— Huquqiy asosni tanlang —</option>',
+      ...current.bases.map(b =>
+        `<option value="${lpEscapeHtml(b.value)}" ${draft.basis === b.value ? 'selected' : ''}>${lpEscapeHtml(b.label)}</option>`
+      )
+    ].join('');
+
+    let resultHtml = '';
+    if (result) {
+      const decLabel = (mod.decisions.find(d => d.value === result.correctDecision) || {}).label || result.correctDecision;
+      if (result.ok) {
+        resultHtml = `<div class="lp-feedback lp-feedback-ok">
+          <div class="lp-feedback-head">✓ Qaror va huquqiy asos to‘g‘ri!</div>
+          <div>${lpEscapeHtml(result.explanation)}</div>
+          <div class="lp-citation">Asos: ${lpEscapeHtml(result.article)}</div>
+        </div>`;
+      } else {
+        const detail = !result.decisionOk && !result.basisOk
+          ? `To‘g‘ri qaror: <strong>${lpEscapeHtml(decLabel)}</strong>. To‘g‘ri asos: <strong>${lpEscapeHtml(result.correctBasisLabel)}</strong>.`
+          : (!result.decisionOk
+            ? `Huquqiy asos to‘g‘ri, biroq qaror noto‘g‘ri. To‘g‘ri qaror: <strong>${lpEscapeHtml(decLabel)}</strong>.`
+            : `Qaror to‘g‘ri, biroq huquqiy asos noto‘g‘ri. To‘g‘ri asos: <strong>${lpEscapeHtml(result.correctBasisLabel)}</strong>.`);
+        resultHtml = `<div class="lp-feedback lp-feedback-err">
+          <div class="lp-feedback-head">✗ Qayta tahlil qiling</div>
+          <div>${detail}</div>
+          <div style="margin-top:6px;">${lpEscapeHtml(result.explanation)}</div>
+          <div class="lp-citation">Asos: ${lpEscapeHtml(result.article)}</div>
+        </div>`;
+      }
+    }
+
+    container.innerHTML = `
+      <div class="lp-section-head">
+        <div>
+          <h2 class="lp-section-title">${lpEscapeHtml(mod.title)}</h2>
+          <p class="lp-section-sub">${lpEscapeHtml(mod.subtitle)}</p>
+        </div>
+      </div>
+      <div class="lp-sub-nav" role="group" aria-label="Amaliy vaziyatlar">${caseNavHtml}</div>
+      <div class="lp-card">
+        <h3 class="lp-section-title" style="font-size:17px;margin-bottom:10px;">${lpEscapeHtml(current.title)}</h3>
+        <div class="lp-case-scenario">${lpEscapeHtml(current.scenario)}</div>
+        <div class="lp-field-label">1-qadam: Notarius sifatida qanday qaror qabul qilasiz?</div>
+        <div class="lp-decision-grid" role="group" aria-label="Notarius qarori">${decisionHtml}</div>
+        <div style="${draft.decision ? '' : 'opacity:0.65;'}">
+          <label class="lp-field-label" for="lp-sim-basis">2-qadam: Qonunchilik bo‘yicha aniq asosni tanlang</label>
+          <select id="lp-sim-basis" class="lp-select" ${draft.decision ? '' : 'disabled'}>${basisOptionsHtml}</select>
+        </div>
+        <div class="lp-actions-row">
+          <button type="button" class="lp-btn lp-btn-primary" id="lp-sim-check" ${draft.decision && draft.basis ? '' : 'disabled'}>Qarorni tekshirish</button>
+          ${ui.simCaseIdx < mod.cases.length - 1 ? '<button type="button" class="lp-btn" id="lp-sim-next">Keyingi vaziyat →</button>' : ''}
+        </div>
+        ${resultHtml}
+      </div>
+    `;
+
+    container.querySelectorAll('[data-sim-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ui.simCaseIdx = Number(btn.getAttribute('data-sim-idx')) || 0;
+        lpRenderSimulator(container);
+      });
+    });
+
+    container.querySelectorAll('[data-sim-decision]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        draft.decision = btn.getAttribute('data-sim-decision');
+        delete ui.simResult[current.id];
+        lpRenderSimulator(container);
+      });
+    });
+
+    const basisSelect = document.getElementById('lp-sim-basis');
+    basisSelect.addEventListener('change', () => {
+      draft.basis = basisSelect.value;
+      delete ui.simResult[current.id];
+      document.getElementById('lp-sim-check').disabled = !(draft.decision && draft.basis);
+    });
+
+    document.getElementById('lp-sim-check').addEventListener('click', () => {
+      const res = lpGradeSimulator(current, draft.decision, draft.basis);
+      ui.simResult[current.id] = res;
+      if (res.ok) {
+        if (!prog.simulator.completed.includes(current.id)) prog.simulator.completed.push(current.id);
+        const rk = `sim:${current.id}`;
+        if (!prog.simulator.rewardedKeys.includes(rk)) {
+          prog.simulator.rewardedKeys.push(rk);
+          lpAddXp(state, 25);
+          lpToast('+25 XP · Notarius qarori to‘g‘ri!');
+        }
+        lpHaptic('success');
+      } else {
+        const pickedDec = (mod.decisions.find(d => d.value === draft.decision) || {}).label || draft.decision;
+        const pickedBas = (current.bases.find(b => b.value === draft.basis) || {}).label || draft.basis;
+        const corrDec = (mod.decisions.find(d => d.value === res.correctDecision) || {}).label || res.correctDecision;
+        lpRecordMistake(state, {
+          id: `sim:${current.id}`,
+          subjectId: subject.id,
+          module: 'simulator',
+          moduleLabel: 'Notarius qarori',
+          question: current.title,
+          yourAnswer: `${pickedDec} — ${pickedBas}`,
+          correctAnswer: `${corrDec} — ${res.correctBasisLabel}`,
+          article: current.article,
+          explanation: current.explanation
+        });
+        lpHaptic('error');
+      }
+      lpSaveState();
+      lpRenderHeaderAndHero();
+      lpRenderSimulator(container);
+    });
+
+    const nextBtn = document.getElementById('lp-sim-next');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        ui.simCaseIdx = Math.min(mod.cases.length - 1, ui.simCaseIdx + 1);
+        lpRenderSimulator(container);
+      });
+    }
+  }
+
+  /* ---------------- 3-MASHQ: VAKOLATLAR ---------------- */
+  function lpRenderCompetency(container) {
+    const subject = lpGetSubject();
+    const mod = subject.modules.competency;
+    const prog = lpEnsureSubjectProgress(state, subject.id);
+    const resMap = ui.compResult
+      ? Object.fromEntries(ui.compResult.results.map(r => [r.id, r]))
+      : null;
+
+    const rowsHtml = mod.items.map((item, idx) => {
+      const picked = ui.compAnswers[item.id] || '';
+      const r = resMap ? resMap[item.id] : null;
+      const grade = r && r.answered ? (r.ok ? 'ok' : 'err') : '';
+      const correctRoleLabel = (mod.roles.find(ro => ro.value === item.correctRole) || {}).label || '';
+      const optionsHtml = [
+        '<option value="">— Vakolatli shaxsni tanlang —</option>',
+        ...mod.roles.map(ro =>
+          `<option value="${lpEscapeHtml(ro.value)}" ${picked === ro.value ? 'selected' : ''}>${lpEscapeHtml(ro.label)}</option>`
+        )
+      ].join('');
+
+      let noteHtml = '';
+      if (r && r.answered) {
+        const extra = r.picked === 'oqsoqol'
+          ? ' (Eslatma: 24–25-moddalar O‘RQ-255 bilan chiqarilgan.)'
+          : '';
+        noteHtml = `<div class="lp-match-note">
+          <span class="${r.ok ? 'lp-match-note-ok' : 'lp-match-note-err'}">${r.ok ? '✓ To‘g‘ri' : `✗ To‘g‘ri javob: ${lpEscapeHtml(correctRoleLabel)}${lpEscapeHtml(extra)}`}</span>
+          · ${lpEscapeHtml(item.note)} <strong>(${lpEscapeHtml(item.article)})</strong>
+        </div>`;
+      }
+
+      return `<div class="lp-match-row" data-grade="${grade}">
+        <div class="lp-match-text"><span class="lp-match-num lp-tabular">${idx + 1}.</span>${lpEscapeHtml(item.text)}</div>
+        <select class="lp-select" data-comp-id="${lpEscapeHtml(item.id)}" aria-label="${idx + 1}-harakat vakolati">${optionsHtml}</select>
+        ${noteHtml}
+      </div>`;
+    }).join('');
+
+    const summaryHtml = ui.compResult
+      ? `<div class="lp-feedback ${ui.compResult.correctCount === ui.compResult.total ? 'lp-feedback-ok' : 'lp-feedback-warn'}">
+          <div class="lp-feedback-head">Natija: ${ui.compResult.correctCount} / ${ui.compResult.total} to‘g‘ri</div>
+          <div>Har bir qatorda qonun moddasi va vakolat asosi ko‘rsatildi. Xato javoblar «Xatolarim» daftariga yozildi.</div>
+        </div>`
+      : '';
+
+    container.innerHTML = `
+      <div class="lp-section-head">
+        <div>
+          <h2 class="lp-section-title">${lpEscapeHtml(mod.title)}</h2>
+          <p class="lp-section-sub">${lpEscapeHtml(mod.subtitle)}</p>
+        </div>
+      </div>
+      <div class="lp-notice-box"><strong>Qonunchilik eslatmasi:</strong> ${lpEscapeHtml(mod.legalNotice.replace(/^Muhim huquqiy eslatma:\s*/i, ''))}</div>
+      <div class="lp-match-list">${rowsHtml}</div>
+      <div class="lp-actions-row">
+        <button type="button" class="lp-btn lp-btn-primary" id="lp-comp-check">Javoblarni tekshirish</button>
+        <button type="button" class="lp-btn" id="lp-comp-reset">Tozalash</button>
+      </div>
+      ${summaryHtml}
+    `;
+
+    container.querySelectorAll('[data-comp-id]').forEach(sel => {
+      sel.addEventListener('change', () => {
+        ui.compAnswers[sel.getAttribute('data-comp-id')] = sel.value;
+      });
+    });
+
+    document.getElementById('lp-comp-check').addEventListener('click', () => {
+      const answeredCount = mod.items.filter(it => ui.compAnswers[it.id]).length;
+      if (answeredCount === 0) {
+        lpToast('Avval kamida bitta harakat uchun vakolatli shaxsni tanlang.');
+        return;
+      }
+      const res = lpGradeCompetency(mod.items, ui.compAnswers);
+      ui.compResult = res;
+      let newlyXp = 0;
+      res.results.forEach(r => {
+        if (!r.answered) return;
+        const item = mod.items.find(it => it.id === r.id);
+        if (r.ok) {
+          if (!prog.competency.completed.includes(r.id)) prog.competency.completed.push(r.id);
+          const rk = `comp:${r.id}`;
+          if (!prog.competency.rewardedKeys.includes(rk)) {
+            prog.competency.rewardedKeys.push(rk);
+            newlyXp += 10;
+          }
+        } else {
+          const pickedLabel = (mod.roles.find(ro => ro.value === r.picked) || {}).label || r.picked;
+          const corrLabel = (mod.roles.find(ro => ro.value === r.correctRole) || {}).label || r.correctRole;
+          lpRecordMistake(state, {
+            id: `comp:${r.id}`,
+            subjectId: subject.id,
+            module: 'competency',
+            moduleLabel: 'Vakolatlarni taqsimlash',
+            question: item.text,
+            yourAnswer: pickedLabel,
+            correctAnswer: corrLabel,
+            article: item.article,
+            explanation: item.note
+          });
+        }
+      });
+      if (newlyXp > 0) {
+        lpAddXp(state, newlyXp);
+        lpToast(`+${newlyXp} XP qo‘shildi`);
+      }
+      lpHaptic(res.correctCount === res.total ? 'success' : 'warning');
+      lpSaveState();
+      lpRenderHeaderAndHero();
+      lpRenderCompetency(container);
+    });
+
+    document.getElementById('lp-comp-reset').addEventListener('click', () => {
+      ui.compAnswers = {};
+      ui.compResult = null;
+      lpRenderCompetency(container);
+    });
+  }
+
+  /* ---------------- 4-MASHQ: MUDDATLAR VA RAQAMLAR ---------------- */
+  function lpRenderDeadlines(container) {
+    const subject = lpGetSubject();
+    const mod = subject.modules.deadlines;
+    const prog = lpEnsureSubjectProgress(state, subject.id);
+    const resMap = ui.deadResult
+      ? Object.fromEntries(ui.deadResult.results.map(r => [r.id, r]))
+      : null;
+
+    const rowsHtml = mod.items.map((item, idx) => {
+      const picked = ui.deadAnswers[item.id] || '';
+      const r = resMap ? resMap[item.id] : null;
+      const grade = r && r.answered ? (r.ok ? 'ok' : 'err') : '';
+      const opts = [
+        '<option value="">— tanlang —</option>',
+        ...item.options.map(o => `<option value="${lpEscapeHtml(o)}" ${picked === o ? 'selected' : ''}>${lpEscapeHtml(o)}</option>`)
+      ].join('');
+      const noteHtml = (r && r.answered)
+        ? `<div class="lp-deadline-note">
+            <span class="${r.ok ? 'lp-match-note-ok' : 'lp-match-note-err'}">${r.ok ? '✓ To‘g‘ri' : `✗ To‘g‘ri javob: ${lpEscapeHtml(item.correct)}`}</span>
+            · Asos: <strong>${lpEscapeHtml(item.article)}</strong>
+          </div>`
+        : '';
+
+      return `<div class="lp-deadline-row" data-grade="${grade}">
+        <span class="lp-match-num lp-tabular">${idx + 1}.</span>
+        <span>${lpEscapeHtml(item.before)}</span>
+        <select class="lp-select lp-select-inline" data-dead-id="${lpEscapeHtml(item.id)}" aria-label="${idx + 1}-qoida raqami">${opts}</select>
+        <span>${lpEscapeHtml(item.after)}</span>
+        ${noteHtml}
+      </div>`;
+    }).join('');
+
+    const summaryHtml = ui.deadResult
+      ? `<div class="lp-feedback ${ui.deadResult.correctCount === ui.deadResult.total ? 'lp-feedback-ok' : 'lp-feedback-warn'}">
+          <div class="lp-feedback-head">Natija: ${ui.deadResult.correctCount} / ${ui.deadResult.total} to‘g‘ri</div>
+          <div>Barcha muddat va raqamlar qonun moddasi bilan tasdiqlandi.</div>
+        </div>`
+      : '';
+
+    container.innerHTML = `
+      <div class="lp-section-head">
+        <div>
+          <h2 class="lp-section-title">${lpEscapeHtml(mod.title)}</h2>
+          <p class="lp-section-sub">${lpEscapeHtml(mod.subtitle)}</p>
+        </div>
+      </div>
+      <div class="lp-match-list">${rowsHtml}</div>
+      <div class="lp-actions-row">
+        <button type="button" class="lp-btn lp-btn-primary" id="lp-dead-check">Javoblarni tekshirish</button>
+        <button type="button" class="lp-btn" id="lp-dead-reset">Tozalash</button>
+      </div>
+      ${summaryHtml}
+    `;
+
+    container.querySelectorAll('[data-dead-id]').forEach(sel => {
+      sel.addEventListener('change', () => {
+        ui.deadAnswers[sel.getAttribute('data-dead-id')] = sel.value;
+      });
+    });
+
+    document.getElementById('lp-dead-check').addEventListener('click', () => {
+      const answeredCount = mod.items.filter(it => ui.deadAnswers[it.id]).length;
+      if (answeredCount === 0) {
+        lpToast('Avval kamida bitta qoida uchun qiymat tanlang.');
+        return;
+      }
+      const res = lpGradeDeadlines(mod.items, ui.deadAnswers);
+      ui.deadResult = res;
+      let newlyXp = 0;
+      res.results.forEach(r => {
+        if (!r.answered) return;
+        const item = mod.items.find(it => it.id === r.id);
+        if (r.ok) {
+          if (!prog.deadlines.completed.includes(r.id)) prog.deadlines.completed.push(r.id);
+          const rk = `dead:${r.id}`;
+          if (!prog.deadlines.rewardedKeys.includes(rk)) {
+            prog.deadlines.rewardedKeys.push(rk);
+            newlyXp += 10;
+          }
+        } else {
+          lpRecordMistake(state, {
+            id: `dead:${r.id}`,
+            subjectId: subject.id,
+            module: 'deadlines',
+            moduleLabel: 'Muddatlar va raqamlar',
+            question: `${item.before} [ ... ] ${item.after}`,
+            yourAnswer: r.picked,
+            correctAnswer: item.correct,
+            article: item.article,
+            explanation: `Qonun talabi: ${item.correct}`
+          });
+        }
+      });
+      if (newlyXp > 0) {
+        lpAddXp(state, newlyXp);
+        lpToast(`+${newlyXp} XP qo‘shildi`);
+      }
+      lpHaptic(res.correctCount === res.total ? 'success' : 'warning');
+      lpSaveState();
+      lpRenderHeaderAndHero();
+      lpRenderDeadlines(container);
+    });
+
+    document.getElementById('lp-dead-reset').addEventListener('click', () => {
+      ui.deadAnswers = {};
+      ui.deadResult = null;
+      lpRenderDeadlines(container);
+    });
+  }
+
+  /* ---------------- 5-MASHQ: ALGORITM ---------------- */
+  function lpEnsureAlgoOrder(proc) {
+    if (!ui.algoOrders[proc.id] || ui.algoOrders[proc.id].length !== proc.steps.length) {
+      ui.algoOrders[proc.id] = Array.isArray(proc.initialOrder)
+        ? proc.initialOrder.slice()
+        : proc.steps.map(s => s.id).reverse();
+    }
+    return ui.algoOrders[proc.id];
+  }
+
+  function lpRenderAlgorithm(container) {
+    const subject = lpGetSubject();
+    const mod = subject.modules.algorithm;
+    const prog = lpEnsureSubjectProgress(state, subject.id);
+    const proc = mod.procedures[ui.algoIdx] || mod.procedures[0];
+    const order = lpEnsureAlgoOrder(proc);
+    const res = ui.algoResult[proc.id] || null;
+    const stepById = Object.fromEntries(proc.steps.map(s => [s.id, s]));
+
+    const navHtml = mod.procedures.map((p, idx) => {
+      const done = prog.algorithm.completed.includes(p.id);
+      return `<button type="button" class="lp-sub-btn" data-algo-idx="${idx}" aria-pressed="${idx === ui.algoIdx ? 'true' : 'false'}">
+        <span>${lpEscapeHtml(p.title)}</span>
+        ${done ? '<span class="lp-sub-status">✓</span>' : ''}
+      </button>`;
+    }).join('');
+
+    const itemsHtml = order.map((stepId, idx) => {
+      const step = stepById[stepId];
+      const sr = res ? res.stepResults[idx] : null;
+      const grade = sr ? (sr.ok ? 'ok' : 'err') : '';
+      const citeHtml = sr
+        ? `<div class="lp-algo-cite">${sr.ok ? '✓ To‘g‘ri o‘rinda' : '✗ Noto‘g‘ri o‘rinda'} · ${lpEscapeHtml(step.article)}</div>`
+        : '';
+      return `<div class="lp-algo-item" data-grade="${grade}">
+        <div class="lp-algo-content">
+          <div class="lp-algo-pos lp-tabular">${idx + 1}</div>
+          <div>
+            <div class="lp-algo-text">${lpEscapeHtml(step.text)}</div>
+            ${citeHtml}
+          </div>
+        </div>
+        <div class="lp-algo-controls">
+          <button type="button" class="lp-move-btn" data-move-up="${idx}" aria-label="${idx + 1}-bosqichni yuqoriga ko‘tarish" ${idx === 0 ? 'disabled' : ''}>⬆️</button>
+          <button type="button" class="lp-move-btn" data-move-down="${idx}" aria-label="${idx + 1}-bosqichni pastga tushirish" ${idx === order.length - 1 ? 'disabled' : ''}>⬇️</button>
+        </div>
+      </div>`;
+    }).join('');
+
+    let fbHtml = '';
+    if (res) {
+      if (res.allCorrect) {
+        fbHtml = `<div class="lp-feedback lp-feedback-ok">
+          <div class="lp-feedback-head">✓ Ketma-ketlik mukammal tiklandi!</div>
+          <div>Barcha ${res.total} ta bosqich qonunchilik talabiga muvofiq joylashtirildi.</div>
+        </div>`;
+      } else {
+        const expectedList = proc.steps.map((s, i) => `${i + 1}) ${s.text}`).join(' → ');
+        fbHtml = `<div class="lp-feedback lp-feedback-err">
+          <div class="lp-feedback-head">✗ ${res.correctCount} / ${res.total} bosqich o‘z o‘rnida</div>
+          <div>Yashil bo‘lganlar to‘g‘ri joylashgan. Bosqichlarni qayta tartiblang:</div>
+          <div style="margin-top:6px;font-size:12.5px;"><strong>To‘g‘ri ketma-ketlik:</strong> ${lpEscapeHtml(expectedList)}</div>
+        </div>`;
+      }
+    }
+
+    container.innerHTML = `
+      <div class="lp-section-head">
+        <div>
+          <h2 class="lp-section-title">${lpEscapeHtml(mod.title)}</h2>
+          <p class="lp-section-sub">${lpEscapeHtml(mod.subtitle)}</p>
+        </div>
+      </div>
+      <div class="lp-sub-nav" role="group" aria-label="Notarial tartiblar">${navHtml}</div>
+      <div class="lp-card">
+        <div class="lp-algo-list">${itemsHtml}</div>
+        <div class="lp-actions-row">
+          <button type="button" class="lp-btn lp-btn-primary" id="lp-algo-check">Ketma-ketlikni tekshirish</button>
+          <button type="button" class="lp-btn" id="lp-algo-shuffle">Aralashtirish</button>
+        </div>
+        ${fbHtml}
+      </div>
+    `;
+
+    container.querySelectorAll('[data-algo-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ui.algoIdx = Number(btn.getAttribute('data-algo-idx')) || 0;
+        lpRenderAlgorithm(container);
+      });
+    });
+
+    container.querySelectorAll('[data-move-up]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.getAttribute('data-move-up'));
+        if (i <= 0) return;
+        [order[i - 1], order[i]] = [order[i], order[i - 1]];
+        delete ui.algoResult[proc.id];
+        lpRenderAlgorithm(container);
+      });
+    });
+
+    container.querySelectorAll('[data-move-down]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.getAttribute('data-move-down'));
+        if (i >= order.length - 1) return;
+        [order[i], order[i + 1]] = [order[i + 1], order[i]];
+        delete ui.algoResult[proc.id];
+        lpRenderAlgorithm(container);
+      });
+    });
+
+    document.getElementById('lp-algo-shuffle').addEventListener('click', () => {
+      const next = order.slice();
+      for (let i = next.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [next[i], next[j]] = [next[j], next[i]];
+      }
+      if (next.every((id, idx) => id === proc.steps[idx].id) && next.length > 1) {
+        [next[0], next[1]] = [next[1], next[0]];
+      }
+      ui.algoOrders[proc.id] = next;
+      delete ui.algoResult[proc.id];
+      lpRenderAlgorithm(container);
+    });
+
+    document.getElementById('lp-algo-check').addEventListener('click', () => {
+      const res = lpGradeAlgorithm(proc, order);
+      ui.algoResult[proc.id] = res;
+      if (res.allCorrect) {
+        if (!prog.algorithm.completed.includes(proc.id)) prog.algorithm.completed.push(proc.id);
+        const rk = `algo:${proc.id}`;
+        if (!prog.algorithm.rewardedKeys.includes(rk)) {
+          prog.algorithm.rewardedKeys.push(rk);
+          lpAddXp(state, 30);
+          lpToast('+30 XP · Algoritm to‘g‘ri tiklandi!');
+        }
+        lpHaptic('success');
+      } else {
+        lpRecordMistake(state, {
+          id: `algo:${proc.id}`,
+          subjectId: subject.id,
+          module: 'algorithm',
+          moduleLabel: 'Notarial harakat algoritmi',
+          question: proc.title,
+          yourAnswer: `${res.correctCount}/${res.total} bosqich to‘g‘ri o‘rinda`,
+          correctAnswer: proc.steps.map((s, i) => `${i + 1}. ${s.article}`).join(' · '),
+          article: proc.steps.map(s => s.article).join('; '),
+          explanation: proc.steps.map((s, i) => `${i + 1}) ${s.text}`).join(' → ')
+        });
+        lpHaptic('error');
+      }
+      lpSaveState();
+      lpRenderHeaderAndHero();
+      lpRenderAlgorithm(container);
+    });
+  }
+
+  /* ---------------- 6-MASHQ: BLITS (60 SONIYA) ---------------- */
+  function lpStartBlitz(container) {
+    const subject = lpGetSubject();
+    const mod = subject.modules.blitz;
+    lpStopBlitzTimers();
+
+    ui.blitz.phase = 'playing';
+    ui.blitz.timeLeft = mod.durationSec;
+    ui.blitz.idx = 0;
+    ui.blitz.score = 0;
+    ui.blitz.combo = 0;
+    ui.blitz.maxCombo = 0;
+    ui.blitz.earnedXp = 0;
+    ui.blitz.deck = mod.questions.slice();
+    ui.blitz.history = [];
+    ui.blitz.lastFeedback = null;
+
+    lpRenderBlitz(container);
+
+    ui.blitz.timerId = setInterval(() => {
+      ui.blitz.timeLeft -= 1;
+      const timerEl = document.getElementById('lp-blitz-timer');
+      const fillEl = document.getElementById('lp-timer-fill');
+      if (timerEl) {
+        const s = Math.max(0, ui.blitz.timeLeft);
+        timerEl.textContent = `00:${String(s).padStart(2, '0')}`;
+      }
+      if (fillEl) {
+        const pct = Math.max(0, (ui.blitz.timeLeft / mod.durationSec) * 100);
+        fillEl.style.width = `${pct}%`;
+        fillEl.classList.toggle('lp-low', ui.blitz.timeLeft <= 12);
+      }
+      if (ui.blitz.timeLeft <= 0) lpFinishBlitz(container);
+    }, 1000);
+  }
+
+  function lpFinishBlitz(container) {
+    lpStopBlitzTimers();
+    const subject = lpGetSubject();
+    const prog = lpEnsureSubjectProgress(state, subject.id);
+    ui.blitz.phase = 'done';
+    const answered = ui.blitz.history.length;
+    const accuracy = answered > 0 ? Math.round((ui.blitz.score / answered) * 100) : 0;
+
+    prog.blitz.plays += 1;
+    if (ui.blitz.score > prog.blitz.bestScore) prog.blitz.bestScore = ui.blitz.score;
+    if (accuracy > prog.blitz.bestAccuracy) prog.blitz.bestAccuracy = accuracy;
+    if (ui.blitz.earnedXp > 0) lpAddXp(state, ui.blitz.earnedXp);
+    lpSaveState();
+    lpRenderHeaderAndHero();
+    lpRenderBlitz(container);
+  }
+
+  function lpAnswerBlitz(userAnswer, container) {
+    if (ui.blitz.phase !== 'playing') return;
+    const q = ui.blitz.deck[ui.blitz.idx];
+    if (!q) return;
+    const subject = lpGetSubject();
+    const ok = Boolean(userAnswer) === Boolean(q.answer);
+    if (ok) {
+      ui.blitz.score += 1;
+      ui.blitz.combo += 1;
+      if (ui.blitz.combo > ui.blitz.maxCombo) ui.blitz.maxCombo = ui.blitz.combo;
+      ui.blitz.earnedXp += 10 + (ui.blitz.combo >= 3 ? 5 : 0);
+      lpHaptic('success');
+    } else {
+      ui.blitz.combo = 0;
+      lpRecordMistake(state, {
+        id: `blitz:${q.id}`,
+        subjectId: subject.id,
+        module: 'blitz',
+        moduleLabel: 'Blits: Ha yoki Yo‘q',
+        question: q.statement,
+        yourAnswer: userAnswer ? 'To‘g‘ri' : 'Noto‘g‘ri',
+        correctAnswer: q.answer ? 'To‘g‘ri' : 'Noto‘g‘ri',
+        article: q.article,
+        explanation: q.explanation
+      });
+      lpSaveState();
+      lpHaptic('error');
+    }
+
+    ui.blitz.history.push({ q, userAnswer, ok });
+    ui.blitz.lastFeedback = { ok, q };
+    ui.blitz.idx += 1;
+
+    if (ui.blitz.idx >= ui.blitz.deck.length) {
+      lpFinishBlitz(container);
+    } else {
+      lpRenderHeaderAndHero();
+      lpRenderBlitz(container);
+    }
+  }
+
+  function lpRenderBlitz(container) {
+    const subject = lpGetSubject();
+    const mod = subject.modules.blitz;
+    const prog = lpEnsureSubjectProgress(state, subject.id);
+
+    if (ui.blitz.phase === 'intro') {
+      container.innerHTML = `
+        <div class="lp-section-head">
+          <div>
+            <h2 class="lp-section-title">${lpEscapeHtml(mod.title)}</h2>
+            <p class="lp-section-sub">${lpEscapeHtml(mod.subtitle)}</p>
+          </div>
+        </div>
+        <div class="lp-card">
+          <div class="lp-blitz-hud lp-tabular">
+            <div class="lp-hud-cell"><div class="lp-hud-label">Vaqt</div><div class="lp-hud-val">${mod.durationSec} s</div></div>
+            <div class="lp-hud-cell"><div class="lp-hud-label">Savollar</div><div class="lp-hud-val">${mod.questions.length}</div></div>
+            <div class="lp-hud-cell"><div class="lp-hud-label">Rekord</div><div class="lp-hud-val">${prog.blitz.bestScore}</div></div>
+            <div class="lp-hud-cell"><div class="lp-hud-label">O‘yinlar</div><div class="lp-hud-val">${prog.blitz.plays}</div></div>
+          </div>
+          <p class="lp-section-sub" style="margin-bottom:16px;">Har bir to‘g‘ri javob uchun <strong>+10 XP</strong>, ketma-ket 3+ to‘g‘ri javob seriyasida (Combo) qo‘shimcha <strong>+5 XP</strong> beriladi.</p>
+          <button type="button" class="lp-btn lp-btn-ink" id="lp-blitz-start">O‘yinni boshlash (60 soniya) →</button>
+        </div>
+      `;
+      document.getElementById('lp-blitz-start').addEventListener('click', () => lpStartBlitz(container));
+      return;
+    }
+
+    if (ui.blitz.phase === 'playing') {
+      const q = ui.blitz.deck[ui.blitz.idx];
+      const pct = Math.max(0, (ui.blitz.timeLeft / mod.durationSec) * 100);
+      const lastFb = ui.blitz.lastFeedback
+        ? `<div class="lp-feedback ${ui.blitz.lastFeedback.ok ? 'lp-feedback-ok' : 'lp-feedback-err'}">
+            <div class="lp-feedback-head">${ui.blitz.lastFeedback.ok ? '✓ Oldingi javob to‘g‘ri' : '✗ Oldingi javob noto‘g‘ri («Xatolarim»ga yozildi)'}</div>
+            <div style="font-size:12.5px;opacity:0.86;margin-bottom:3px;"><em>«${lpEscapeHtml(ui.blitz.lastFeedback.q.statement)}»</em></div>
+            <div>${lpEscapeHtml(ui.blitz.lastFeedback.q.explanation)}</div>
+            <div class="lp-citation">Asos: ${lpEscapeHtml(ui.blitz.lastFeedback.q.article)}</div>
+          </div>`
+        : '';
+
+      container.innerHTML = `
+        <div class="lp-section-head">
+          <div>
+            <h2 class="lp-section-title">${lpEscapeHtml(mod.title)}</h2>
+            <p class="lp-section-sub">Savol ${ui.blitz.idx + 1} / ${ui.blitz.deck.length}</p>
+          </div>
+          <button type="button" class="lp-btn lp-btn-sm" id="lp-blitz-stop">Yakunlash</button>
+        </div>
+        <div class="lp-card">
+          <div class="lp-blitz-hud lp-tabular">
+            <div class="lp-hud-cell"><div class="lp-hud-label">Qolgan vaqt</div><div class="lp-hud-val" id="lp-blitz-timer">00:${String(Math.max(0, ui.blitz.timeLeft)).padStart(2, '0')}</div></div>
+            <div class="lp-hud-cell"><div class="lp-hud-label">To‘g‘ri</div><div class="lp-hud-val">${ui.blitz.score}</div></div>
+            <div class="lp-hud-cell"><div class="lp-hud-label">Seriya</div><div class="lp-hud-val">×${ui.blitz.combo}</div></div>
+            <div class="lp-hud-cell"><div class="lp-hud-label">XP</div><div class="lp-hud-val">+${ui.blitz.earnedXp}</div></div>
+          </div>
+          <div class="lp-timer-bar"><div class="lp-timer-fill ${ui.blitz.timeLeft <= 12 ? 'lp-low' : ''}" id="lp-timer-fill" style="width:${pct}%"></div></div>
+          <div class="lp-blitz-qbox">${lpEscapeHtml(q.statement)}</div>
+          <div class="lp-blitz-actions">
+            <button type="button" class="lp-btn lp-btn-ok lp-blitz-btn" id="lp-blitz-true">✅ To‘g‘ri</button>
+            <button type="button" class="lp-btn lp-btn-err lp-blitz-btn" id="lp-blitz-false">❌ Noto‘g‘ri</button>
+          </div>
+          ${lastFb}
+        </div>
+      `;
+
+      document.getElementById('lp-blitz-true').addEventListener('click', () => lpAnswerBlitz(true, container));
+      document.getElementById('lp-blitz-false').addEventListener('click', () => lpAnswerBlitz(false, container));
+      document.getElementById('lp-blitz-stop').addEventListener('click', () => lpFinishBlitz(container));
+      return;
+    }
+
+    const answered = ui.blitz.history.length;
+    const accuracy = answered > 0 ? Math.round((ui.blitz.score / answered) * 100) : 0;
+    const reviewHtml = ui.blitz.history.map((h, i) =>
+      `<div class="lp-review-item" data-ok="${h.ok ? 'true' : 'false'}">
+        <div><strong>${i + 1}. ${h.ok ? '✓ To‘g‘ri' : '✗ Noto‘g‘ri'}</strong> — ${lpEscapeHtml(h.q.statement)}</div>
+        <div class="lp-citation">Qonuniy javob: ${h.q.answer ? 'To‘g‘ri' : 'Noto‘g‘ri'} · Siz: ${h.userAnswer ? 'To‘g‘ri' : 'Noto‘g‘ri'} · Asos: ${lpEscapeHtml(h.q.article)}</div>
+      </div>`
+    ).join('');
+
+    container.innerHTML = `
+      <div class="lp-section-head">
+        <div>
+          <h2 class="lp-section-title">Blits yakuni</h2>
+          <p class="lp-section-sub">Javoblaringiz qonun moddalari kesimida quyida keltirildi.</p>
+        </div>
+        <button type="button" class="lp-btn lp-btn-primary" id="lp-blitz-replay">Qayta o‘ynash</button>
+      </div>
+      <div class="lp-card">
+        <div class="lp-blitz-hud lp-tabular">
+          <div class="lp-hud-cell"><div class="lp-hud-label">Natija</div><div class="lp-hud-val">${ui.blitz.score} / ${answered}</div></div>
+          <div class="lp-hud-cell"><div class="lp-hud-label">Aniqlik</div><div class="lp-hud-val">${accuracy}%</div></div>
+          <div class="lp-hud-cell"><div class="lp-hud-label">Max seriya</div><div class="lp-hud-val">×${ui.blitz.maxCombo}</div></div>
+          <div class="lp-hud-cell"><div class="lp-hud-label">Qo‘shilgan XP</div><div class="lp-hud-val">+${ui.blitz.earnedXp}</div></div>
+        </div>
+        <div class="lp-review-list">${reviewHtml || '<p class="lp-section-sub">Hech qanday savolga javob berilmadi.</p>'}</div>
+      </div>
+    `;
+    document.getElementById('lp-blitz-replay').addEventListener('click', () => lpStartBlitz(container));
+  }
+
+  /* ---------------- XATOLARIM MODALI ---------------- */
+  function lpRenderMistakesDialog() {
+    const subject = lpGetSubject();
+    const list = state.mistakes.filter(m => m.subjectId === subject.id);
+    const body = document.getElementById('lp-mistakes-body');
+    const clearBtn = document.getElementById('lp-clear-mistakes');
+
+    document.getElementById('lp-mistakes-heading').textContent = `Xatolarim — ${subject.shortTitle} (${list.length})`;
+    clearBtn.disabled = list.length === 0;
+    clearBtn.textContent = ui.confirmClearMistakes ? 'Tasdiqlash: o‘chirish' : 'Barchasini tozalash';
+
+    if (list.length === 0) {
+      body.innerHTML = `<div class="lp-empty-state">
+        <p style="font-size:16px;font-weight:700;color:var(--lp-text);margin:0 0 6px;">Xatolar ro‘yxati bo‘sh</p>
+        <p style="margin:0;font-size:14px;">Mashqlar davomida noto‘g‘ri berilgan javoblar qonun moddasi bilan shu yerda jamlanadi.</p>
+      </div>`;
+      return;
+    }
+
+    body.innerHTML = list.map(m =>
+      `<article class="lp-mistake-card">
+        <div class="lp-mistake-meta">
+          <span>${lpEscapeHtml(m.moduleLabel || m.module)}</span>
+          <button type="button" class="lp-btn lp-btn-sm" style="min-height:28px;padding:2px 10px;font-size:11.5px;" data-del-mistake="${lpEscapeHtml(m.id)}">O‘zlashtirdim</button>
+        </div>
+        <p class="lp-mistake-q">${lpEscapeHtml(m.question)}</p>
+        ${m.yourAnswer ? `<p class="lp-mistake-line"><strong>Sizning javobingiz:</strong> ${lpEscapeHtml(m.yourAnswer)}</p>` : ''}
+        <p class="lp-mistake-line" style="color:var(--lp-ok);"><strong>To‘g‘ri javob:</strong> ${lpEscapeHtml(m.correctAnswer)}</p>
+        <p class="lp-citation">Asos: ${lpEscapeHtml(m.article)}</p>
+      </article>`
+    ).join('');
+
+    body.querySelectorAll('[data-del-mistake]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lpRemoveMistake(state, btn.getAttribute('data-del-mistake'), subject.id);
+        lpSaveState();
+        lpRenderHeaderAndHero();
+        lpRenderMistakesDialog();
+      });
+    });
+  }
+
+  function lpRenderWorkspace() {
+    const container = document.getElementById('lp-workspace');
+    container.setAttribute('aria-labelledby', `lp-tab-${ui.activeTab}`);
+    if (ui.activeTab === 'audit') lpRenderAudit(container);
+    else if (ui.activeTab === 'simulator') lpRenderSimulator(container);
+    else if (ui.activeTab === 'competency') lpRenderCompetency(container);
+    else if (ui.activeTab === 'deadlines') lpRenderDeadlines(container);
+    else if (ui.activeTab === 'algorithm') lpRenderAlgorithm(container);
+    else if (ui.activeTab === 'blitz') lpRenderBlitz(container);
+  }
+
+  function lpRenderAll() {
+    lpApplyThemeAndSubject();
+    lpRenderHeaderAndHero();
+    lpRenderWorkspace();
+  }
+
+  document.getElementById('lp-theme-toggle').addEventListener('click', () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    lpSaveState();
+    lpApplyThemeAndSubject();
+  });
+
+  const dialog = document.getElementById('lp-mistakes-dialog');
+  document.getElementById('lp-open-mistakes').addEventListener('click', () => {
+    ui.confirmClearMistakes = false;
+    lpRenderMistakesDialog();
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', 'open');
+  });
+
+  const closeDialog = () => {
+    ui.confirmClearMistakes = false;
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+  };
+  document.getElementById('lp-close-mistakes').addEventListener('click', closeDialog);
+  document.getElementById('lp-done-mistakes').addEventListener('click', closeDialog);
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) closeDialog();
+  });
+
+  document.getElementById('lp-clear-mistakes').addEventListener('click', () => {
+    const subject = lpGetSubject();
+    if (!ui.confirmClearMistakes) {
+      ui.confirmClearMistakes = true;
+      lpRenderMistakesDialog();
+      return;
+    }
+    state.mistakes = state.mistakes.filter(m => m.subjectId !== subject.id);
+    ui.confirmClearMistakes = false;
+    lpSaveState();
+    lpRenderHeaderAndHero();
+    lpRenderMistakesDialog();
+    lpToast('Xatolar ro‘yxati tozalandi');
+  });
+
+  function back() {
+    if (dialog.open || dialog.hasAttribute('open')) return closeDialog();
+    lpNotifyParent('notary-close');
+  }
+  document.getElementById('notaryResults').addEventListener('click', () => lpNotifyParent('notary-results'));
+  document.getElementById('notaryBack').addEventListener('click', back);
+  lpRenderAll();
+  document.body.hidden = false;
+  return back;
+}
+
+if (parent !== window) {
+  let goBack;
+  window.addEventListener('message', event => {
+    if (event.source !== parent || event.origin !== location.origin) return;
+    const message = event.data;
+    if (message?.type === 'notary-init' && !goBack) {
+      goBack = initLexoraPlatform(message);
+    } else if (message?.type === 'notary-back') {
+      if (goBack) goBack();
+      else lpNotifyParent('notary-close');
+    } else if (message?.type === 'notary-status' && typeof message.text === 'string') {
+      document.getElementById('notaryStatus').textContent = message.text;
+    }
+  });
+  lpNotifyParent('notary-ready');
+} else {
+  const link = document.createElement('a');
+  link.href = '/';
+  link.textContent = 'Lexora orqali ochish';
+  document.body.replaceChildren(link);
+  document.body.hidden = false;
+}
+  </script>
+</body>
+</html>

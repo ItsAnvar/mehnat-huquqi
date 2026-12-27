@@ -185,6 +185,73 @@ assert.equal((await panel('admin/code',{},web.token)).status,403);
 const stats=await panel('admin/overview',{},web.token);
 assert.equal(stats.today,1);assert.equal(stats.open,1);assert.equal(stats.online,1);
 assert.equal(stats.top[0].name,'Sinov');
+{
+ // Simulate upgrading the original one-subject database with existing users and completed work.
+ const schema=fs.readFileSync('schema.sql','utf8');
+ const titles=()=>Object.fromEntries(sql.prepare('SELECT id,title FROM subjects').all().map(row=>[row.id,row.title]));
+
+ const expected={mehnat:'Mehnat huquqi',notariat:'Notariat'};
+ assert.deepEqual(titles(),expected);
+ const preserve=()=>['users','progress','written_answers'].map(table=>sql.prepare(
+   'SELECT * FROM '+table+(table==='users'?'':" WHERE subject='mehnat'")+' ORDER BY rowid').all());
+ const original=preserve();
+ sql.exec("DELETE FROM subjects WHERE id='notariat'");
+ const subject='notariat';
+ const read=(token=cUser.token)=>api('subject',{subject},token);
+ const put=(data,revision=0,token=cUser.token)=>api('progress',{subject,revision,data},token);
+ const source=fs.readFileSync('notariat.html','utf8');
+ const logic=source.slice(source.indexOf('function lpCalculateLevel('),source.indexOf('function lpGradeAuditChoice('));
+ const lp=new Function('LAW_SUBJECTS',logic+';return {lpCreateDefaultState,lpNormalizeState,lpRecordMistake,lpEnsureSubjectProgress}')({notariat:{}});
+ const initial=lp.lpCreateDefaultState();
+ assert.equal((await read('')).status,401);
+ assert.equal((await read(web.token)).status,401);
+ assert.equal((await read(a.token)).status,401);
+ for(const bad of ['mehnat','all','jpk','mamuriy','fuqarolik','jinoyat','unknown','__proto__','constructor',[subject],null]){
+   assert.equal((await api('subject',{subject:bad},cUser.token)).status,404);
+ }
+ for(const path of ['login','admin/overview','writing','profile','report','materials','durak']){
+   assert.equal((await api(path,{subject},cUser.token)).status,404);
+ }
+ assert.equal((await put(initial,0,'')).status,401);
+ assert.equal((await put(full)).status,400);
+ assert.equal((await api('progress',{subject:'mehnat',revision:2,data:initial},cUser.token)).status,400);
+ assert.deepEqual(await read(),{status:200,data:null,revision:0,updated:null});
+ const next={...initial,xp:305,level:3,theme:'dark',lastActiveDate:'2026-12-27',streak:2,subjects:{}};
+ const progress=lp.lpEnsureSubjectProgress(next,subject);
+ progress.audit={checkedClean:['w2'],foundErrors:['w1'],rewardedKeys:['audit:w1']};
+ progress.blitz={plays:4,bestScore:9,bestAccuracy:75};
+ for(const [module,id,prefix] of [['audit','w1','audit'],['simulator','sim1','sim'],['competency','c12','comp'],['deadlines','d10','dead'],['algorithm','alg_exec','algo'],['blitz','b1','blitz']]){
+   if(progress[module].completed)progress[module]={completed:[id],rewardedKeys:[prefix+':'+id]};
+   lp.lpRecordMistake(next,{id:prefix+':'+id,module,question:'Hujjat — savol?',yourAnswer:'Noto‘g‘ri',correctAnswer:'To‘g‘ri',article:'1-modda',explanation:'1) Tekshirish → 2) Ro‘yxat; 3) Tasdiq.'});
+ }
+ const normalized=lp.lpNormalizeState(next);
+ assert.deepEqual(next,normalized);
+ for(const bad of [{xp:-1},{level:0},{activeSubject:'mehnat'},{subjects:{mehnat:progress}},{subjects:{notariat:{...progress,blitz:{plays:1,bestAccuracy:101,bestScore:0}}}},
+  {mistakes:[{...next.mistakes[0],subjectId:'mehnat'}]},{mistakes:Array(121).fill(next.mistakes[0])},{unknown:true}]){
+   assert.equal((await put({...next,...bad})).status,400);
+ }
+ assert.equal((await put(initial)).revision,1);
+ assert.equal((await put(initial)).revision,1);
+ assert.deepEqual(titles(),expected);
+ assert.equal((await put(normalized)).status,409);
+ assert.equal((await put(normalized,1)).revision,2);
+ assert.equal((await put(initial,1)).status,409);
+ assert.deepEqual((await read()).data,normalized);
+ assert.equal((await read(student.token)).data,null);
+ assert.equal((await put(initial,0,student.token)).revision,1);
+ assert.deepEqual((await api('subject',{subject,userId:'902'},cUser.token)).data,normalized);
+ sql.exec(schema);
+ assert.deepEqual(preserve(),original);
+ const overview=await panel('admin/overview',{},web.token);
+ assert.equal(overview.total,stats.total);
+ assert.deepEqual(overview.tests,stats.tests);
+ assert.deepEqual(overview.cases,stats.cases);
+ const after=await login(103);
+ assert.equal(after.revision,2);
+ assert.deepEqual(after.data,full);
+ assert.deepEqual((await read(after.token)).data,normalized);
+ console.log('Lexora · Notariat natijalari alohida saqlandi, eski hisoblar, yozma ishlar va mehnat natijalari saqlandi.');
+}
 const topName=async()=>(await panel('admin/overview',{},web.token)).top[0].name;
 await panel('login',{initData:await signed(902,0,' Dilnoza ',' Aliyeva ')});
 assert.equal(await topName(),'Dilnoza Aliyeva');

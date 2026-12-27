@@ -1,0 +1,59 @@
+#lexHome[hidden],body.loading #lexHome,body.lxHome main.wrap,body.lxHome .bar nav,body.lxGames .bar nav,body:is(.lxHome,.lxGames) #historyBtn,#play{display:none!important}
+body:is(.lxHome,.lxGames){padding-bottom:env(safe-area-inset-bottom)}
+body:is(.lxHome,.lxGames) .bar{display:flex;justify-content:space-between}
+body:not(.lxHome):not(.lxGames) .bar nav{grid-template-columns:repeat(5,1fr)}
+#lexBack{letter-spacing:-1px;color:var(--ink);font-size:23px;gap:9px;justify-content:flex-start}
+#lexBack .lxArrow{display:none}
+body:not(.lxHome) #lexBack .lxArrow{display:flex}
+body:not(.lxHome) #lexBack span{display:none}
+#lexResults{color:var(--green);background:var(--mint);height:40px;border-radius:12px;padding:0 14px;gap:7px;font-size:14px}
+body:not(.lxHome) #lexResults{width:36px;padding:0;border-radius:50%}
+body:not(.lxHome) #lexResults span{display:none}
+#lexHome{width:min(1000px,92%);margin:clamp(28px,5vh,64px) auto 0;padding-bottom:28px}
+#lexTitle{font-size:clamp(28px,3.5vw,38px);letter-spacing:-1.3px;color:var(--ink)}
+.lxLead{color:var(--muted);margin:5px 0 25px;line-height:1.5}
+.lxShelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.lxCourse,#lexGames{display:flex;align-items:stretch;flex-direction:column;justify-content:flex-start;text-align:left;gap:0;overflow:hidden;background:var(--white);border:1px solid var(--line);border-radius:23px;box-shadow:0 5px 18px #12342c07;transition:transform .17s,border-color .17s}
+.lxCourse{--accent:var(--green);--wash:var(--mint)}
+.lxCourse[data-subject=notariat]{--accent:#98511a;--wash:#fff0da}
+.night .lxCourse[data-subject=notariat]{--accent:#ffc47d;--wash:#48382b}
+.lxScene{background:linear-gradient(123deg,#d5efe3,#afe0d2);display:flex;align-items:flex-end;justify-content:center;height:clamp(160px,16vw,208px);overflow:hidden}
+.lxCourse:nth-child(2) .lxScene{background:linear-gradient(120deg,#faebd5,#f2ce95)}
+.night .lxScene{background:linear-gradient(110deg,#193d37,#245548)}
+.night .lxCourse:nth-child(2) .lxScene{background:linear-gradient(110deg,#523e30,#7a4d31)}
+#lexHome .lxScene svg{height:100%;width:100%;max-width:100%;display:block;flex:none}
+.lxInfo{display:flex;flex-direction:column;padding:22px 25px 25px;flex:1}
+.lxTop,.lxLine{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lxTop strong{font-size:25px;letter-spacing:-.65px;color:var(--ink)}
+.lxTop i,.lxGameArt{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--wash);color:var(--accent)}
+.lxSub,.lxLine,#lexStatus,.lxTotals p{color:var(--muted);font-weight:450;font-size:15px;line-height:1.5}
+.lxSub{margin:5px 0 auto}
+.lxLine{font-size:13px;margin:22px 0 8px}
+.lxLine b{color:var(--accent)}
+.lxTrack{display:block;border-radius:12px;overflow:hidden;height:6px;background:var(--line)}
+.lxTrack span{display:block;height:100%;background:var(--accent)}
+#lexGames{margin-top:24px;flex-direction:row;align-items:center;gap:18px;padding:19px 25px;width:100%;border-radius:18px}
+.lxGameArt{width:54px;height:54px;background:var(--mint);color:var(--green);border-radius:15px;flex:none}
+#lexGames .lxGameArt svg{width:32px;height:32px}
+#lexGames strong{font-size:20px;color:var(--ink);display:block}
+#lexGames>i{margin-left:auto;color:var(--green)}
+#lexStatus{font-size:13px;text-align:center;margin:15px auto}
+.lxTotals{padding:16px;background:var(--pale);border-radius:14px;margin:12px 0}
+.lxTotals strong{font-size:18px;color:var(--ink)}
+.lxTotals p{margin:8px 0 0;display:flex;justify-content:space-between;gap:10px}
+.lxTotals b{color:var(--ink)}
+#lexFrame{position:fixed;inset:0;z-index:9998;width:100%;height:100%;height:100dvh;border:none;background:var(--bg)}
+body:has(#lexFrame){overflow:hidden}
+@media(hover:hover){.lxCourse:hover,#lexGames:hover{transform:translateY(-3px);border-color:var(--accent,var(--green))}}
+@media(max-width:980px){#lexResults{width:36px;height:36px;padding:0;border-radius:50%}#lexResults span{display:none}#lexBack{font-size:19px;gap:5px}}
+@media(max-width:720px){
+ #lexHome{margin-top:20px}.lxLead{font-size:14px;margin:4px 0 16px}
+ .lxShelf{grid-template-columns:1fr;gap:14px}
+ .lxCourse{border-radius:18px}.lxScene{height:clamp(99px,16vh,146px)}
+ .lxInfo{padding:12px 16px 16px}.lxTop strong{font-size:21px}.lxTop i{width:30px;height:30px}
+ .lxSub{font-size:13px;margin:2px 0}.lxLine{margin:11px 0 5px;font-size:12px}
+ #lexGames{margin-top:14px;padding:15px;gap:12px}#lexGames strong{font-size:18px}
+ .lxGameArt{width:40px;height:40px;border-radius:12px}#lexGames .lxGameArt svg{width:25px;height:25px}
+}
+@media(max-width:375px){#lexBack{font-size:17px}.lxInfo{padding:10px 13px 14px}.lxSub{font-size:12px}}
+

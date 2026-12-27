@@ -11,7 +11,12 @@ const DB={prepare(query){
  const worker=(await import('./worker.mjs')).makeWorker(async id=>({id,name:id==='801'?'Dilnoza Aliyeva':({'850':'Aziza','851':'Sardor','852':'Madina'})[id]||'Admin'}));
  const browser=await chromium.launch({channel:'chrome',headless:true});
  const errors=[];
- async function device(id,width,param=''){
+ const enterMehnat=p=>p.click('#lexHome [data-subject="mehnat"]');
+ async function refreshMehnat(p){
+  await p.reload();
+  await enterMehnat(p);
+ }
+ async function device(id,width,param='',games=false){
   const p=await browser.newPage({viewport:{width,height:820}});
   p.setDefaultTimeout(7500);p.on('pageerror',e=>{errors.push(e.message);console.error(e.stack)});
   await p.route('**/*',async route=>{
@@ -25,7 +30,12 @@ const DB={prepare(query){
     const res=await worker.fetch(new Request(req.url(),{method:'POST',body:req.postData(),headers:req.headers()}),{DB,BOT_ID:'1',ADMIN_ID:'800',ASSETS});
     return route.fulfill({status:res.status,contentType:'application/json',body:await res.text()});
   });
-  await p.goto('https://test.local/'+(id?param+'#tgWebAppData='+id:'admin.html'));return p;
+  await p.goto('https://test.local/'+(id?param+'#tgWebAppData='+id:'admin.html'));
+  if(id&&!param){
+   if(games)await p.click('#lexGames');
+   else await enterMehnat(p);
+  }
+  return p;
  }
  try{
  const a=await device('801',320);await a.click('#profileBtn');assert.equal(await a.locator('#mgOpen').count(),0);
@@ -46,17 +56,17 @@ const DB={prepare(query){
  const old=await desk.inputValue(field('q'));
  await desk.fill(field('q'),'Mahalliy sinov matni?');await go('preview');await go('draft');
  await desk.waitForSelector('.cmsNotice:text("Qoralama saqlandi")');
- await a.reload();await a.waitForSelector('.question');assert.equal(await a.innerText('.question'),old);
+ await refreshMehnat(a);await a.waitForSelector('.question');assert.equal(await a.innerText('.question'),old);
  await go('live');await desk.waitForSelector('.cmsNotice:text("Nashr qilindi")');
- await a.reload();await a.waitForSelector('.question:text("Mahalliy sinov")');
+ await refreshMehnat(a);await a.waitForSelector('.question:text("Mahalliy sinov")');
  await go('hidden');await desk.waitForSelector('.cmsNotice:text("Test yashirildi")');
- await a.reload();await a.waitForSelector('.question');assert(!(await a.innerText('.question')).includes('Mahalliy sinov'));
+ await refreshMehnat(a);await a.waitForSelector('.question');assert(!(await a.innerText('.question')).includes('Mahalliy sinov'));
  await desk.click('.cmsView details summary');await go('version:0');await desk.waitForSelector('.cmsNotice:text("Eski nusxa")');
  await go('live');await desk.waitForSelector('.cmsNotice:text("Nashr qilindi")');
  await go('list');await go('new');
  for(const [k,v] of Object.entries({q:'Qo‘shimcha savol?',note:'Sinov','answers.0':'A','answers.1':'B','answers.2':'C','answers.3':'D'}))await desk.fill(field(k),v);
  await desk.selectOption(field('article'),'106');await go('live');await desk.waitForSelector('.cmsNotice:text("Nashr qilindi")');
- await a.reload();await a.waitForSelector('#cmsCount:text("201")');
+ await refreshMehnat(a);await a.waitForSelector('#cmsCount:text("201")');
  await owner.click('[data-page=cms]');await owner.selectOption('#cmKind','s');await owner.click('[data-cms="edit:s1"]');await owner.waitForSelector(field('summary'));
  await owner.click('[data-cms=list]');await owner.selectOption('#cmKind','c');await owner.click('[data-cms="edit:c1"]');await owner.waitForSelector(field('title'));
  assert(await owner.evaluate(()=>document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth+1));
@@ -64,7 +74,7 @@ const DB={prepare(query){
  await desk.waitForSelector('.mgMsg:text("Saqlandi")');await a.click('#reportLink');await a.click('#myReports');await a.waitForSelector('#reportList strong:text("Tuzatildi")');
  await desk.click('[data-page=notice]');await desk.fill('textarea','Faqat mahalliy sinov');
  await desk.click('[data-publish]');await desk.waitForSelector('.mgMsg:text("Saqlandi")');
- await a.reload();await a.waitForSelector('#noticeBar:text("Faqat mahalliy sinov")');
+ await refreshMehnat(a);await a.waitForSelector('#noticeBar:text("Faqat mahalliy sinov")');
  await a.click('#sessionTab');await a.click('[data-do=daily]');await a.click('#reportLink');await a.waitForSelector('#feedbackForm strong:text("Savol")');
  await desk.click('[data-page=home]');await desk.waitForSelector('.mgNumbers');
  for(const width of [320,390,768,1280]){
@@ -73,8 +83,8 @@ const DB={prepare(query){
  await desk.click('[data-page=exit]');await desk.waitForSelector('.mgLogin');
  const trio=[],frames=[];
  for(const [i,width] of [320,390,768].entries()){
-   const p=await device(String(850+i),width);
-   trio.push(p);await p.click('#play');if(i===0)await p.locator('.hdLaunch').screenshot({path:'hd-entry.png'});await p.selectOption('#hdSize','3');await p.click('#hdStart');
+   const p=await device(String(850+i),width,'',true);
+   trio.push(p);if(i===0)await p.locator('.hdLaunch').screenshot({path:'hd-entry.png'});await p.selectOption('#hdSize','3');await p.click('#hdStart');
    const f=p.frameLocator('#hdFrame');frames.push(f);
    if(i===0){
      await f.locator('[data-a=cancelWait]').click();
@@ -106,7 +116,7 @@ const DB={prepare(query){
  console.log('Durak · uch mobil oyna OK');
  const group=[];
  for(let i=0;i<4;i++){
-   const p=await device(String(860+i),320,i===3?'?tgWebAppStartParam=hd_'+await group[0].locator('[data-a=copy]').innerText():'');if(i!==3)await p.click('#play');
+   const p=await device(String(860+i),320,i===3?'?tgWebAppStartParam=hd_'+await group[0].locator('[data-a=copy]').innerText():'',true);
    if(!i){await p.selectOption('#hdSize','4');await p.click('#hdInvite')}
    else if(i!==3){await p.fill('#hdCode',await group[0].locator('[data-a=copy]').innerText());await p.click('#hdJoin button')}
    group.push(p.frameLocator('#hdFrame'));

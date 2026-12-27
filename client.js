@@ -11,7 +11,7 @@ const api=async (action,body,token)=>{
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9000);
   try{
     const res=await fetch('/api/'+action,{method:'POST',headers,signal:ctrl.signal,
-      body:JSON.stringify({...body,subject:'mehnat'}),credentials:'omit',redirect:'error',cache:'no-store'});
+      body:JSON.stringify({subject:'mehnat',...body}),credentials:'omit',redirect:'error',cache:'no-store'});
     const result=await res.json();
     if(!res.ok) throw Object.assign(new Error('So‘rov bajarilmadi'),{status:res.status,result});
     return result;
@@ -159,6 +159,24 @@ async function run(){
   const state=ctx.initial;
   await loadPublished(state);
   let statsEngine=null,statsUI=null,adjustTgBack=null;
+  let platform;
+  function showArea(area){
+    const home=area==='home';
+    el('lexHome').hidden=!home;
+    document.body.classList.toggle('lxHome',home);
+    document.body.classList.toggle('lxGames',area==='games');
+    if(home)platform?.paint();
+    adjustTgBack?.();
+  }
+  function homePage(){
+    persistActivity();showArea('home');window.scrollTo(0,0);
+  }
+  el('lexBack').onclick=homePage;
+  el('lexGames').onclick=()=>page('play');
+  document.querySelector('[data-subject=mehnat]').onclick=()=>{
+    if(!el('game').hidden)page('tests');else showArea('mehnat');
+    window.scrollTo(0,0);
+  };
   // ORIGINAL
 
   let hdFrame=null;
@@ -230,7 +248,7 @@ async function run(){
   const sessionApp=createSession({root:el('sessionView'),ctx,state,save,caseBank,writing:createWriting({ctx,api,local})});
   let activeTick=0;
   setInterval(()=>{
-    if(hdFrame||document.hidden||dialog.open||statsUI.isOpen())return;
+    if(!el("lexHome").hidden||hdFrame||document.hidden||dialog.open||statsUI.isOpen())return;
     let kind='';
     if(!el('quiz').hidden&&!s?.done)kind='test';
     else if(!el('caseLab').hidden)kind='case';
@@ -255,7 +273,7 @@ async function run(){
     const resume=inCase?current+'-kazus · '+(step.step===1?'Ildizlarni topish':(step.index+1)+'-ildiz · '+(step.phase?step.phase+'-test':'Ta’rif')):'Testlarga o‘tish';
     popup('Shaxsiy kabinet',`
     <div class="identity"><span id="monogram"></span><div><strong id="displayName"></strong><small id="syncText"></small></div></div>
-    <div class="statsBox">
+    <strong>Mehnat huquqi</strong><div class="statsBox">
       <div><b>${summary.tests.answered}/${summary.tests.total}</b>Javob berilgan</div>
       <div><b>${solved}/${caseBank.length}</b>Kazus yechilgan</div>
       <div><b>${summary.tests.unmastered}</b>Xatolar</div>
@@ -313,9 +331,11 @@ async function run(){
   el('profileBtn').onclick=profile;
   el('syncAlert').onclick=profile;
   function currentArea(){
+    if(!el('lexHome').hidden)return 'other';
     return Object.keys(pages).find(k=>!el(pages[k]).hidden)||'other';
   }
   function contextRef(area){
+    if(area==='other')return el('lexFrame')?'Notariat':'Lexora bosh sahifasi';
     if(area==='sessionTab')return sessionApp.reference();
     if(area==='tests'){
       const i=s?.ids?.[s.pos];return questions[i]?'Test №'+(i+1)+' · '+questions[i].q.slice(0,110):'Testlar';
@@ -355,6 +375,11 @@ async function run(){
       catch{list.textContent='Murojaatlar yuklanmadi.'}
     };
   }
+  platform=createLexora({ctx,api,local,el,popup,icon,summary:()=>({
+    tests:statsEngine.compute(state).tests,cases:caseBank.length,termBest:state.termBest||0,
+    solved:Object.values(state.kazuslarV2?.work||{}).filter(w=>w.done).length
+  }),openStats:()=>statsUI.open('overview'),adjust:()=>adjustTgBack?.()});
+  if(!hdFrame)showArea('home');
   el('reportLink').onclick=report;
   if(ctx.login?.features===3){
     let last='',sent=0,active=Date.now();
@@ -382,9 +407,9 @@ async function run(){
     tg.ready();tg.expand();
     const back=tg.BackButton;
     if(back&&tg.isVersionAtLeast?.('6.1')){
-      const adjust=()=>hdFrame||statsUI.isOpen()||dialog.open||el('quiz').hidden||practice?back.show():back.hide();
+      const adjust=()=>hdFrame||statsUI.isOpen()||dialog.open||el('lexFrame')||el('lexHome').hidden?back.show():back.hide();
       adjustTgBack=adjust;
-      back.onClick(()=>{if(hdFrame)return hdFrame.contentWindow.postMessage({type:'hd-back'},location.origin);if(dialog.open)dialog.close();else if(statsUI.isOpen())statsUI.close();else if(!sessionApp.back())page('tests');adjust()});
+      back.onClick(()=>{if(hdFrame)return hdFrame.contentWindow.postMessage({type:'hd-back'},location.origin);if(dialog.open)dialog.close();else if(statsUI.isOpen())statsUI.close();else if(!platform.back()&&el('lexHome').hidden&&!sessionApp.back())homePage();adjust()});
       document.addEventListener('click',()=>queueMicrotask(adjust));
       dialog.addEventListener('close',adjust);adjust();
     }
