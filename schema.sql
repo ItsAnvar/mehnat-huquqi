@@ -19,4 +19,14 @@ CREATE TABLE IF NOT EXISTS sessions (
   digest TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), expires INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS sessions_expiry ON sessions(expires);
+CREATE TABLE IF NOT EXISTS library_marks (
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  doc TEXT NOT NULL,
+  anchor TEXT NOT NULL,
+  note TEXT NOT NULL,
+  marked INTEGER NOT NULL CHECK (marked IN (0,1)),
+  saved INTEGER NOT NULL CHECK (saved IN (0,1)),
+  rev INTEGER NOT NULL CHECK (rev>0),
+  PRIMARY KEY(user_id,doc,anchor)
+);
 

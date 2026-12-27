@@ -1,4 +1,16 @@
-# Huquq ta’limi · Mehnat huquqi
+# Lexora · Huquqiy ta’lim
+
+## Huquqiy kutubxona
+
+Bosh sahifadan kutubxonani oching. Hujjatlarni mavzu va turi bo‘yicha saralash, «MK 257», «19¹» yoki kalit so‘z bilan izlash mumkin. «Matn ichidan ham izlash» tanlangan toifadagi hujjatlarni yuklaydi. Katta hajmdagi matnlar bosh sahifani ochishda yuklanmaydi.
+
+Kutubxonadagi matnlar o‘quv nusxalaridir. Lex.uz havolasi bo‘lsa, tahrir va asl jadvalni o‘sha yerda tekshiring. 39 ta Lex.uz hujjati, Mehnat, Jinoyat va Fuqarolik kodekslari (ikki qism), Notariat to‘g‘risidagi qonun va PQ-280 matni manbalardagi havolalardan olindi. Qolgan 11 ta hujjat taqdim etilgan MD yoki DOCX nusxalariga asoslanadi. Ulardagi sana hujjat sanasi. Tahrirlar avtomatik yangilanmaydi. Nashrga oid ayrim texnik izohlar chiqarib tashlangan, jadvallar matn shaklida.
+
+`library-build.mjs` ketma-ket yettita `library-data/partN.bin` qismini birlashtiradi. Birgalikda ular gzip bilan siqilgan UTF-8 JSON bo‘lib, birinchi element katalog, ikkinchisi hujjat identifikatoridan bo‘limlar ro‘yxatiga xarita. Yangilashda hujjat va bo‘lim identifikatorlarini saqlang, aks holda eski belgilar boshqa matnga bog‘lanib qolishi mumkin.
+
+Mehmon izohlari shu brauzerda saqlanadi. Telegram foydalanuvchilarining belgilari va izohlari D1 dagi `library_marks` jadvalida hisoblar bo‘yicha ajratilgan. Jadval birinchi tasdiqlangan so‘rovda yaratiladi. Mavjud o‘quv natijalarini ko‘chirish talab qilinmaydi.
+
+Yig‘ishdan keyin `node library-api-test.mjs` va Playwright hamda Chrome o‘rnatilgan muhitda `node library-qa.cjs` orqali tekshiring.
 
 Telegram Mini App va mustaqil brauzer rejimi. Interfeys o‘zbek tilida.
 

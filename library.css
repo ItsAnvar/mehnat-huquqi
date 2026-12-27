@@ -1,0 +1,68 @@
+:host{font:16px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+dialog{margin:0;border:0;max-width:none;max-height:none;width:100%;height:100%;height:100dvh;padding:0;color:var(--ink);background:var(--bg);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+.width{width:min(880px,94%);margin:auto}
+.bar{background:var(--white);padding:calc(9px + env(safe-area-inset-top)) 0 9px;border-bottom:1px solid var(--line)}
+.row,.tabs,.actions,.filters,.paging,#count,#toc,label,.entry,button,.sym{display:flex;align-items:center;gap:10px}
+.row b{margin-right:auto;font-size:18px;letter-spacing:-.5px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{justify-content:center;padding:8px 12px;min-height:40px;border-radius:12px;background:var(--pale);border:1px solid transparent;font-size:14px;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+button:not(:disabled):hover{border-color:var(--green);color:var(--green)}
+button:focus-visible,select:focus-visible,textarea:focus-visible,label:focus-within{outline:2px solid var(--green);outline-offset:2px}
+.row button{font-size:16px;color:var(--green);width:40px;background:var(--mint);padding:0}
+#back,#exit{font-size:24px;line-height:1}
+#scroll{overflow:auto;overscroll-behavior:contain;flex:1}
+.body{padding:28px 0 calc(40px + env(safe-area-inset-bottom));overflow-wrap:anywhere}
+.tabs{gap:6px;margin-bottom:20px}
+.tabs button{font-size:16px;border-radius:30px;padding:11px 20px;background:transparent;color:var(--muted)}
+.tabs .active,button[aria-pressed=true],#store{background:var(--green);color:var(--white)}
+.tabs .active:hover,#store:hover,button[aria-pressed=true]:hover{color:var(--white)!important}
+svg{width:19px;height:19px;flex:none}
+.filters{margin:16px 0 8px}
+.filters label,select,textarea{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:50px}
+.filters label{flex:1;min-width:0;color:var(--green)}
+input{border:0;outline:none;background:none;min-width:0;width:100%;color:var(--ink)}
+select{max-width:23%;min-width:0}
+small,.sub,#count,#hint{font-size:14px;color:var(--muted);font-weight:400}
+#count{justify-content:space-between;margin:16px 0 10px}
+#count button,#help button,#hint button{background:var(--mint);color:var(--green)}
+.sub a{color:var(--green);margin-left:6px;font-weight:600}
+.entry{width:100%;margin:9px 0;border-radius:16px;justify-content:flex-start;gap:16px;padding:15px 18px;background:var(--white);border-color:var(--line);text-align:left;box-shadow:var(--shadow)}
+.entry strong{display:block;font-size:17px;line-height:1.4;margin:2px 0}
+.entry>svg{margin-left:auto;color:var(--muted)}
+.sym{flex:none;width:43px;height:48px;justify-content:center;color:var(--green);background:var(--mint);border-radius:10px}
+.sym svg{width:23px;height:23px}
+#resume .entry{background:var(--mint);margin-top:20px;color:var(--dark)}
+#resume .sym{background:var(--white)}
+#resume small{color:var(--green)}
+.more,.empty{margin:25px auto;text-align:center;color:var(--muted)}
+h1{font-size:clamp(22px,3vw,29px);letter-spacing:-.6px;line-height:1.35;margin:6px 0 10px}
+#toc{color:var(--green);max-width:100%;justify-content:start;text-align:left;background:transparent;font-size:17px;padding:3px 0}
+#toc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.actions{margin:18px 0 7px;flex-wrap:wrap;gap:7px}
+.actions button:not([aria-pressed=true]),.paging button,#practice button{background:var(--white);border-color:var(--line);color:var(--green)}
+article,#editor,#memo:not(:empty),#conflict:not(:empty){background:var(--white);padding:clamp(16px,4vw,38px);border:1px solid var(--line);border-radius:18px;margin-top:15px}
+article{font:var(--reading)/1.76 Georgia,serif;white-space:pre-line;color:var(--ink)}
+article h1{font-size:1.24em;letter-spacing:-.25px;margin:0}
+article p{margin:.95em 0 0}
+article.marked{box-shadow:inset 5px 0 #e8b854;background:color-mix(in srgb,var(--white),#f9c84a 11%)}
+mark{background:#ffe49c;color:#33230a}
+#editor,#memo:not(:empty),#conflict:not(:empty){padding:16px;margin:12px 0;background:var(--mint);white-space:pre-wrap}
+#editor button,#conflict button,#hint button,#practice button,#help button{display:inline-flex;margin:5px 4px 0 0}
+#editor textarea{width:100%;margin-top:6px;resize:vertical}
+#hint{font-size:13px}
+.paging{justify-content:space-between;margin:18px 0}
+#practice h2{font-size:18px}
+@media(max-width:800px){
+ .row{gap:4px}.row b{font-size:15px}.row button{width:34px;min-height:36px;font-size:14px}
+ .body{padding-top:18px}.filters{flex-wrap:wrap;gap:8px}.filters label{flex-basis:100%}select{max-width:100%;width:100%;font-size:14px;min-height:42px;padding:8px}
+ select{width:calc(50% - 4px)}
+ .entry{gap:10px;padding:12px}.entry strong{font-size:15px}.sym{width:33px;height:40px}.sym svg{width:18px}
+ small,.sub,#count{font-size:12px}.tabs button{padding:9px;flex:1;font-size:14px;gap:6px}
+ .actions button,.paging button,#count button{padding:6px 9px;font-size:13px;gap:5px}.actions{gap:4px}.actions svg{width:16px}
+}
+@media(max-width:360px){.row b{font-size:13px}.actions button{padding:5px 6px}.entry .sym{display:none}.tabs button{font-size:13px}}

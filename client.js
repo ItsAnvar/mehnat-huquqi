@@ -392,6 +392,10 @@ async function run(){
     tests:statsEngine.compute(state).tests,cases:caseBank.length,termBest:state.termBest||0,
     solved:Object.values(state.kazuslarV2?.work||{}).filter(w=>w.done).length
   }),openStats:()=>statsUI.open('overview'),adjust:()=>adjustTgBack?.()});
+  const libraryUI=createLibrary({ctx,local,api,adjust:()=>adjustTgBack?.()});
+  window.LexoraLibrary=libraryUI;
+  el('lexLibrary').onclick=()=>libraryUI.open();
+  // LIBRARY_LINKS
   if(!hdFrame)showArea('home');
   el('reportLink').onclick=report;
   if(ctx.login?.features===3){
@@ -420,9 +424,9 @@ async function run(){
     tg.ready();tg.expand();
     const back=tg.BackButton;
     if(back&&tg.isVersionAtLeast?.('6.1')){
-      const adjust=()=>hdFrame||statsUI.isOpen()||dialog.open||el('lexFrame')||el('lexHome').hidden?back.show():back.hide();
+      const adjust=()=>libraryUI.isOpen()||hdFrame||statsUI.isOpen()||dialog.open||el('lexFrame')||el('lexHome').hidden?back.show():back.hide();
       adjustTgBack=adjust;
-      back.onClick(()=>{if(hdFrame)return hdFrame.contentWindow.postMessage({type:'hd-back'},location.origin);if(dialog.open)dialog.close();else if(statsUI.isOpen())statsUI.close();else if(!platform.back()&&el('lexHome').hidden&&!sessionApp.back())homePage();adjust()});
+      back.onClick(()=>{if(libraryUI.isOpen())return libraryUI.back();if(hdFrame)return hdFrame.contentWindow.postMessage({type:'hd-back'},location.origin);if(dialog.open)dialog.close();else if(statsUI.isOpen())statsUI.close();else if(!platform.back()&&el('lexHome').hidden&&!sessionApp.back())homePage();adjust()});
       document.addEventListener('click',()=>queueMicrotask(adjust));
       dialog.addEventListener('close',adjust);adjust();
     }

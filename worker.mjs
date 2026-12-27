@@ -3,6 +3,7 @@ import {owner,manage} from './management.mjs';
 import {publications} from './cms.mjs';
 import {matchmaking} from './durak-match.mjs';
 import {validNotariat} from './subject-api.mjs';
+import {library} from './library-api.mjs';
 const TG_KEY = 'e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d';
 const utf = new TextEncoder();
 const hex = bytes => Array.from(bytes, b => b.toString(16).padStart(2,'0')).join('');
@@ -104,12 +105,14 @@ async function writtenAnswers(sql,user,subject,body){
 async function handle(req,env,authenticate){
   const url=new URL(req.url), path=url.pathname;
   if(req.headers.has('Origin')&&req.headers.get('Origin')!==url.origin) return err(403);
-  if(req.method!=='POST'||req.headers.get('Content-Type')?.split(';')[0]!=='application/json') return err(405);
+  const isLibrary=path==='/api/library', listLibrary=isLibrary&&req.method==='GET';
+  if(!listLibrary&&((req.method!=='POST'&&!(isLibrary&&req.method==='PUT'))||
+     req.headers.get('Content-Type')?.split(';')[0]!=='application/json'))return err(405);
   if(!env.DB||!env.BOT_ID) return err(503);
   const max=path==='/api/progress'?524288:path==='/api/admin/cms'?160000:path==='/api/writing'?80000:20000;
   if(Number(req.headers.get('Content-Length'))>max) return err(413);
-  let body;
-  try {
+  let body={};
+  if(!listLibrary)try {
     const reader=req.body.getReader(), decoder=new TextDecoder();
     let total=0,text='';
     for(;;){
@@ -125,7 +128,7 @@ async function handle(req,env,authenticate){
   const db=env.DB, sql=(s,...args)=>db.prepare(s).bind(...args);
   const read=(id,subject)=>sql('SELECT data,revision,updated FROM progress WHERE user_id=? AND subject=?',id,subject);
   const subject=body.subject;
-  if(subject!=='mehnat'&&!(subject==='notariat'&&(path==='/api/subject'||path==='/api/progress'))) return err(404);
+  if(!isLibrary&&subject!=='mehnat'&&!(subject==='notariat'&&(path==='/api/subject'||path==='/api/progress'))) return err(404);
   if(path==='/api/materials')return publications({db,sql,body,reply});
   if(path==='/api/login'){
     const user=await authenticate(body.initData,env.BOT_ID);
@@ -154,6 +157,7 @@ async function handle(req,env,authenticate){
   }
   if(!session)return err(401);
   const id=session.user_id, rev=body.revision;
+  if(isLibrary)return library({db,sql,id,body,method:req.method,reply,err});
   if(path==='/api/subject'){
     if(subject!=='notariat')return err(404);
     const row=await read(id,subject).first();
