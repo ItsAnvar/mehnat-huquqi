@@ -397,134 +397,12 @@
     }
 
     /* ---------------- DESKTOP MASHQ TABLARI (SEGMENTED BAR) ---------------- */
-    .lp-tabs-desktop {
-      padding: 16px 0 0;
-    }
-
-    .lp-tabs-track {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px;
-      background: var(--lp-surface);
-      border: 1px solid var(--lp-border);
-      border-radius: var(--lp-radius-pill);
-      box-shadow: var(--lp-shadow-xs);
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .lp-tabs-track::-webkit-scrollbar {
-      display: none;
-    }
-
-    .lp-tab-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      flex: 1 0 auto;
-      min-height: 38px;
-      padding: 8px 14px;
-      border: 0;
-      border-radius: var(--lp-radius-pill);
-      background: transparent;
-      color: var(--lp-text-secondary);
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      transition: background-color 0.16s, color 0.16s, box-shadow 0.16s;
-    }
-
-    .lp-tab-btn:hover {
-      background: var(--lp-surface-soft);
-      color: var(--lp-text);
-    }
-
-    .lp-tab-btn[aria-selected="true"] {
-      background: var(--lp-primary);
-      color: var(--lp-primary-contrast);
-      box-shadow: 0 4px 12px var(--lp-primary-ring);
-    }
-
-    .lp-tab-btn[aria-selected="true"] .lp-tab-prog {
-      color: rgba(255, 255, 255, 0.88);
-    }
-
-    .lp-tab-prog {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--lp-text-muted);
-    }
-
-    .lp-tab-btn[data-complete="true"]:not([aria-selected="true"]) .lp-tab-prog {
-      color: var(--lp-ok);
-    }
-
-    .lp-tab-icon {
-      display: inline-flex;
-    }
-
-    /* ---------------- MOBIL PASTKI NAVIGATSIYA ---------------- */
-    .lp-bottom-nav {
-      display: none;
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 45;
-      background: var(--lp-nav-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid var(--lp-border);
-      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.06);
-    }
-
-    .lp-bottom-nav-inner {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 2px;
-      max-width: 560px;
-      margin: 0 auto;
-    }
-
-    .lp-bnav-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      min-height: 50px;
-      padding: 4px 2px;
-      border: 0;
-      border-radius: 12px;
-      background: transparent;
-      color: var(--lp-text-muted);
-      font-size: 10.5px;
-      font-weight: 600;
-      line-height: 1.1;
-      transition: background-color 0.15s, color 0.15s;
-    }
-
-    .lp-bnav-btn[aria-selected="true"] {
-      color: var(--lp-primary);
-      background: var(--lp-primary-soft);
-    }
-
-    .lp-bnav-icon {
-      display: grid;
-      place-items: center;
-      width: 24px;
-      height: 22px;
-    }
-
     /* ---------------- ASOSIY MAYDON ---------------- */
     .lp-main {
       padding: 16px 0 48px;
     }
 
-    /* ---------------- OVERVIEW DASHBOARD KARTASI (MINIMALIST RING + 4 TILE) ---------------- */
+    /* ---------------- OVERVIEW DASHBOARD KARTASI (6 MODUL) ---------------- */
     .lp-overview {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.35fr);
@@ -611,32 +489,33 @@
       color: var(--lp-text-muted);
     }
 
-    .lp-quick-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
+    .lp-exercises {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:10px;
+      min-width:0;
     }
-
-    .lp-stat-tile {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 13px 14px;
-      background: var(--lp-surface);
-      border: 1px solid var(--lp-border);
-      border-radius: var(--lp-radius-md);
-      box-shadow: var(--lp-shadow-sm);
-      text-align: left;
-      transition: transform 0.12s, border-color 0.15s;
+    .lp-tab-btn {
+      display:flex; gap:10px; align-items:center;
+      padding:12px; min-width:0; text-align:left;
+      background:var(--lp-surface); color:var(--lp-text);
+      border:1px solid var(--lp-border); border-radius:var(--lp-radius-md);
+      box-shadow:var(--lp-shadow-sm);
     }
-
-    .lp-stat-tile:hover {
-      border-color: var(--lp-primary);
-      transform: translateY(-1px);
+    .lp-tab-btn:hover {border-color:var(--lp-primary)}
+    .lp-tab-btn[aria-selected=true] {
+      background:var(--lp-primary-soft);border-color:var(--lp-primary);
+      box-shadow:inset 0 0 0 1px var(--lp-primary);
     }
-
+    .lp-tab-btn[aria-selected=true] .lp-tile-label {color:var(--lp-primary)}
+    .lp-tile-icon {flex:none}
+    .lp-tab-btn .lp-tile-label {display:block;font-size:12px;line-height:1.25}
+    .lp-tab-btn .lp-tile-val {display:block;margin-top:4px}
+    .lp-short {display:none}
+    @media (min-width:921px) and (max-width:1070px){
+      .lp-overview{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+      .lp-tab-btn{padding:10px 8px;gap:7px}
+    }
     .lp-tile-icon {
       width: 32px;
       height: 32px;
@@ -1647,21 +1526,27 @@
     }
 
     @media (max-width: 768px) {
-      .lp-tabs-desktop {
-        display: none;
+      .lp-main {padding:12px 0 20px}
+      .lp-footer {padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+      .lp-exercises {
+        order:-1;
+        grid-template-columns:repeat(6,minmax(0,1fr)); gap:2px;
+        padding:4px; border-radius:16px;
+        border:1px solid var(--lp-border);background:var(--lp-surface);
       }
-      .lp-bottom-nav {
-        display: block;
+      .lp-tab-btn{
+        flex-direction:column;justify-content:center;gap:4px;
+        padding:7px 0;text-align:center;border:none;
+        border-radius:12px;background:transparent;box-shadow:none;
       }
-      .lp-main {
-        padding: 14px 0 calc(84px + env(safe-area-inset-bottom));
-      }
-      .lp-footer {
-        padding-bottom: calc(92px + env(safe-area-inset-bottom));
-      }
-      .lp-quick-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
+      .lp-tab-btn .lp-tile-icon{background:none;color:var(--lp-text-secondary);width:20px;height:20px}
+      .lp-tab-btn .lp-tile-label{font-size:clamp(10px,2.7vw,13px);letter-spacing:-.25px}
+      .lp-tab-btn .lp-tile-val{font-size:11px;font-weight:600;color:var(--lp-text-muted)}
+      .lp-short{display:inline}
+      .lp-long{display:none}
+      .lp-tab-btn[aria-selected=true]{background:var(--lp-primary);box-shadow:none}
+      .lp-tab-btn[aria-selected=true] :is(.lp-tile-icon,.lp-tile-label,.lp-tile-val){color:var(--lp-surface)}
+      @media(max-width:349px){.lp-tab-btn .lp-tile-label{font-size:9px}}
       .lp-blitz-hud {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -1852,12 +1737,6 @@
     <div class="lp-container" id="notaryStatus" role="status"></div>
   </header>
 
-  <nav class="lp-tabs-desktop" aria-label="Mashq turlari">
-    <div class="lp-container">
-      <div class="lp-tabs-track" role="tablist" id="lp-exercise-tabs"></div>
-    </div>
-  </nav>
-
   <main class="lp-main" id="lp-main">
     <div class="lp-container">
       <section class="lp-overview" aria-label="Fan statistikasi">
@@ -1879,7 +1758,7 @@
           </div>
         </div>
 
-        <div class="lp-quick-grid" id="lp-quick-grid" aria-label="Tezkor bo‘limlar"></div>
+        <div class="lp-exercises" role="tablist" id="lp-exercise-tabs" aria-label="Mashq turlari"></div>
       </section>
 
       <div id="lp-workspace" role="tabpanel" aria-live="polite"></div>
@@ -1892,10 +1771,6 @@
       <span>Lexora · Ma’lumotlar qurilmangizda saqlanadi</span>
     </div>
   </footer>
-
-  <nav class="lp-bottom-nav" aria-label="Mobil mashqlar menyusi">
-    <div class="lp-bottom-nav-inner" id="lp-bottom-nav"></div>
-  </nav>
 
   <dialog class="lp-dialog" id="lp-mistakes-dialog" aria-labelledby="lp-mistakes-heading">
     <div class="lp-dialog-head">
@@ -3040,25 +2915,6 @@ function initLexoraPlatform(initial) {
     document.getElementById('lp-mastery-bar').setAttribute('aria-valuenow', String(totals.pct));
     document.getElementById('lp-mastery-detail').textContent = `${totals.done} / ${totals.total} topshiriq`;
 
-    // 4 quick stat tiles
-    const quickGrid = document.getElementById('lp-quick-grid');
-    quickGrid.innerHTML = [
-      { id: 'audit', cls: 'lp-tile-indigo', label: 'Ekspertiza', val: `${totals.tabs.audit.done}/${totals.tabs.audit.total}` },
-      { id: 'simulator', cls: 'lp-tile-green', label: 'Qarorlar', val: `${totals.tabs.simulator.done}/${totals.tabs.simulator.total}` },
-      { id: 'competency', cls: 'lp-tile-amber', label: 'Vakolatlar', val: `${totals.tabs.competency.done}/${totals.tabs.competency.total}` },
-      { id: 'blitz', cls: 'lp-tile-sky', label: 'Blits rekord', val: `${prog.blitz.bestScore}` }
-    ].map(t => `<button type="button" class="lp-stat-tile" data-jump-tab="${t.id}">
-      <span class="lp-tile-icon ${t.cls}" aria-hidden="true">${lpGetTabIconSvg(t.id)}</span>
-      <div>
-        <div class="lp-tile-label">${lpEscapeHtml(t.label)}</div>
-        <div class="lp-tile-val lp-tabular">${lpEscapeHtml(t.val)}</div>
-      </div>
-    </button>`).join('');
-
-    quickGrid.querySelectorAll('[data-jump-tab]').forEach(btn => {
-      btn.addEventListener('click', () => lpSwitchTab(btn.getAttribute('data-jump-tab')));
-    });
-
     // Dinamik fan tanlash menyusi
     const allSubjects = Object.values(LAW_SUBJECTS);
     const headerEl = document.getElementById('lp-header');
@@ -3094,39 +2950,33 @@ function initLexoraPlatform(initial) {
       });
     });
 
-    // Desktop tablar
     const tabsEl = document.getElementById('lp-exercise-tabs');
+    const colors = { audit:'indigo', simulator:'green', competency:'amber', deadlines:'sky', algorithm:'indigo', blitz:'sky' };
     tabsEl.innerHTML = LP_EXERCISE_META.map(meta => {
       const t = totals.tabs[meta.id];
-      const progText = meta.id === 'blitz'
-        ? (t.complete ? `${t.done}/${t.total}` : '60s')
-        : `${t.done}/${t.total}`;
-      const isDone = meta.id === 'blitz' ? t.complete : (t.total > 0 && t.done >= t.total);
-      return `<button type="button" role="tab" class="lp-tab-btn" id="lp-tab-${meta.id}" data-tab="${meta.id}" aria-selected="${ui.activeTab === meta.id ? 'true' : 'false'}" data-complete="${isDone ? 'true' : 'false'}">
-        <span class="lp-tab-icon" aria-hidden="true">${lpGetTabIconSvg(meta.id)}</span>
-        <span>${lpEscapeHtml(meta.label)}</span>
-        <span class="lp-tab-prog lp-tabular">${lpEscapeHtml(progText)}</span>
+      const progress = meta.id === 'blitz' && !t.complete ? '60 s' : t.done + '/' + t.total;
+      return `<button type="button" role="tab" class="lp-tab-btn" id="lp-tab-${meta.id}" data-tab="${meta.id}"
+          aria-controls="lp-workspace" aria-selected="${ui.activeTab === meta.id}" aria-label="${lpEscapeHtml(meta.label)} · ${progress}">
+        <span class="lp-tile-icon lp-tile-${colors[meta.id]}" aria-hidden="true">${lpGetTabIconSvg(meta.id)}</span>
+        <span><span class="lp-tile-label"><span class="lp-long">${lpEscapeHtml(meta.label)}</span><span class="lp-short">${lpEscapeHtml(meta.shortLabel)}</span></span>
+        <span class="lp-tile-val lp-tabular">${progress}</span></span>
       </button>`;
     }).join('');
-
-    tabsEl.querySelectorAll('[data-tab]').forEach(btn => {
-      btn.addEventListener('click', () => lpSwitchTab(btn.getAttribute('data-tab')));
-    });
-
-    // Mobil pastki navigatsiya
-    const bnav = document.getElementById('lp-bottom-nav');
-    bnav.innerHTML = LP_EXERCISE_META.map(meta =>
-      `<button type="button" class="lp-bnav-btn" data-bnav-tab="${meta.id}" aria-selected="${ui.activeTab === meta.id ? 'true' : 'false'}">
-        <span class="lp-bnav-icon" aria-hidden="true">${lpGetTabIconSvg(meta.id)}</span>
-        <span>${lpEscapeHtml(meta.shortLabel)}</span>
-      </button>`
-    ).join('');
-
-    bnav.querySelectorAll('[data-bnav-tab]').forEach(btn => {
-      btn.addEventListener('click', () => lpSwitchTab(btn.getAttribute('data-bnav-tab')));
-    });
+    tabsEl.onclick = event => {
+      const btn = event.target.closest('[data-tab]');
+      if (btn) lpSwitchTab(btn.dataset.tab);
+    };
+    tabsEl.onkeydown = event => {
+      const tabs = Array.from(tabsEl.children);
+      const i=tabs.indexOf(event.target);
+      const step = {ArrowLeft:-1,ArrowRight:1,Home:-i,End:tabs.length-1-i}[event.key];
+      if (i<0 || step===undefined) return;
+      event.preventDefault();
+      const next=(i+step+tabs.length)%tabs.length;
+      lpSwitchTab(tabs[next].dataset.tab);
+      tabsEl.children[next].focus({preventScroll:true});
+    };
   }
-
   /* ---------------- 1-MASHQ: MINI OQ YURIDIK HUJJAT EKSPERTIZASI ---------------- */
   function lpRenderAudit(container) {
     const subject = lpGetSubject();
