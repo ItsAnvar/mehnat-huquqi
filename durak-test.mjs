@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {create,act,view} from './durak-engine.mjs';
+import {create,act,view,deal} from './durak-engine.mjs';
 import cards from './durak-cards.mjs';
 for(const c of cards){
  assert.equal(c.distractors.length,6);
@@ -75,3 +75,42 @@ for(const target of cards){
  assert(d.hand.includes(reserve));assert.equal(d.hand.length,6);
 }
 console.log('Barcha kartalar · 7 karta, 6 variant, 50/50 va saqlangan karta OK');
+
+// Play through complete bot games using the same poll path as the Worker.
+const levels={easy:[4000,7000],normal:[3000,5000],hard:[2000,4000],expert:[1000,3000]};
+assert.throws(()=>deal([users[0]],2,'unknown'));
+for(const [level,[min,max]] of Object.entries(levels)){
+ let moves=0;
+ for(const size of [2,3,4])for(let run=0;run<50;run++){
+   let time=2000;
+   const roster=users.slice(0,1+run%(size-1));
+   const g=deal(roster,size,level,time);
+   const first=view(g,users[0],time);
+   assert.equal(first.players.filter(p=>p.bot).length,size-roster.length);
+   assert(first.players.every(p=>p.count===6&&!p.uid&&!p.hand));
+   for(let step=0;g.phase!=='end'&&step<500;step++){
+     const rev=g.rev,turn=g.turn;
+     const player=g.players[turn];
+     if(player.bot){
+       assert(g.until-time>=min&&g.until-time<=max);
+       assert.equal(act(g,users[0],{op:'poll'},g.until-1),false);
+       assert.throws(()=>act(g,users[0],{op:'play',index:0,rev},g.until-1));
+       time=g.until;
+       assert(act(g,users[0],{op:'poll'},time));
+       assert.equal(act(g,users[0],{op:'poll'},time),false);
+       moves++;
+     }else{
+       const v=view(g,users[turn],time);
+       const index=g.phase==='defend'?g.choices.indexOf(g.table.at(-1).id):v.hand.findIndex(c=>c.enabled);
+       assert(index>=0);
+       act(g,users[turn],{op:'play',index,rev},++time);
+     }
+     assert.equal(g.rev,rev+1);
+     const all=[...g.deck,...g.out,...g.players.flatMap(p=>p.hand),...g.table.map(t=>t.id)];
+     assert.equal(all.length,36);assert.equal(new Set(all).size,36);
+   }
+   assert.equal(g.phase,'end');assert(g.order.length>=size-1);
+ }
+ assert(moves>0);
+ console.log(level,'· 150 partiya, bot yurishlari:',moves);
+}

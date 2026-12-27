@@ -15,9 +15,13 @@ replace('<main class="wrap">','<main class="wrap"><div id="noticeBar" role="stat
 replace('<footer>','<button id="reportLink">Xatolik haqida xabar berish</button><footer>');
 replace('<section id="game" class="card" hidden aria-label="Atamalar bellashuvi"></section>',`<section id="game" hidden aria-label="O‘yinlar">
 <div class="hdLaunch"><div class="hdIntro"><svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="6" width="18" height="24" rx="3" transform="rotate(-15 14 18)"/><g transform="rotate(10 22 18)"><rect x="13" y="5" width="18" height="25" rx="3" fill="var(--mint)"/><path d="M22 11v12m-4 0h8m-10-9h12m-10 0-2 5h4zm8 0-2 5h4z"/></g></svg><strong>Huquqiy Durak</strong><p>2–4 o‘yinchi · 36 karta</p><small>Himoyada variantlardan to‘g‘ri javobni toping.</small></div>
-<div class="hdOptions"><label>O‘yinchilar soni <select id="hdSize"><option value="2">2 kishi</option><option value="3">3 kishi</option><option value="4">4 kishi</option></select></label>
-<div><button id="hdStart">O‘ynash</button> <button id="hdInvite">Do‘stni taklif qilish</button></div>
-<form id="hdJoin"><input id="hdCode" placeholder="Taklif kodi" aria-label="Taklif kodi" required maxlength="12" autocapitalize="characters"><button>Kod bilan kirish</button></form></div></div>
+<div class="hdOptions">
+<div class="hdPick"><label>Stoldagi o‘rinlar<select id="hdSize"><option value="2">2 o‘rin</option><option value="3">3 o‘rin</option><option value="4">4 o‘rin</option></select></label>
+<label>Bot darajasi<select id="hdLevel"><option value="easy">Oson</option><option value="normal" selected>O‘rtacha</option><option value="hard">Qiyin</option><option value="expert">Professor</option></select></label></div>
+<button id="hdSolo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 3v4M9 12v1m6-1v1m-5 3h4M2 12v3m20-3v3"/></svg>Bot bilan o‘ynash <span id="hdOpponents">1 ta bot</span></button>
+<div class="hdOnline"><button id="hdStart">Onlayn o‘ynash</button><button id="hdInvite">Do‘stni taklif qilish</button></div>
+<form id="hdJoin"><input id="hdCode" placeholder="Taklif kodi" aria-label="Taklif kodi" required maxlength="12" autocapitalize="characters"><button>Kod bilan kirish</button></form>
+<small>Onlayn navbatda 15 soniyadan so‘ng, hamma rozi bo‘lsa, bo‘sh joylarga o‘rtacha darajadagi botlar qo‘shiladi.</small></div></div>
 <h2>Atamalar bellashuvi</h2><div class="card" id="termBoard"></div></section>`);
 replace("const board=el('game');","const board=el('termBoard');");
 replace("play:['Atamalar bellashuvi','Avval ta’rifni tanlang, keyin atamani vaziyatdan toping.',icon('book')+terms.length+' ta atama <b></b>'+icon('pad')+'2 bosqich']", "play:['O‘yinlar','Stolda bellashing yoki atamalarni mustaqil takrorlang.',icon('pad')+'2 ta o‘yin']");
@@ -109,6 +113,12 @@ assert(notary.includes('const LP_TESTS = [{'));
 new Function(notary.split('<script id="lp-core-script">')[1].split('</script>')[0]);
 fs.writeFileSync('dist/notariat.html',notary);
 for(const file of ['admin.html','admin.css','durak.html','durak.css','durak.js'])fs.writeFileSync('dist/'+file,read(file));
+// Only the solo table loads the local engine. Multiplayer stays authoritative on the Worker.
+const solo=read('durak-engine.mjs').replace("import cards from './durak-cards.mjs';",()=>read('durak-cards.mjs').replace('export default','const cards ='));
+assert(solo.includes('const cards ='));
+new Function(stripExports(solo));
+new Function(read('durak.js'));
+fs.writeFileSync('dist/durak-solo.js',solo);
 fs.writeFileSync('dist/admin.js',cmsCode+'\n'+read('admin.js'));
 fs.writeFileSync('dist/_headers',`/admin*
   X-Frame-Options: DENY

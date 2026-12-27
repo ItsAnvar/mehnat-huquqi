@@ -12,6 +12,31 @@ $('#close').onclick=()=>modal.close();
 function rules(){show(`<h2>Qanday o‘ynaladi?</h2><p>Qizil — konstitutsiyaviy va ma’muriy huquq. Ko‘k — fuqarolik va notariat. Yashil — mehnat. Binafsha — jinoyat va jinoyat protsessi.</p><p>2–4 kishi 6 tadan karta oladi. Hujumda kartani bir marta bosing, o‘qib bo‘lgach yana bosing.</p><p>Himoyada har bir kartaga bittadan, ko‘pi bilan 6 ta variant chiqadi. Ortiqcha kartalar qo‘lingizda qoladi. Faqat bitta javob to‘g‘ri. Har yangi savolda variantlar yangilanadi. Xato qilsangiz yoki 45 soniya tugasa, ochiq savolni olasiz.</p><p>Qo‘shimcha savolni avval hujumchi, keyin qolgan hujumchilar tashlashi mumkin. Stoldagi soha yoki kozir mos keladi. Bir raundda ko‘pi bilan 6 ta savol.</p><p>«Pas» uchun 20 soniya bor. 50/50 bir partiyada bir marta ikki variant qoldiradi. To‘g‘ri javob uchun 10 XP beriladi. XP faqat shu partiyada hisoblanadi.</p><p>Zaxira tugagach, kartasini birinchi tugatgan g‘olib. Oxirgi karta egasi — Durak.</p>`)}
 
 const setup=new URLSearchParams(location.hash.slice(1)),mode=setup.get('mode');
+const solo=mode==='solo',slot='hd.'+setup.get('slot');
+const difficulty={easy:'Oson',normal:'O‘rtacha',hard:'Qiyin',expert:'Professor'};
+const human={id:'local',name:'Siz'};
+let engine,localGame,waitUntil=0;
+async function practice(id,body){
+ try{
+   if(!engine)engine=await import('/durak-solo.js');
+   const now=Date.now();
+   if(body.op==='start'){
+     let saved;
+     try{saved=JSON.parse(sessionStorage.getItem(slot))}catch{}
+     localGame=saved||engine.deal([human],body.size,setup.get('level'),now);
+   }else if(body.op==='leave'||body.op==='finish'){
+     try{sessionStorage.removeItem(slot)}catch{}
+     return closeGame();
+   }else engine.act(localGame,human,body,now);
+   const value=engine.view(localGame,human,now);
+   try{sessionStorage.setItem(slot,JSON.stringify(localGame))}catch{}
+   receive({id,value});
+ }catch{
+   try{sessionStorage.removeItem(slot)}catch{}
+   g=null;
+   receive({id,error:503});
+ }
+}
 const start=()=>move('start',{size:Number(setup.get('size'))||2,private:mode==='private',code:setup.get('code')||''});
 let g=null,selected=-1,timer,until=0,seq=0,pending;
 function send(type,data={}){parent.postMessage({type,...data},location.origin)}
@@ -21,7 +46,9 @@ function move(op,extra={}){
  if(pending&&pending.op!=='poll')return;
  const id=++seq;
  pending={id,op};
- send('hd-request',{id,body:{op,rev:g?.rev,match:g?.match,...extra}});
+ const body={op,rev:g?.rev,match:g?.match,...extra};
+ if(solo)return practice(id,body);
+ send('hd-request',{id,body});
 }
 function exit(){
  if(modal.open)return modal.close();
@@ -29,15 +56,21 @@ function exit(){
  if(!g)return closeGame();
  if(g.phase==='wait')return move('cancel');
  if(g.phase==='end')return move('finish');
- if(confirm('Chiqsangiz partiya hamma uchun tugaydi. Chiqasizmi?'))move('leave')
+ if(confirm(solo?'Bot bilan o‘yinni tugatasizmi?':'Chiqsangiz partiya hamma uchun tugaydi. Chiqasizmi?'))move('leave')
 }
 addEventListener('message',e=>{
  if(e.origin!==location.origin||e.source!==parent)return;
- const {type,id,value,error}=e.data||{};
+ const {type}=e.data||{};
  if(type==='hd-back')return exit();
- if(type!=='hd-result'||!pending||pending.id!==id)return;
+ if(type==='hd-result'&&!solo)receive(e.data);
+});
+function receive({id,value,error}){
+ if(!pending||pending.id!==id)return;
  const op=pending.op;pending=null;
- if(error===409)return move('poll');
+ if(error===409){
+   if(op==='approveBots'||op==='declineBots')toast('Stol tarkibi o‘zgardi. Navbat yangilanmoqda.');
+   return move('poll');
+ }
  if(!value){
    if(!g||error===401){
     g=null;
@@ -47,25 +80,42 @@ addEventListener('message',e=>{
  }
  if(value.phase==='idle')return closeGame();
  until=Date.now()+(value.ms||0);
- if(g&&g.phase===value.phase&&g.match===value.match&&g.rev===value.rev&&g.count===value.count)return;
+ if(value.phase==='wait')waitUntil=Date.now()+value.waitMs;
+ if(g&&g.phase===value.phase&&g.match===value.match&&g.rev===value.rev&&g.count===value.count&&
+    g.ballot===value.ballot&&g.approved===value.approved&&g.consented===value.consented)return;
  if(g?.log&&value.log?.[0]!==g.log[0]&&value.log?.length)toast(value.log[0]);
  if(modal.open&&(value.phase==='end'||g?.phase==='wait'))modal.close();
  updateTable(value,op)
-});
+}
 function seat(i){
  const p=g.players[i];if(!p)return '<div class="seat">+ &nbsp; Ishtirokchi kutilmoqda…</div>';
  const turn=i===g.turn;
- return `<div class="seat ${turn?'active':''}"><div class="avatar"><b style="--tone:${['#a46738','#78469e','#187d81'][i]}">${esc(Array.from(p.name)[0]||'?')}</b></div>
- <div><strong>${esc(p.name)}${i===g.me?' · Siz':''}</strong><small>${turn?'<span id="clock"></span> · ':''}${g.phase==='wait'?'Tayyor':g.order.includes(i)?(g.order.indexOf(i)+1)+'-o‘rin':i===g.defend?'Himoya':g.attack===i?'Hujum':'Yordamchi'}</small></div></div>`;
+ return `<div class="seat ${turn?'active':''}"><div class="avatar"><b style="--tone:${['#a46738','#78469e','#187d81','#137555'][i]}">${p.bot?'<svg aria-hidden="true"><use href="#robot"/></svg>':esc(Array.from(p.name)[0]||'?')}</b></div>
+ <div><strong>${esc(p.name)}${i===g.me&&!solo?' · Siz':''}</strong><small>${p.bot?'Bot · ':''}${turn?'<span id="clock"></span> · ':''}${g.phase==='wait'?'Tayyor':g.order.includes(i)?(g.order.indexOf(i)+1)+'-o‘rin':i===g.defend?'Himoya':g.attack===i?'Hujum':'Yordamchi'}</small></div></div>`;
 }
 function foe(i){
  const n=g.players[i].count,m=Math.min(n,7);
  return '<div class="foe">'+seat(i)+'<div class="mini">'+Array.from({length:m},(_,k)=>'<div class="back" style="--dx:'+(k-(m-1)/2)*10+'px;--r:'+(k-(m-1)/2)*8+'deg">'+symbol+'</div>').join('')+'<em>'+n+'</em></div></div>';
 }
 function clock(){
+ if(g?.phase==='wait'){
+   const label=$('#waitSeconds');
+   if(label)label.textContent=Math.max(0,Math.ceil((waitUntil-Date.now())/1000));
+   return;
+ }
  if(!g||!$('#clock'))return;
  const ms=Math.max(0,until-Date.now());$('#clock').textContent=Math.ceil(ms/1000)+' s';
- app.style.setProperty('--time',Math.min(100,100*ms/(g.phase==='extra'?20000:45000))+'%')
+ app.style.setProperty('--time',Math.min(100,100*ms/(g.duration||(g.phase==='extra'?20000:45000)))+'%')
+}
+function botOffer(){
+ const label='Bo‘sh joylarni botlar bilan to‘ldirish';
+ if(!g.ballot)return `<div class="botOffer"><small>Bot taklif qilish uchun <b id="waitSeconds">${Math.ceil(g.waitMs/1000)}</b> soniya qoldi.</small></div>`;
+ if(!g.approved)return `<div class="botOffer"><button data-a="fill">${label}</button><small>Faqat barcha o‘yinchilarning roziligi bilan.</small></div>`;
+ return `<div class="botOffer"><strong>${g.size-g.count} ta bot qo‘shish taklifi</strong>
+   <small>O‘rtacha daraja · ${g.approved} / ${g.count} kishi rozi</small>
+   ${g.consented?'<p>Qolgan o‘yinchilarning roziligi kutilmoqda.</p>':'<button data-a="approveBots" class="cta">Roziman</button>'}
+   <button data-a="declineBots">${g.consented?'Rozilikni bekor qilish':'O‘yinchi kutaman'}</button>
+   <small>Rozilik 60 soniya amal qiladi.</small></div>`;
 }
 function draw(){
  if(!g)return;
@@ -76,6 +126,7 @@ function draw(){
  <h1>Raqiblar kutilmoqda</h1><div class="slots">${Array.from({length:g.size},(_,i)=>i).map(i=>'<b class="'+(i<g.count?'ready':'')+'">'+(i===0?'Siz':i<g.count?'✓':'…')+'</b>').join('')}</div>
  <strong role="status">${g.count} / ${g.size} o‘yinchi</strong><p>Yana ${g.size-g.count} kishi qo‘shilsa, o‘yin boshlanadi.</p>
  ${g.code?'<button class="cta" data-a="share">Do‘stni taklif qilish</button><p>Taklif kodi <button data-a="copy" class="gold">'+esc(g.code)+'</button></p><p><small>Kodni nusxalash uchun bosing. O‘yin boshlanguncha shu oynani ochiq qoldiring.</small></p>':''}
+ ${botOffer()}
  <button data-a="rules">Qoidalar</button> <button data-a="cancelWait">Navbatdan chiqish</button></div>`;return
  }
  if(g.phase==='end'){
@@ -84,13 +135,14 @@ function draw(){
   <button data-a="home" class="cta">O‘yinlarga qaytish</button></div>`;return;
  }
  const mine=g.turn===g.me,def=g.phase==='defend',extra=g.phase==='extra',last=g.table.at(-1);
- const message=mine?(def?(p.count>6?'6 ta variant · '+(p.count-6)+' ta karta saqlanadi':'To‘g‘ri javobni tanlang'):extra?'Savol qo‘shing yoki pas bering':'Hujum uchun savol tanlang'):esc(g.players[g.turn].name)+(def?' javob tanlayapti':extra?' savol qo‘shishi mumkin':' hujum qiladi');
+ const bot=g.players[g.turn].bot;
+ const message=mine?(def?(p.count>6?'6 ta variant · '+(p.count-6)+' ta karta saqlanadi':'To‘g‘ri javobni tanlang'):extra?'Savol qo‘shing yoki pas bering':'Hujum uchun savol tanlang'):esc(g.players[g.turn].name)+(bot?' o‘ylamoqda…':def?' javob tanlayapti':extra?' savol qo‘shishi mumkin':' hujum qiladi');
  const open=def?`<button data-a="focus" class="paper">${tag(last.suit)}${esc(last.question)}</button>`:
  extra?'<h2>Urildi!</h2><small>Yana savol tashlash mumkin</small>':'<h2>'+g.round+'-raund</h2><small>Hujum → '+esc(g.players[g.defend].name)+'</small>';
  const hand=g.hand,n=hand.length,w=Math.min(innerWidth,880),spread=Math.max(0,w*.84-115),step=n<2?0:Math.min(124,Math.max(Math.min(95,Math.max(64,w*.18)),spread/(n-1)));
  const position=$('.hand')?.scrollLeft||0;
  app.innerHTML=`<div class="board">
- <header><button data-a="leave" aria-label="Chiqish">←</button><strong>Huquqiy Durak</strong><span class="xp">✦ ${p.xp} XP</span><button data-a="rules">?</button></header>
+ <header><button data-a="leave" aria-label="Chiqish">←</button><strong>Huquqiy Durak${solo?'<small>Bot · '+difficulty[g.players[1].bot]+'</small>':''}</strong><span class="xp">✦ ${p.xp} XP</span><button data-a="rules">?</button></header>
  <div class="foes n${g.players.length}">${Array.from({length:g.players.length-1},(_,i)=>foe((g.me+i+1)%g.players.length)).join("")}</div>
  <div class="felt"><div class="water">${symbol}</div>
  <div class="stock">${back}<em>${g.stock}</em><span class="trump" style="--s:${suits[g.trump][1]}">${symbol}${short[g.trump]}</span>Kozir</div>
@@ -171,7 +223,20 @@ app.onclick=async e=>{
  const b=e.target.closest('[data-a]');if(!b)return;
  const a=b.dataset.a,k=Number(b.dataset.k);
  if(pending?.op==='play')return;
- if(a==='rules')return rules();
+ if(a==='rules'){
+   rules();
+   const info=solo?'Bot darajasi uning javob aniqligi va o‘ylash vaqtiga ta’sir qiladi. Yakka partiya ochiq oynada saqlanadi.':
+     '15 soniyadan keyin bot taklif qilish mumkin. Bo‘sh joylarga o‘rtacha darajadagi botlar faqat hamma rozi bo‘lgach qo‘shiladi. Tarkib o‘zgarsa, qayta rozilik kerak.';
+   $('#inside h2').insertAdjacentHTML('afterend','<p>'+info+'</p>');
+   return;
+ }
+ if(a==='fill'){
+   show(`<h2>Bot qo‘shilsinmi?</h2><p>Stolga o‘rtacha darajadagi ${g.size-g.count} ta bot qo‘shiladi. ${g.count===1?'Rozilik bersangiz, o‘yin boshlanadi.':'O‘yin barcha ishtirokchilar rozi bo‘lgach boshlanadi. Rozilik 60 soniya amal qiladi.'}</p><button class="cta" id="approveFill">Roziman</button>`);
+   const ballot=g.ballot;
+   $('#approveFill').onclick=()=>{modal.close();move('approveBots',{ballot})};
+   return;
+ }
+ if(a==='approveBots'||a==='declineBots')return move(a,{ballot:g.ballot});
 
  if(a==='share')return send('hd-share',{body:{code:g.code}});
  if(a==='copy'){try{await navigator.clipboard.writeText(g.code);toast('Kod nusxalandi')}catch{show('<p>Taklif kodi</p><input readonly value="'+esc(g.code)+'">')}return}
@@ -192,6 +257,6 @@ app.innerHTML='<div class="enter">'+crest+'<h1>Ulanmoqda…</h1></div>';
 if(parent===window)app.innerHTML='<div class="enter"><a class="gold" href="/">Ilovaga qaytish</a></div>';
 else{
  if(mode==='resume')move('poll');else start();
- const poll=()=>{if(g&&!document.hidden&&g.phase!=='end')move('poll')};
- setInterval(poll,1600);setInterval(clock,250);document.addEventListener('visibilitychange',poll)
+ const poll=()=>{if(g&&!document.hidden&&g.phase!=='end'&&(!solo||Date.now()>=until))move('poll')};
+ setInterval(poll,solo?150:1600);setInterval(clock,250);document.addEventListener('visibilitychange',poll)
 }

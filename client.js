@@ -182,15 +182,25 @@ async function run(){
   let hdFrame=null;
   const hdKey='lexora.durak.'+ctx.login?.user.id;
   function openTable(resume=false,mode="open",code=""){
-    if(!ctx.login)return popup('Huquqiy Durak','<p>Do‘stlar bilan o‘ynash uchun Telegram bot menyusidan ilovani oching.</p><a href="https://t.me/nuu_legal_help_bot" target="_blank" rel="noopener">Telegramda ochish</a>');
+    const solo=mode==='solo';
+    if(!ctx.login&&!solo)return popup('Huquqiy Durak','<p>Onlayn o‘yin uchun Telegram bot menyusidan ilovani oching. Bot bilan shu yerda o‘ynashingiz mumkin.</p><a href="https://t.me/nuu_legal_help_bot" target="_blank" rel="noopener">Telegramda ochish</a>');
     if(hdFrame)return;
     hdFrame=document.createElement('iframe');
     hdFrame.id='hdFrame';hdFrame.title='Huquqiy Durak';
-    hdFrame.src='/durak.html#'+new URLSearchParams({mode:resume?'resume':mode,size:el('hdSize').value,code});
+    const params=new URLSearchParams({mode:resume?'resume':mode,size:el('hdSize').value,code});
+    if(solo){
+      params.set('level',el('hdLevel').value);
+      params.set('slot',resume?code:crypto.randomUUID());
+      params.set('mode','solo');
+      params.delete('code');
+    }
+    hdFrame.src='/durak.html#'+params;
     document.body.append(hdFrame);
-    try{sessionStorage.setItem(hdKey,'1')}catch{}
+    try{sessionStorage.setItem(hdKey,solo?'solo:'+params.get('slot'):'1')}catch{}
     adjustTgBack?.();
   }
+  el('hdSize').onchange=()=>el('hdOpponents').textContent=(Number(el('hdSize').value)-1)+' ta bot';
+  el('hdSolo').onclick=()=>openTable(false,'solo');
   el('hdStart').onclick=()=>openTable();
   el('hdInvite').onclick=()=>openTable(false,'private');
   el('hdJoin').onsubmit=e=>{
@@ -212,19 +222,22 @@ async function run(){
     }
     if(type==='hd-close'){
       frame.remove();hdFrame=null;
+      const solo=new URL(frame.src).hash.startsWith('#mode=solo');
       try{sessionStorage.removeItem(hdKey)}catch{}
-      adjustTgBack?.();el('hdStart').focus();return
+      adjustTgBack?.();el(solo?'hdSolo':'hdStart').focus();return
     }
-    if(type!=='hd-request'||!Number.isInteger(id))return;
+    if(type!=='hd-request'||!Number.isInteger(id)||!ctx.login)return;
     const result={type:'hd-result',id};
     try{result.value=await api('durak',body,ctx.login.token)}
     catch(e){result.error=e.status||503}
     if(hdFrame===frame)frame.contentWindow.postMessage(result,location.origin);
   });
-  if(ctx.login){
-    const param=new URLSearchParams(telegram()).get('start_param')||new URLSearchParams(location.search).get('tgWebAppStartParam')||'';
+  {
+    const param=ctx.login?(new URLSearchParams(telegram()).get('start_param')||new URLSearchParams(location.search).get('tgWebAppStartParam')||''):'';
     try{
-      if(sessionStorage.getItem(hdKey)){page('play');openTable(true)}
+      const saved=sessionStorage.getItem(hdKey);
+      if(saved?.startsWith('solo:')&&sessionStorage.getItem('hd.'+saved.slice(5))){page('play');openTable(true,'solo',saved.slice(5))}
+      else if(ctx.login&&saved==='1'){page('play');openTable(true)}
       else if(/^hd_[A-F0-9]{12}$/.test(param)&&sessionStorage.getItem(hdKey+'.invite')!==param){
         sessionStorage.setItem(hdKey+'.invite',param);page('play');el('hdCode').value=param.slice(3);openTable(false,'join',param.slice(3));
       }

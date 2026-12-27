@@ -363,3 +363,82 @@ console.log('CMS ruxsatlari, qoralama, nashr, yashirish, versiyalar va tiklash t
  assert.equal((await game(1,'start',{code:pair.code})).players.length,2);
  console.log('Taklif, yopiq stol va bekor qilish OK');
 }
+
+{
+ const {matchmaking}=await import('./durak-match.mjs');
+ const ids=['941','942','943','944'];
+ for(const id of ids)await login(Number(id));
+ let time=Date.now();
+ const call=(i,op,options={})=>matchmaking({id:ids[i],body:{op,...options},db:DB,time,
+   sql:(s,...args)=>DB.prepare(s).bind(...args),reply:v=>v,err:status=>({status})});
+ const roomCount=()=>sql.prepare('SELECT count(*) AS n FROM hd_rooms').get().n;
+ for(const closed of [true,false]){
+   const before=roomCount(),a=await call(0,'start',{private:closed,size:4});
+   const join={size:4,code:a.code};
+   assert.equal(a.waitMs,15000);assert.equal(a.ballot,null);
+   time+=14999;
+   assert.equal((await call(0,'approveBots',{ballot:'early'})).status,409);
+   time++;
+   const alone=await call(0,'poll');
+   assert(alone.ballot);assert.equal(alone.phase,'wait');
+   const b=await call(1,'start',join);
+   assert.equal(b.count,2);
+   assert.equal((await call(0,'approveBots',{ballot:alone.ballot})).status,409);
+   const vote={ballot:b.ballot};
+   const one=await call(0,'approveBots',vote);
+   assert(one.consented);assert.equal(one.approved,1);
+   assert.equal((await call(0,'approveBots',vote)).approved,1);
+   time+=30000;
+   assert.equal((await call(1,'poll')).phase,'wait');
+   assert.equal(roomCount(),before);
+   assert.equal((await call(1,'declineBots',vote)).approved,0);
+   assert.equal((await call(0,'poll')).consented,false);
+   await call(1,'approveBots',vote);
+   await call(1,'declineBots',vote);
+   assert.equal((await call(0,'poll')).approved,0);
+   await call(0,'approveBots',vote);
+   const third=await call(2,'start',join);
+   assert.equal(third.approved,0);assert.notEqual(third.ballot,b.ballot);
+   assert.equal((await call(1,'approveBots',vote)).status,409);
+   await call(2,'cancel');
+   assert.equal((await call(1,'poll')).approved,0);
+   await call(0,'approveBots',vote);
+   time+=61000;
+   assert.equal((await call(1,'poll')).approved,0);
+   assert.equal((await call(1,'approveBots',vote)).phase,'wait');
+   assert.equal(roomCount(),before);
+   const table=await call(0,'approveBots',vote);
+   assert.equal(table.phase,'attack');assert.equal(roomCount(),before+1);
+   assert.deepEqual(table.players.map(p=>p.bot),[false,false,'normal','normal']);
+   assert(table.players.every(p=>!p.uid&&!p.hand));
+   assert.equal((await call(1,'poll')).match,table.match);
+   assert.equal(sql.prepare('SELECT count(*) AS n FROM hd_seats WHERE room=?').get(table.match).n,2);
+   let current=table;
+   for(let j=0;j<120&&current.phase!=='end';j++){
+     const state=JSON.parse(sql.prepare('SELECT state FROM hd_rooms WHERE room=?').get(current.match).state);
+     const address={match:current.match,rev:current.rev};
+     if(current.players[current.turn].bot){
+       time=state.until;
+       current=await call(0,'poll');
+       assert.equal(current.rev,address.rev+1);
+       assert.equal((await call(1,'poll')).rev,current.rev);
+     }else{
+       const index=state.phase==='defend'?state.choices.indexOf(state.table.at(-1).id):(await call(current.turn,'poll')).hand.findIndex(c=>c.enabled);
+       current=await call(current.turn,'play',{...address,index});
+     }
+   }
+   assert.equal(current.phase,'end');
+   for(const i of [0,1])await call(i,'finish',{match:table.match});
+ }
+ await call(0,'start',{size:3});time+=16000;
+ const vote=await call(1,'start',{size:3});
+ await call(0,'approveBots',{ballot:vote.ballot});
+ const full=await call(2,'start',{size:3});
+ assert.equal(full.phase,'attack');assert(full.players.every(p=>!p.bot));
+ await call(3,'start',{private:true,size:2});time+=15001;
+ const waiting=await call(3,'poll');
+ assert.equal(waiting.phase,'wait');
+ const pair=await call(3,'approveBots',{ballot:waiting.ballot});
+ assert.equal(pair.players[1].bot,'normal');
+ console.log('Botlar · 15 soniya, bir ovozdan rozilik, rad etish, tarkib o‘zgarishi, ochiq va yopiq stol OK');
+}

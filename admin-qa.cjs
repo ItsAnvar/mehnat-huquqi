@@ -126,6 +126,73 @@ const DB={prepare(query){
  await group[0].locator('.raised').waitFor();
  await group[0].locator('.board').screenshot({path:'durak-four.png',animations:'disabled'});
  console.log('Durak · yopiq to‘rt kishilik stol OK');
+ // Solo practice does not require login or an active network once loaded.
+ const guest=await browser.newPage({viewport:{width:320,height:780}});
+ guest.setDefaultTimeout(7000);
+ guest.on('pageerror',e=>errors.push(e.message));
+ await guest.route('**/*',r=>{
+   const u=new URL(r.request().url());
+   if(u.pathname==='/api/durak')errors.push('Solo API');
+   return u.hostname!=='test.local'||u.pathname.startsWith('/api/')?r.fulfill({body:''}):r.fulfill({path:'dist'+(u.pathname==='/'?'/index.html':u.pathname)});
+ });
+ await guest.goto('https://test.local/');
+ await guest.click('#lexGames');
+ for(const w of [320,390,768,1280]){
+   await guest.setViewportSize({width:w,height:780});
+   assert(await guest.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ }
+ await guest.setViewportSize({width:320,height:780});
+ await guest.selectOption('#hdLevel','expert');await guest.selectOption('#hdSize','4');
+ assert.equal(await guest.innerText('#hdOpponents'),'3 ta bot');
+ await guest.click('#hdSolo');
+ const solo=guest.frameLocator('#hdFrame');
+ await solo.locator('.foes.n4').waitFor();
+ assert.equal(await solo.locator('.foes .avatar svg').count(),3);
+ assert.match(await solo.locator('header').innerText(),/Professor/);
+ assert(await solo.locator('html').evaluate(n=>n.scrollWidth<=n.clientWidth+1));
+ await guest.reload();await solo.locator('.foes.n4').waitFor();
+ guest.once('dialog',d=>d.accept());await solo.locator('[data-a=leave]').click();
+ await guest.locator('#hdFrame').waitFor({state:'detached'});
+ await guest.selectOption('#hdSize','2');
+ await guest.selectOption('#hdLevel','easy');
+ await guest.click('#hdSolo');await solo.locator('.foes.n2').waitFor();
+ assert.match(await solo.locator('header').innerText(),/Oson/);
+ await guest.context().setOffline(true);
+ await guest.unroute('**/*');
+ // The browser can finish an entire bot turn without sending a request.
+ await solo.locator('.me .active').waitFor({timeout:10000});
+ if(await solo.locator('[data-a=pass]').count())await solo.locator('[data-a=pass]').click();
+ else{
+   await solo.locator('.fan button').first().click();
+   await solo.locator('.raised').click();
+ }
+ await solo.locator('.foe .active').waitFor();
+ await solo.locator('.me .active').waitFor({timeout:18000});
+ guest.once('dialog',d=>d.accept());await solo.locator('[data-a=leave]').click();
+ await guest.locator('#hdFrame').waitFor({state:'detached'});
+ await guest.close();
+ const first=await device('890',390,'',true),second=await device('891',320,'',true);
+ const host=first.frameLocator('#hdFrame'),friend=second.frameLocator('#hdFrame');
+ await first.selectOption('#hdSize','4');await first.click('#hdInvite');
+ await second.fill('#hdCode',await host.locator('[data-a=copy]').innerText());
+ await second.click('#hdJoin button');
+ await host.getByText('2 / 4 o‘yinchi').waitFor();
+ assert.equal(await host.locator('[data-a=fill]').count(),0);
+ sql.prepare('UPDATE hd_seats SET joined=joined-16000 WHERE uid=?').run('890');
+ await host.locator('[data-a=fill]').click();
+ await host.locator('#close').click();
+ assert.equal(await host.locator('.board').count(),0);
+ await host.locator('[data-a=fill]').click();await host.locator('#approveFill').click();
+ await friend.locator('[data-a=declineBots]').click();
+ await host.locator('[data-a=fill]').waitFor();
+ await host.locator('[data-a=fill]').click();await host.locator('#approveFill').click();
+ await friend.locator('[data-a=approveBots]').click();
+ for(const frame of [host,friend]){
+   await frame.locator('.foes.n4').waitFor();
+   assert.equal(await frame.locator('.foes .avatar svg').count(),2);
+   assert.equal(await frame.locator('.fan button').count(),6);
+ }
+ console.log('Durak · internetsiz bot bilan o‘yin, tiklash va ikki ishtirokchi roziligi OK');
  assert.deepEqual(errors,[]);console.log('Admin panel, mobil kirish, murojaat, xabar, veb-kod va chiqish OK');
  }finally{await browser.close();sql.close()}
 })()

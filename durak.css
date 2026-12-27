@@ -15,4 +15,15 @@ h1{font:700 38px/1.12 Georgia;margin:10px 0}.enter p,small{color:#c6e3f6}small{d
 .flight{pointer-events:none!important;position:fixed!important;top:0!important;left:0!important;z-index:1000!important;width:210px!important;max-height:190px;overflow:hidden;box-shadow:0 10px 20px #00183070;animation:none!important}
 .flight.back{width:66px!important;height:92px;color:#f8d281}
 .flight small{display:none}
+.avatar svg{width:23px;height:23px}
+.botOffer{display:grid;justify-items:center;gap:8px;margin:16px 0;padding:14px;background:#031d3685;border:1px solid #b4d8f12b;border-radius:18px}
+.botOffer p{font-size:14px;margin:0}
+.botOffer button{min-height:44px}
+.botOffer [data-a=fill]{color:#9cffe3;background:#07564d;border-color:#67fed477}
+#waiting .art{height:112px}
+#waiting .art .back{height:108px;width:75px;left:78px}
+#waiting>button{margin:3px 0}
+#waiting small{line-height:1.45}
+@media(max-height:760px){#waiting .art{display:none}#waiting p{margin:8px 0}#waiting h1{font-size:24px}.botOffer{margin:10px 0;padding:9px}}
+@media(max-width:370px){header{gap:4px;padding:8px}header strong{font-size:12px}header button{padding:9px 12px}.xp{font-size:12px}.seat small{font-size:10px}.me{gap:6px;padding-inline:8px}.me button{padding:8px}}
 @media(prefers-reduced-motion:reduce){.board *{transition:none!important;animation:none!important}}

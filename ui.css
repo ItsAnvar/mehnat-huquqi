@@ -55,7 +55,18 @@ header{padding-top:max(env(safe-area-inset-top),var(--tg-content-safe-area-inset
 .hdOptions label{justify-content:space-between;color:var(--text);font-weight:600}
 .hdOptions :is(button,input,select){min-height:43px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--pale);color:var(--ink);font:inherit;font-weight:600;font-size:14px;cursor:pointer}
 .hdOptions button{flex:auto;color:var(--green);background:var(--mint);border-color:transparent}
-.hdOptions #hdStart{background:var(--green);color:var(--white)}
+.hdOptions{flex-basis:440px}
+.hdOptions .hdPick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hdPick label{display:grid;grid-template-columns:1fr;color:var(--muted);font-size:13px;gap:5px;min-width:0}
+.hdPick select{width:100%;min-width:0}
+.hdOptions #hdSolo{display:flex;align-items:center;gap:9px;padding:13px 14px;min-height:50px;font-size:15px;background:var(--green);color:var(--white)}
+#hdSolo svg{width:21px;height:21px;flex:none}
+#hdOpponents{margin-left:auto;font-size:12px;font-weight:600;white-space:nowrap}
+.hdOptions .hdOnline{flex-wrap:nowrap}
+.hdOptions .hdOnline button{flex:1;align-self:stretch}
+.hdOptions small{font-size:13px;color:var(--muted);line-height:1.45}
+@media(max-width:900px){.hdOptions{flex-basis:100%}}
+@media(max-width:480px){.hdOptions :is(button,select){padding:10px 6px;font-size:13px}.hdLaunch{gap:16px}.hdOptions #hdSolo{padding:12px 9px;font-size:14px}.hdOptions input{min-width:80px}}
 .hdOptions input{flex:1;min-width:108px;width:120px;cursor:text}
 .hdOptions button:hover{filter:brightness(.94)}
 #game>h2{margin:24px 0 14px}
