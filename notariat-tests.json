@@ -1,0 +1,587 @@
+[
+  {
+    "id": 1,
+    "question": "Notarial idoralar va xususiy notariuslar haqida qaysi fikr NOTO‘G‘RI?",
+    "options": [
+      "Davlat notarial idoralari O‘zbekiston Respublikasi Adliya vazirligi tomonidan tashkil etiladi va tugatiladi.",
+      "Davlat notarial idorasi yuridik shaxs maqomiga ega bo‘lmaydi.",
+      "Xususiy amaliyot bilan shug‘ullanuvchi notarius yuridik shaxs tashkil etmagan holda harakatlarni amalga oshirishga haqli.",
+      "Xususiy notarius fuqarolik javobgarligini sug‘urta qilish shartnomasini tuzmasdan ham notarial harakatlarni amalga oshirishi mumkin."
+    ],
+    "answer": 3,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 19¹-modda",
+    "explanation": "Xususiy notarius fuqarolik javobgarligini sug‘urta qilish shartnomasini tuzmasdan notarial harakatlarni amalga oshira olmaydi."
+  },
+  {
+    "id": 2,
+    "question": "Notarial ish yuritish hujjatlari va materiallari qancha muddat o‘tgach tegishli adliya organlari huzuridagi idoraviy notarial arxivlarga topshiriladi?",
+    "options": [
+      "olti oy",
+      "bir yil",
+      "ikki yil",
+      "uch yil"
+    ],
+    "answer": 3,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 10-modda",
+    "explanation": "Hujjatlar va materiallar uch yil o‘tgach idoraviy notarial arxivga topshiriladi."
+  },
+  {
+    "id": 3,
+    "question": "Qoraqalpog‘iston Respublikasi Adliya vazirligi va adliya boshqarmalari davlat boji tushumlari yuzasidan kimga hisobot beradi?",
+    "options": [
+      "maxsus vakolatli davlat organiga",
+      "davlat soliq xizmati organlariga",
+      "kredit byurosiga",
+      "rieltorlik tashkilotiga"
+    ],
+    "answer": 1,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 10-modda",
+    "explanation": "Davlat boji tushumlari yuzasidan hisobot davlat soliq xizmati organlariga beriladi."
+  },
+  {
+    "id": 4,
+    "question": "Malaka imtihonini muvaffaqiyatli topshirgan talabgor litsenziya olish uchun qancha muddat ichida tegishli adliya organiga murojaat qilishi kerak?",
+    "options": [
+      "bir oy",
+      "ikki oy",
+      "uch oy",
+      "olti oy"
+    ],
+    "answer": 0,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 15¹-modda",
+    "explanation": "Malaka imtihonidan muvaffaqiyatli o‘tgan talabgor litsenziya olish uchun bir oy ichida murojaat qiladi."
+  },
+  {
+    "id": 5,
+    "question": "Xususiy notarius idora tashkil etilgan paytdan boshlab qancha muddat ichida tegishli adliya organini xabardor qiladi?",
+    "options": [
+      "bir kun",
+      "uch kun",
+      "o‘n kun",
+      "o‘n besh kun"
+    ],
+    "answer": 1,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 15¹-modda",
+    "explanation": "Notarial idora tashkil etilgan paytdan e’tiboran uch kun ichida tegishli adliya organiga xabar beriladi."
+  },
+  {
+    "id": 6,
+    "question": "Notarius maqomi va litsenziyaning amal qilishi haqida qaysi fikr NOTO‘G‘RI?",
+    "options": [
+      "Notariusning maqomini to‘xtatib turish uchun asos bo‘lgan hollar tugatilganidan keyin shaxs notarial faoliyatga kirishadi.",
+      "Notarius maqomi to‘xtatib turilgan shaxsning Notariatning yagona avtomatlashtirilgan axborot tizimidan foydalanish imkoniyati to‘xtatiladi.",
+      "Litsenziyaning amal qilishi uni tugatish to‘g‘risidagi qaror qabul qilingan sanadan e’tiboran tugatiladi.",
+      "Qoraqalpog‘iston Respublikasi Adliya vazirligining, adliya boshqarmasining litsenziyaning amal qilishini tugatish to‘g‘risidagi qarori ustidan O‘zbekiston Respublikasi Adliya vazirligiga shikoyat qilinishi mumkin emas."
+    ],
+    "answer": 3,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 15³-modda",
+    "explanation": "Litsenziyaning amal qilishini tugatish haqidagi qaror ustidan Adliya vazirligiga yoki sudga shikoyat qilish mumkin."
+  },
+  {
+    "id": 7,
+    "question": "Notarial okrug va unda faoliyat yuritish haqida qaysi fikr NOTO‘G‘RI?",
+    "options": [
+      "Notarial harakatni amalga oshirish uchun, qonunda nazarda tutilgan istisnolardan tashqari, istalgan notariusga murojaat qilish mumkin.",
+      "Notariusning faoliyat ko‘rsatish hududi (notarial okrug) O‘zbekiston Respublikasining ma’muriy-hududiy bo‘linishiga muvofiq belgilanadi.",
+      "Notarial idora tegishli notarial okrug doirasida joylashgan bo‘lishi kerak.",
+      "Notariusning notarial harakatni belgilangan faoliyat hududidan tashqarida amalga oshirishi bu harakatni haqiqiy emas, deb topishga asos bo‘ladi."
+    ],
+    "answer": 3,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 16-modda",
+    "explanation": "Belgilangan hududdan tashqarida bajarilganlikning o‘zi notarial harakatni haqiqiy emas deb topishga asos bo‘lmaydi."
+  },
+  {
+    "id": 8,
+    "question": "Notariusning javobgarligi haqida qaysi fikr NOTO‘G‘RI?",
+    "options": [
+      "Notarius o‘z majburiyatlarini buzganligi uchun qonunda nazarda tutilgan tartibda javobgar bo‘ladi.",
+      "Davlat notariusi o‘z majburiyatlarini buzishi oqibatida yetkazilgan zararni davlat Adliya vazirligi belgilagan tartibda qoplaydi.",
+      "Xususiy amaliyot bilan shug‘ullanuvchi notariusning harakatlari (harakatsizligi) tufayli yetkazilgan zarar uchun davlat javobgar bo‘lmaydi.",
+      "Xususiy amaliyot bilan shug‘ullanuvchi notarius notarial faoliyatni amalga oshirishda notariusning fuqarolik javobgarligini sug‘urta qilish shartnomasini tuzishi shart."
+    ],
+    "answer": 1,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 19-modda",
+    "explanation": "Davlat notariusi majburiyatini buzishi oqibatida yetkazilgan zararni davlat qoplaydi. Qoplash tartibini Vazirlar Mahkamasi belgilaydi."
+  },
+  {
+    "id": 9,
+    "question": "Viloyatning ma’muriy markazida xususiy notarius faoliyatini tashkil etish uchun fuqarolik javobgarligi sug‘urtasi summasining eng kam miqdori qancha?",
+    "options": [
+      "BHMning 1 000 baravari",
+      "BHMning 2 000 baravari",
+      "BHMning 500 baravari",
+      "BHMning 3 000 baravari"
+    ],
+    "answer": 0,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 19¹-modda",
+    "explanation": "Viloyatlarning ma’muriy markazlarida sug‘urta summasi bazaviy hisoblash miqdorining kamida ming baravari bo‘lishi kerak."
+  },
+  {
+    "id": 10,
+    "question": "Notarial harakatlar uchun haq to‘lash va idoralarni moliyalashtirish haqida qaysi fikr NOTO‘G‘RI?",
+    "options": [
+      "Notarial harakatlarni amalga oshirganlik uchun belgilangan stavkalar bo‘yicha davlat boji undiriladi.",
+      "Notarius ish joyidan boshqa joyga borganida manfaatdor shaxslar uning amalda qilgan transport xarajatlarini qoplamaydi.",
+      "Notarius tomonidan amalga oshiriladigan huquqiy va texnik tusdagi qo‘shimcha harakatlar uchun haq undiriladi.",
+      "Davlat notarial idoralari qonunchilikda belgilangan tartibda moliyalashtiriladi."
+    ],
+    "answer": 1,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 21-modda",
+    "explanation": "Notarius ish joyidan boshqa joyga borganda manfaatdor shaxslar uning amalda qilgan transport xarajatlarini qoplaydi."
+  },
+  {
+    "id": 11,
+    "question": "Notarial idoralarni moliyalashtirish va xodimlarning ijtimoiy ta’minoti haqida qaysi fikr NOTO‘G‘RI?",
+    "options": [
+      "Notarial idora xodimlari ta’til olish huquqidan foydalanadi.",
+      "Notarial idora xodimlari davlat ijtimoiy sug‘urtasi bo‘yicha barcha turdagi nafaqalar olish huquqidan foydalanadi.",
+      "Davlat ijtimoiy sug‘urtasiga to‘lovlar qonunchilikda belgilanadigan miqdorlarda to‘lanadi.",
+      "Xususiy notarius faoliyatini huquqiy va texnik tusdagi qo‘shimcha harakatlar uchun undirilgan to‘lovlar hisobidan moliyalashtirish taqiqlanadi."
+    ],
+    "answer": 3,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 21¹ va 22-moddalar",
+    "explanation": "22-modda bunday to‘lovlarni xususiy notarius faoliyatini moliyalashtirish manbalari qatoriga kiritadi. Xodimlarning ijtimoiy ta’minoti 21¹-moddada belgilangan."
+  },
+  {
+    "id": 12,
+    "question": "Notariusning daromadi va notariat axborot tizimi haqida qaysi fikr NOTO‘G‘RI?",
+    "options": [
+      "Notariuslarning daromadlariga soliq solish soliq to‘g‘risidagi qonunchilikda belgilangan tartibda amalga oshiriladi.",
+      "Xususiy amaliyot bilan shug‘ullanuvchi notariusning depozit hisobvaraqlaridagi mablag‘lar notariusning daromadi hisoblanmaydi.",
+      "Notariatning yagona avtomatlashtirilgan axborot tizimidan notarial idoraga yuborilgan elektron murojaatni olish uchun ham foydalaniladi.",
+      "Notariatning yagona avtomatlashtirilgan axborot tizimi Notarial palataga tegishli."
+    ],
+    "answer": 3,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 22¹-modda",
+    "explanation": "Notariatning yagona avtomatlashtirilgan axborot tizimi O‘zbekiston Respublikasi Adliya vazirligiga tegishli."
+  },
+  {
+    "id": 13,
+    "question": "Notarius amalga oshirilgan notarial harakat haqidagi ma’lumotni yagona avtomatlashtirilgan axborot tizimiga eng kech qachon kiritishi kerak?",
+    "options": [
+      "Harakat amalga oshirilgan kuni",
+      "Uch kun ichida",
+      "Besh kun ichida",
+      "Keyingi ish kuni"
+    ],
+    "answer": 0,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 22²-modda",
+    "explanation": "Ma’lumot harakat amalga oshirilgan kundan kechiktirmay tizimga kiritiladi."
+  },
+  {
+    "id": 14,
+    "question": "Notarial idoraga yuboriladigan elektron murojaat haqida qaysi fikr NOTO‘G‘RI?",
+    "options": [
+      "Axborot tizimlari orqali notarial idoralarga kelib tushadigan elektron murojaatlarni ko‘rib chiqish tartibi O‘zbekiston Respublikasi Adliya vazirligi tomonidan belgilanadi.",
+      "Jismoniy va yuridik shaxslar notarius qabuliga oldindan yozilish uchun axborot tizimlari orqali murojaat qilishi mumkin.",
+      "Elektron murojaat elektron raqamli imzo bilan tasdiqlangan bo‘lishi lozim.",
+      "Qo‘shimcha huquqiy va texnik harakatlar uchun haq to‘lanmagan bo‘lsa ham bitim yoki ariza loyihasini tayyorlash haqidagi elektron murojaat ko‘rib chiqiladi."
+    ],
+    "answer": 3,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 22³-modda",
+    "explanation": "Qo‘shimcha harakatlar uchun haq to‘lanmasa, bitim yoki arizaning elektron loyihasini tayyorlash haqidagi murojaat ko‘rib chiqilmaydi."
+  },
+  {
+    "id": 15,
+    "question": "Notarial palata haqida qaysi fikr NOTO‘G‘RI?",
+    "options": [
+      "Davlat notarial idorasi notariusi ixtiyoriylik asosida Notarial palataning a’zosi bo‘lishi mumkin.",
+      "Notarial palata notariuslarning qonunchilikka muvofiq amalga oshiriladigan faoliyatiga aralashmaslik prinsipi asosida faoliyat ko‘rsatadi.",
+      "Notarial palataning o‘z vakolatlari doirasida qabul qilgan qarorlari xususiy amaliyot bilan shug‘ullanuvchi notariuslar uchun majburiydir.",
+      "Notarial palataning vazifalari va vakolatlariga o‘xshash vazifalar hamda vakolatlarga ega boshqa tashkilot tuzishga yo‘l qo‘yiladi."
+    ],
+    "answer": 3,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 22⁴-modda",
+    "explanation": "Palataning vazifalari va vakolatlariga o‘xshash vazifa hamda vakolatlarga ega boshqa tashkilot tuzishga yo‘l qo‘yilmaydi."
+  },
+  {
+    "id": 16,
+    "question": "Notarial palataning ijro etuvchi organini aniqlang.",
+    "options": [
+      "Notarial palata boshqaruvi",
+      "Notarial palataning taftish komissiyasi",
+      "Notarial palata konferensiyasi",
+      "Notarial palata huzuridagi Kompensatsiya fondi"
+    ],
+    "answer": 0,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 22⁶-modda",
+    "explanation": "Notarial palata boshqaruvi ijro etuvchi organ bo‘lib, joriy rahbarlikni amalga oshiradi."
+  },
+  {
+    "id": 17,
+    "question": "Notarial faoliyatga ko‘maklashish va notariuslarning ijtimoiy himoyasini ta’minlash uchun Notarial palata huzurida qaysi fond tuziladi?",
+    "options": [
+      "Kompensatsiya fondi",
+      "Notariuslar faoliyatini qo‘llab-quvvatlash va ijtimoiy himoya qilish fondi",
+      "Davlat notarial idoralari faoliyatini qo‘llab-quvvatlash fondi",
+      "Notarial palataning taftish komissiyasi"
+    ],
+    "answer": 1,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 22⁷-modda",
+    "explanation": "Bu maqsadda Notariuslar faoliyatini qo‘llab-quvvatlash va ijtimoiy himoya qilish fondi tashkil etiladi."
+  },
+  {
+    "id": 18,
+    "question": "Notarial palata raisi qaysi organ a’zolari orasidan besh yilga saylanadi?",
+    "options": [
+      "Notarial palata boshqaruvi",
+      "Notarial palataning taftish komissiyasi",
+      "Notarial palata konferensiyasi",
+      "Notarial palata huzuridagi Kompensatsiya fondi"
+    ],
+    "answer": 0,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 22⁶-modda",
+    "explanation": "Konferensiya raisni besh yilga boshqaruv a’zolari orasidan saylaydi. Savolda nomzodlar qaysi organ a’zolari ekani so‘ralgan."
+  },
+  {
+    "id": 19,
+    "question": "Adliya vazirligining taqdimnomasiga binoan Notarial palata raisini lavozimidan muddatidan oldin chaqirib olish vakolati qaysi organga tegishli?",
+    "options": [
+      "Notarial palata boshqaruvi",
+      "Notarial palataning taftish komissiyasi",
+      "Notarial palata konferensiyasi",
+      "Notarial palata huzuridagi Kompensatsiya fondi"
+    ],
+    "answer": 2,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 22⁶-modda",
+    "explanation": "Ustavda belgilangan hollarda Adliya vazirligi taqdimnomasiga binoan raisni konferensiya muddatidan oldin chaqirib oladi."
+  },
+  {
+    "id": 20,
+    "question": "Xususiy amaliyot bilan shug‘ullanuvchi notariuslar faoliyati ustidan monitoringni amalga oshiradigan subyektni aniqlang.",
+    "options": [
+      "Qoraqalpog‘iston Respublikasi Adliya vazirligi",
+      "adliya boshqarmalari",
+      "Adliya vazirligi",
+      "Notarial palata"
+    ],
+    "answer": 3,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 22⁸-modda",
+    "explanation": "Xususiy amaliyot bilan shug‘ullanuvchi notariuslarning faoliyati ustidan monitoringni Notarial palata amalga oshiradi."
+  },
+  {
+    "id": 21,
+    "question": "Notarial harakatlarni amalga oshirish tartibi haqida qaysi fikr NOTO‘G‘RI?",
+    "options": [
+      "Notarial harakatlar, qoida tariqasida, notarial idoralarning binolarida amalga oshiriladi.",
+      "Notarial harakatni amalga oshirish qo‘shimcha ma’lumotlarni talab qilib olish yoki hujjatlarni ekspertizaga yuborish zarur bo‘lganida kechiktirilishi mumkin.",
+      "Notarial harakatlar haq to‘langanidan so‘ng zarur bo‘lgan barcha hujjatlar taqdim etilgan kuni amalga oshiriladi.",
+      "Notarial harakatni amalga oshirish chog‘ida notariuslar tomonidan audio va videoyozuv vositalaridan foydalanilishi mumkin emas."
+    ],
+    "answer": 3,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 29-modda",
+    "explanation": "Notarial harakatni amalga oshirish chog‘ida audio va videoyozuv vositalaridan foydalanish mumkin."
+  },
+  {
+    "id": 22,
+    "question": "Shaxsni aniqlash va notarial harakatni kechiktirish haqida qaysi fikr NOTO‘G‘RI?",
+    "options": [
+      "Notarial harakatni amalga oshirishni so‘rab murojaat qilgan fuqaroning shaxsini aniqlashda notarius tegishli axborot resurslaridan foydalanadi.",
+      "Notariuslar va notarial harakatlarni amalga oshiruvchi boshqa mansabdor shaxslar notarial harakatlarni amalga oshirishni so‘rab murojaat qilgan kishilarning shaxsini aniqlaydi.",
+      "Notarial harakatni amalga oshirishni so‘rab murojaat qilgan shaxsning talabiga ko‘ra unga notarial harakatni amalga oshirishni kechiktirish haqidagi qaror beriladi.",
+      "Qonunga ko‘ra manfaatdor shaxslarning e’tirozi bor-yo‘qligini so‘rash zarur bo‘lganda ham notarial harakatni kechiktirish mumkin emas."
+    ],
+    "answer": 3,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 31-modda",
+    "explanation": "Manfaatdor shaxslarning e’tirozi bor-yo‘qligini so‘rash qonunga ko‘ra zarur bo‘lsa, notarial harakatni kechiktirish mumkin."
+  },
+  {
+    "id": 23,
+    "question": "Notarial harakatni amalga oshirishni kechiktirishning umumiy muddati qancha vaqtdan oshmasligi kerak?",
+    "options": [
+      "bir oydan",
+      "ikki oydan",
+      "uch oydan",
+      "olti oydan"
+    ],
+    "answer": 0,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 31-modda",
+    "explanation": "Kechiktirish muddati bir oydan oshmasligi lozim."
+  },
+  {
+    "id": 24,
+    "question": "Boshqa manfaatdor shaxs tasdiqlanayotgan huquq yoki fakt yuzasidan sudga murojaat qilmoqchi. Uning arizasiga ko‘ra notarial harakat bir marta ko‘pi bilan qancha muddatga kechiktirilishi mumkin?",
+    "options": [
+      "bir kun",
+      "uch kun",
+      "besh kun",
+      "o‘n kun"
+    ],
+    "answer": 3,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 31-modda",
+    "explanation": "Sudga murojaat qilmoqchi bo‘lgan boshqa manfaatdor shaxsning arizasiga ko‘ra harakat bir marta ko‘pi bilan o‘n kunga kechiktirilishi mumkin."
+  },
+  {
+    "id": 25,
+    "question": "Bitim tuzuvchilarni aniqlash, ularning vakolatini tekshirish va hujjatlarni imzolash haqida qaysi fikr NOTO‘G‘RI?",
+    "options": [
+      "Notariuslar va notarial harakatlarni amalga oshiruvchi boshqa mansabdor shaxslar notarial harakatlarni amalga oshirishni so‘rab murojaat qilgan kishilarning shaxsini aniqlaydi.",
+      "Bitimlar tasdiqlab berilayotganida ularda ishtirok etayotgan fuqarolarning muomala layoqati belgilangan tartibda aniqlanadi va yuridik shaxslarning huquq layoqati tekshiriladi.",
+      "Bitim vakil tomonidan tuzilgan taqdirda uning vakolati ham tekshirilmaydi.",
+      "Umumiy qoida bo‘yicha notarial tasdiqlanadigan bitimlar, arizalar va boshqa hujjatlar notarius ishtirokida imzolanadi."
+    ],
+    "answer": 2,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 33-modda",
+    "explanation": "Bitim vakil tomonidan tuzilgan bo‘lsa, uning vakolati ham tekshiriladi."
+  },
+  {
+    "id": 26,
+    "question": "Maxsus istisnolar qo‘llanmaydigan talabgor uchun notarius bo‘lishning umumiy talablari haqida qaysi fikr NOTO‘G‘RI?",
+    "options": [
+      "Notarial idorada stajirovka o‘tash talab etilmaydi.",
+      "Oliy yuridik ma’lumot talab etiladi.",
+      "Yuridik mutaxassislik bo‘yicha kamida uch yillik ish staji talab etiladi.",
+      "Malaka imtihonini topshirish talab etiladi."
+    ],
+    "answer": 0,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 2-modda",
+    "explanation": "Umumiy tartibda kamida bir yil notarial idorada stajirovka o‘tash talab etiladi."
+  },
+  {
+    "id": 27,
+    "question": "Quyidagi talabgorlardan qaysi biri, boshqa imtiyozi bo‘lmasa, stajirovka o‘tashi shart?",
+    "options": [
+      "Besh yil sudya bo‘lib ishlagan shaxs",
+      "Ikki yil notarius yordamchisi bo‘lib ishlagan shaxs",
+      "Adliya organlarida notarial faoliyatga rahbarlik qilish va uni nazorat qilish bilan bog‘liq lavozimda uch yil ishlagan shaxs",
+      "Uch yil notarius yordamchisi bo‘lib ishlagan shaxs"
+    ],
+    "answer": 1,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 2-modda",
+    "explanation": "Notarius yordamchisi stajirovkadan ozod bo‘lishi uchun shu lavozimda kamida uch yil ishlagan bo‘lishi kerak. Ikki yil yetarli emas."
+  },
+  {
+    "id": 28,
+    "question": "Uch yil prokuror bo‘lib ishlagan talabgorning vakolatlari tugaganiga to‘rt yil bo‘ldi. Boshqa imtiyozlari bo‘lmasa, u qancha muddat stajirovka o‘taydi?",
+    "options": [
+      "bir yil",
+      "olti oy",
+      "stajirovka talab qilinmaydi",
+      "bir oy"
+    ],
+    "answer": 1,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 2-modda",
+    "explanation": "Prokuror sifatida kamida uch yil ishlagan va vakolatlari tugaganidan buyon besh yil o‘tmagan shaxs olti oy stajirovka o‘taydi."
+  },
+  {
+    "id": 29,
+    "question": "Kasbiy faoliyatiga mos kelmaydigan qilmishi uchun vakolatlari tugatilgan tergovchi, surishtiruvchi, prokuror yoki sudya qancha muddat notarius bo‘la olmaydi?",
+    "options": [
+      "uch yil",
+      "ikki yil",
+      "bir yil",
+      "besh yil"
+    ],
+    "answer": 0,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 2-modda",
+    "explanation": "Kasbiy faoliyatga mos kelmaydigan qilmish sababli vakolatlari tugatilgan shaxs uch yil mobaynida notarius bo‘la olmaydi."
+  },
+  {
+    "id": 30,
+    "question": "Notariuslarning vakolatlari va majburiyatlari haqida qaysi fikr NOTO‘G‘RI?",
+    "options": [
+      "Notarius yordamchi, stajyor, shuningdek notarial faoliyatni tashkil etish bilan bog‘liq boshqa xodimlarga ega bo‘lishi mumkin.",
+      "Notarial harakatlarni amalga oshirishda davlat va xususiy notariuslarning majburiyatlari bir-biridan farq qiladi.",
+      "Davlat notarial idoralari notariuslari va xususiy amaliyot bilan shug‘ullanuvchi notariuslar tomonidan rasmiylashtirilgan hujjatlar bir xil yuridik kuchga ega bo‘ladi.",
+      "Boshqa davlatlarning hududida notarial harakatlarni O‘zbekiston Respublikasi konsullari amalga oshiradi."
+    ],
+    "answer": 1,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 2-modda",
+    "explanation": "Notarial harakatlarni amalga oshirishda davlat va xususiy notariuslar teng huquqlarga ega va bir xil majburiyatlarni oladi."
+  },
+  {
+    "id": 31,
+    "question": "Qaysi tashkilot davlat notarial idorasi notariusining yordamchisini ishga qabul qilish vakolatiga ega emas?",
+    "options": [
+      "Qoraqalpog‘iston Respublikasi Adliya vazirligi",
+      "O‘zbekiston Respublikasi Notarial palatasi",
+      "viloyatlar adliya boshqarmalari",
+      "Toshkent shahar adliya boshqarmasi"
+    ],
+    "answer": 1,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 2¹-modda",
+    "explanation": "Davlat notariusi yordamchisini Qoraqalpog‘iston Respublikasi Adliya vazirligi yoki tegishli hududiy adliya boshqarmasi ishga oladi."
+  },
+  {
+    "id": 32,
+    "question": "Notarius stajyorining faoliyati haqida qaysi fikr NOTO‘G‘RI?",
+    "options": [
+      "Notarius stajyori o‘z faoliyatini notarius rahbarligida uning alohida topshiriqlarini bajargan holda amalga oshiradi.",
+      "Xususiy amaliyot bilan shug‘ullanuvchi notarius tomonidan notarius stajyorini ishga qabul qilishni asossiz ravishda rad etishga yo‘l qo‘yilmaydi.",
+      "Stajyor faoliyatini tashkil etish tartibini Notarial palata Adliya vazirligi ishtirokisiz mustaqil belgilaydi.",
+      "Oliy yuridik ma’lumotga ega bo‘lgan O‘zbekiston Respublikasi fuqarosi notarius stajyori bo‘lishi mumkin."
+    ],
+    "answer": 2,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 2²-modda",
+    "explanation": "Stajyor faoliyatini tashkil etish tartibini Adliya vazirligi Notarial palata bilan birgalikda belgilaydi."
+  },
+  {
+    "id": 33,
+    "question": "Notarius faoliyatiga oid qaysi fikr NOTO‘G‘RI?",
+    "options": [
+      "Xususiy amaliyot bilan shug‘ullanuvchi notarius stajyorini ishga qabul qilish Qoraqalpog‘iston Respublikasi Adliya vazirligi, adliya boshqarmalari tomonidan amalga oshiriladi.",
+      "Notarius Adliya vazirligi huzuridagi Oliy malaka komissiyasi majlisida qasamyod qiladi.",
+      "Notarius o‘z faoliyatida mustaqil va betaraf bo‘lib, uni amalga oshirishda notariat to‘g‘risidagi qonunchilikka amal qiladi.",
+      "Notarial harakatlar to‘g‘risidagi ma’lumotlarni berishda notarius qonunda belgilangan maxfiylik talablariga rioya qiladi."
+    ],
+    "answer": 0,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 2²-modda",
+    "explanation": "Xususiy amaliyotda stajyorni palataning hududiy boshqarmasi tavsiyasiga asosan shu boshqarma biriktirgan notarius ishga oladi."
+  },
+  {
+    "id": 34,
+    "question": "Malaka komissiyalarining ish amaliyotini umumlashtiruvchi va tahlil qiluvchi Oliy malaka komissiyasi necha kishidan iborat?",
+    "options": [
+      "to‘qqiz",
+      "o‘n bir",
+      "yetti",
+      "besh"
+    ],
+    "answer": 1,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 3¹-modda",
+    "explanation": "Adliya vazirligi huzuridagi Oliy malaka komissiyasi o‘n bir kishidan iborat."
+  },
+  {
+    "id": 35,
+    "question": "18-moddadagi ko‘chmas mulkka oid maxsus qoidaga ko‘ra, notarius mulkni boshqa shaxsga o‘tkazishga taqiq yoki mulkka nisbatan xatlov mavjud emasligi haqidagi ma’lumotnomani kimning so‘roviga asosan beradi?",
+    "options": [
+      "Rieltorlik tashkilotining",
+      "Notarial palata taftish komissiyasining",
+      "Kadastr agentligining",
+      "Davlat soliq xizmati organining"
+    ],
+    "answer": 0,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 18-modda",
+    "explanation": "Ko‘chmas mulk obyekti bo‘yicha maxsus qoidada rieltorlik tashkilotining so‘rovi ko‘rsatilgan."
+  },
+  {
+    "id": 36,
+    "question": "Talabgorning vakolatlari tugaganiga besh yil to‘lmagan. U quyidagi qaysi kasbda kamida uch yil ishlagan bo‘lsa, olti oy stajirovka o‘taydi?",
+    "options": [
+      "Sudya",
+      "Notarius yordamchisi",
+      "Advokat",
+      "Notarius stajyori"
+    ],
+    "answer": 2,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 2-modda",
+    "explanation": "2-modda advokatni ham olti oylik stajirovka qoidasiga kiruvchi kasblar qatorida sanaydi."
+  },
+  {
+    "id": 37,
+    "question": "Litsenziya olgan shaxs litsenziya olingan kundan boshlab qancha muddat ichida notarial idora tashkil etib, notarial harakatlarni bajarishga kirishishi shart?",
+    "options": [
+      "Bir oy",
+      "Uch oy",
+      "Olti oy",
+      "Bir yil"
+    ],
+    "answer": 1,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 15¹-modda",
+    "explanation": "Litsenziya olingan kundan boshlab uch oy ichida idora tashkil etilib, notarial faoliyat boshlanishi shart."
+  },
+  {
+    "id": 38,
+    "question": "Notarial palata huzuridagi fondlar mablag‘laridan oqilona foydalanilishini 22⁷-moddaga ko‘ra kim nazorat qiladi?",
+    "options": [
+      "Oliy malaka komissiyasi",
+      "Hududiy adliya boshqarmasi",
+      "Adliya vazirligi",
+      "Notarial palata"
+    ],
+    "answer": 3,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 22⁷-modda",
+    "explanation": "Palata o‘z huzuridagi fondlarning mablag‘laridan oqilona foydalanilishi ustidan nazorat qiladi."
+  },
+  {
+    "id": 39,
+    "question": "Huquq yuzasidan sudga da’vo kiritmoqchi bo‘lgan boshqa manfaatdor shaxsning arizasi asosida notarial harakat allaqachon bir marta o‘n kunga kechiktirildi. Shu muddatda suddan ariza tushgani haqida ma’lumot kelmadi. Boshqa to‘siq bo‘lmasa, notarius qanday yo‘l tutadi?",
+    "options": [
+      "Notarial harakatni amalga oshiradi.",
+      "Yana o‘n kunga kechiktiradi.",
+      "Bir oylik muddat tugashini kutadi.",
+      "Sudning yakuniy qarorigacha harakatni to‘xtatib turadi."
+    ],
+    "answer": 0,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 31-modda",
+    "explanation": "Bir martalik muddat ichida suddan ariza tushgani haqida ma’lumot olinmasa, notarial harakat bajarilishi lozim."
+  },
+  {
+    "id": 40,
+    "question": "Qonunchilikda boshqa muddat belgilanmagan bo‘lsa, ijro xati yozilgan kundan boshlab qancha muddat ichida majburiy ijroga taqdim etilishi mumkin?",
+    "options": [
+      "Bir yil",
+      "Ikki yil",
+      "Uch yil",
+      "Besh yil"
+    ],
+    "answer": 2,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 80-modda",
+    "explanation": "Qonunchilikda boshqa muddat belgilanmagan bo‘lsa, ijro xati yozilgan kundan boshlab uch yil ichida taqdim etiladi."
+  },
+  {
+    "id": 41,
+    "question": "Konsul O‘zbekistonda joylashgan ko‘chmas mol-mulkni boshqa shaxsga o‘tkazish shartnomasidan tashqari yana qaysi shartnomani 28-moddaga ko‘ra tasdiqlay olmaydi?",
+    "options": [
+      "Ushbu mulkni ijaraga berish",
+      "Ushbu mulkni garovga qo‘yish",
+      "Ushbu mulkdan tekin foydalanish",
+      "Ushbu mulkni ta’mirlash"
+    ],
+    "answer": 1,
+    "source": "«Notariat to‘g‘risida»gi Qonun, 28-modda",
+    "explanation": "Istisno O‘zbekiston hududida joylashgan ko‘chmas mol-mulkni boshqa shaxsga o‘tkazish va garovga qo‘yish shartnomalarini qamrab oladi."
+  },
+  {
+    "id": 42,
+    "question": "PQ-280-son qarorning 1-bandiga ko‘ra, 2026-yil 1-martdan unda sanalgan nizosiz fuqarolik-huquqiy talablar bo‘yicha ijro xati yozish uchun talab summasining yuqori chegarasi qancha?",
+    "options": [
+      "BHMning 100 baravari",
+      "BHMning 500 baravari",
+      "BHMning 2 000 baravari",
+      "BHMning 1 000 baravari"
+    ],
+    "answer": 3,
+    "source": "PQ-280, 1-band",
+    "explanation": "Qarorda sanalgan talablar uchun chegara bazaviy hisoblash miqdorining ming baravarigacha etib belgilangan."
+  },
+  {
+    "id": 43,
+    "question": "PQ-280-son qarorning 1-ilovasida Qashqadaryo viloyatidagi qaysi tumanda davlat notariusi lavozimiga yagona tanlovsiz, suhbat asosida tayinlash mumkinligi ko‘rsatilgan?",
+    "options": [
+      "Dehqonobod",
+      "Qorovulbozor",
+      "Ulug‘nor",
+      "Zafarobod"
+    ],
+    "answer": 0,
+    "source": "PQ-280, 1-ilova, 4-band",
+    "explanation": "Qashqadaryo viloyatidan ro‘yxatga Dehqonobod tumani kiritilgan."
+  },
+  {
+    "id": 44,
+    "question": "PQ-280-son qarorning reja-grafigida qaysi notarial harakatni videokonferensaloqa orqali rasmiylashtirish 21.11.2026 dan oldingi muddatga rejalashtirilgan?",
+    "options": [
+      "Ipoteka shartnomasini tasdiqlash",
+      "Turar joyning oldi-sotdi shartnomasini tasdiqlash",
+      "Barcha turdagi ishonchnomalarni bekor qilish",
+      "Qarz shartnomasini tasdiqlash"
+    ],
+    "answer": 2,
+    "source": "PQ-280, 3-ilova, 1-band",
+    "explanation": "Ishonchnomalarni bekor qilish uchun 2025-yil dekabr belgilangan. Qolgan variantlar reja-grafikda keyinroq muddatlarga kiritilgan."
+  },
+  {
+    "id": 45,
+    "question": "Terrorchilik yoki ommaviy qirg‘in qurolini tarqatishda ishtirok etayotgan yoxud gumon qilinayotgan shaxslar ro‘yxati bo‘yicha “Notarius” AATni qaysi organning axborot tizimi bilan integratsiya qilish rejalashtirilgan?",
+    "options": [
+      "Ichki ishlar vazirligi",
+      "Bosh prokuratura huzuridagi Iqtisodiy jinoyatlarga qarshi kurashish departamenti",
+      "Adliya vazirligi huzuridagi Oliy malaka komissiyasi",
+      "O‘zbekiston Respublikasi Markaziy banki"
+    ],
+    "answer": 1,
+    "source": "PQ-280, 4-ilova, 17-band",
+    "explanation": "Ushbu departamentning axborot tizimini “Notarius” AAT bilan integratsiya qilish 2025-yil dekabrga rejalashtirilgan."
+  }
+]

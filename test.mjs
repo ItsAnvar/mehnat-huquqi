@@ -219,6 +219,15 @@ assert.equal(stats.top[0].name,'Sinov');
  const next={...initial,xp:305,level:3,theme:'dark',lastActiveDate:'2026-12-27',streak:2,subjects:{}};
  const progress=lp.lpEnsureSubjectProgress(next,subject);
  progress.audit={checkedClean:['w2'],foundErrors:['w1'],rewardedKeys:['audit:w1']};
+ const {validNotariat}=await import('./subject-api.mjs');
+ const prior=structuredClone(next);
+ delete prior.subjects.notariat.tests;
+ assert(validNotariat(prior));
+ assert.deepEqual(lp.lpNormalizeState(prior),next);
+ for(const tests of [{completed:[1,1],answers:[]},{completed:[46],answers:[]},{completed:[],answers:Array(46).fill(1)},{completed:[],answers:[4]}]){
+   assert(!validNotariat({...next,subjects:{notariat:{...progress,tests}}}));
+ }
+ progress.tests={completed:[1,2,45],answers:[3,3,1,0]};
  progress.blitz={plays:4,bestScore:9,bestAccuracy:75};
  for(const [module,id,prefix] of [['audit','w1','audit'],['simulator','sim1','sim'],['competency','c12','comp'],['deadlines','d10','dead'],['algorithm','alg_exec','algo'],['blitz','b1','blitz']]){
    if(progress[module].completed)progress[module]={completed:[id],rewardedKeys:[prefix+':'+id]};

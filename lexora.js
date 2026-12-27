@@ -14,7 +14,7 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust}){
   }
   function totals(){
     const p=data?.subjects?.notariat;
-    return (p?.audit?.foundErrors?.length||0)+['simulator','competency','deadlines','algorithm'].reduce((n,k)=>n+(p?.[k]?.completed?.length||0),0)+(p?.blitz?.plays>0?1:0);
+    return (p?.audit?.foundErrors?.length||0)+['tests','simulator','competency','deadlines','algorithm'].reduce((n,k)=>n+(p?.[k]?.completed?.length||0),0)+(p?.blitz?.plays>0?1:0);
   }
   function bar(id,n,total,label){
     const percent=total?Math.round(n/total*100):0;
@@ -25,7 +25,7 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust}){
   function paint(){
     const m=summary();
     bar('lexWork',m.tests.answered,m.tests.total,'ta test ishlandi');
-    bar('lexNote',ready?totals():null,40,'ta mashq bajarildi');
+    bar('lexNote',ready?totals():null,85,'ta mashq bajarildi');
   }
   function close(){
     frame?.remove();frame=null;paint();adjust();
@@ -95,7 +95,7 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust}){
     popup('Umumiy natijalar','<div class="lxTotals"><strong>Mehnat huquqi</strong>'+
       line('Ishlangan testlar',m.tests.answered+' / '+m.tests.total)+line('Yechilgan kazuslar',m.solved+' / '+m.cases)+line('Takrorlash uchun',m.tests.unmastered)+line('Atamalar rekordi',m.termBest+' / 100')+
       '</div><div class="lxTotals"><strong>Notariat</strong>'+
-      (ready?line('Bajarilgan mashqlar',totals()+' / 40')+line('Tajriba ballari',Number(data?.xp)||0)+line('Xatolar',data?.mistakes?.length||0)+line('Eng yaxshi blits',Number(data?.subjects?.notariat?.blitz?.bestScore)||0)+'<small>Blitsdagi 18 savol bitta mashq hisoblanadi.</small>':'<p>'+(error||'Natijalar yuklanmoqda…')+'</p>')+
+      (ready?line('Bajarilgan mashqlar',totals()+' / 85')+line('O‘zlashtirilgan testlar',(data?.subjects?.notariat?.tests?.completed?.length||0)+' / 45')+line('Tajriba ballari',Number(data?.xp)||0)+line('Xatolar',data?.mistakes?.length||0)+line('Eng yaxshi blits',Number(data?.subjects?.notariat?.blitz?.bestScore)||0)+'<small>Blitsdagi 18 savol bitta mashq hisoblanadi.</small>':'<p>'+(error||'Natijalar yuklanmoqda…')+'</p>')+
       '</div><button class="border wide" id="lxDetailed">Mehnat huquqi statistikasi</button>');
     el('lxDetailed').onclick=()=>{el('closeBtn').click();if(frame)close();openStats()};
     if(!ready&&!error)load().then(()=>{if(el('lxDetailed')&&el('dt').closest('dialog').open){el('closeBtn').click();results()}});

@@ -105,7 +105,40 @@ const errors=[],origin='https://test.local';
   await a.click('#profileBtn');
   assert.equal(await a.innerText('#displayName'),profile.telegramName);
   assert.equal(await a.inputValue('input[name="university"]'),profile.university);
+  const bank=JSON.parse(fs.readFileSync('notariat-tests.json'));
+  const pick=(frame,i)=>frame.locator('[data-choice="'+i+'"]').click();
+  await tab(other,'tests');
+  assert.equal(await other.locator('#lp-tab-tests').count(),1);
+  await Promise.all([save(c,d=>d.subjects.notariat.tests.answers.length===1),pick(other,0)]);
+  await other.locator('.lp-test .lp-feedback-err').waitFor();
+  assert.equal(await other.locator('#lp-mistake-count').textContent(),'1');
+  const d=await device('751',1280),quiz=await notary(d,0);
+  await tab(quiz,'tests');
+  const saved=save(d,data=>data.subjects.notariat.tests.answers.length===bank.length);
+  for(let i=1;i<bank.length;i++){
+    assert.equal(await quiz.locator('.lp-test h2').textContent(),bank[i].question);
+    assert.equal(await quiz.locator('[data-choice]').count(),4);
+    await pick(quiz,bank[i].answer);
+    assert.equal(await quiz.locator('[data-choice]:disabled').count(),4);
+    assert.equal(await quiz.locator('.lp-test .lp-feedback-ok .lp-citation').textContent(),bank[i].source);
+    await quiz.locator('#lp-test-next').click();
+  }
+  await saved;
+  assert.match(await quiz.locator('.lp-test h2').textContent(),/44 \/ 45 ball · 98%/);
+  await quiz.locator('[data-review="0"]').click();
+  await quiz.locator('.lp-test .lp-feedback-err').waitFor();
+  await quiz.locator('#lp-test-result').click();
+  await quiz.locator('#lp-test-again').click();
+  await Promise.all([save(d,data=>data.xp===225&&data.mistakes.length===0),pick(quiz,bank[0].answer)]);
+  await quiz.locator('#lp-test-next').click();
+  await Promise.all([save(d,data=>data.subjects.notariat.tests.answers.length===2&&data.xp===225),pick(quiz,bank[1].answer)]);
+  await quiz.locator('#notaryBack').click();
+  await d.locator('#lexFrame').waitFor({state:'detached'});
+  assert.match(await d.innerText('#lexNote'),/45 \/ 85/);
+  await d.click('#lexResults');await checkResults(d);
+  assert.equal(JSON.parse(progress('notariat').data).xp,25);
+  assert.deepEqual(progress('mehnat'),oldRow);
   assert.deepEqual(errors,[]);
-  console.log('Lexora · eski hisob va natijalar, ikki fan, Notariatning 6 moduli, qurilmalar va hisoblar ajratilishi OK');
+  console.log('Lexora · eski hisob va natijalar, ikki fan, Notariatning 7 moduli, qurilmalar va hisoblar ajratilishi OK');
  }finally{await browser.close();sql.close()}
 })()

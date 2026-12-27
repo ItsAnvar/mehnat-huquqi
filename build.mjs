@@ -95,7 +95,20 @@ html=html.slice(0,split)+code+'\n</script></body></html>';
 new Function(html.split('<script>')[1].split('</script>')[0]);
 fs.mkdirSync('dist',{recursive:true});
 fs.writeFileSync('dist/index.html',html);
-for(const file of ['admin.html','admin.css','notariat.html','durak.html','durak.css','durak.js'])fs.writeFileSync('dist/'+file,read(file));
+const notaryBank=JSON.parse(read('notariat-tests.json'));
+assert.equal(notaryBank.length,45);
+for(const [i,q] of notaryBank.entries()){
+  assert.equal(q.id,i+1);
+  assert.equal(q.options.length,4);
+  assert.equal(new Set(q.options.map(s=>s.trim().toLowerCase())).size,4);
+  assert(Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4);
+  assert([q.question,q.source,q.explanation,...q.options].every(s=>typeof s==='string'&&s.trim()));
+}
+const notary=read('notariat.html').replace('/* NOTARIAT_TEST_BANK */ []',()=>JSON.stringify(notaryBank).replaceAll('<','\u003c'));
+assert(notary.includes('const LP_TESTS = [{'));
+new Function(notary.split('<script id="lp-core-script">')[1].split('</script>')[0]);
+fs.writeFileSync('dist/notariat.html',notary);
+for(const file of ['admin.html','admin.css','durak.html','durak.css','durak.js'])fs.writeFileSync('dist/'+file,read(file));
 fs.writeFileSync('dist/admin.js',cmsCode+'\n'+read('admin.js'));
 fs.writeFileSync('dist/_headers',`/admin*
   X-Frame-Options: DENY
