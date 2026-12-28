@@ -1,0 +1,47 @@
+<svg class="art gamesArt" aria-hidden="true" viewBox="0 0 470 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gxPad" x2=".3" y2="1">
+      <stop stop-color="#fff"/><stop offset=".6" stop-color="#e2f3ff"/><stop offset="1" stop-color="#acbfff"/>
+    </linearGradient>
+    <linearGradient id="gxEdge" x2=".2" y2="1">
+      <stop stop-color="#91e1ff"/><stop offset=".55" stop-color="#6689f9"/><stop offset="1" stop-color="#233194"/>
+    </linearGradient>
+    <linearGradient id="gxCard" x2=".3" y2="1">
+      <stop stop-color="#7ceaff"/><stop offset="1" stop-color="#3282ff"/>
+    </linearGradient>
+    <g id="gxStar"><path fill="#c0f6ff" d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12"/></g>
+  </defs>
+  <g fill="none" stroke="#adefff">
+    <circle cx="269" cy="109" r="143" opacity=".17"/><circle cx="269" cy="109" r="129" opacity=".25"/>
+    <ellipse cx="272" cy="100" rx="210" ry="67" transform="rotate(-14 272 100)" opacity=".24"/>
+  </g>
+  <use href="#gxStar" x="116" y="67"/><use href="#gxStar" x="400" y="141"/>
+  <use href="#gxStar" transform="translate(298 20) scale(.64)"/>
+  <g fill="#7cf4ff"><circle cx="82" cy="149" r="3"/><circle cx="164" cy="28" r="3"/><circle cx="438" cy="89" r="3"/></g>
+  <g transform="rotate(22 354 90)">
+    <rect x="306" y="37" width="88" height="119" rx="10" fill="#301c94"/>
+    <rect x="306" y="33" width="88" height="119" rx="10" stroke="#c8fbff" stroke-width="2" fill="url(#gxCard)"/>
+    <rect x="312" y="39" width="76" height="107" rx="6" fill="none" stroke="#cffbff"/>
+    <path d="M350 49v48m-14 1h28m-33-38h38m-38 0-9 21h18zm38 0-9 21h18z" fill="none" stroke="#163c92" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(-18 162 99)">
+    <rect x="126" y="51" width="78" height="104" rx="9" fill="#442ab2"/>
+    <rect x="126" y="47" width="78" height="104" rx="9" fill="#ffc966" stroke="#fff6be" stroke-width="2"/>
+    <path d="M135 67h56m-56 10h43m-43 10h34m-34 10h37" stroke="#ac591b" stroke-width="3" opacity=".8"/>
+  </g>
+  <ellipse cx="252" cy="182" rx="110" ry="8" fill="#151663" opacity=".36"/>
+  <g transform="translate(154 44) rotate(-9 102 67)">
+    <path id="gxShape" d="M44 8Q25 9 17 34Q1 84 2 107C2 134 24 141 42 122L68 94Q102 99 136 94L162 122C180 141 202 134 202 107Q203 84 187 34Q179 9 160 8Z" fill="url(#gxEdge)" stroke="#24358e" stroke-width="2"/>
+    <path d="M44 1Q25 2 17 27Q1 77 2 100C2 127 24 134 42 115L68 87Q102 92 136 87L162 115C180 134 202 127 202 100Q203 77 187 27Q179 2 160 1Z" fill="url(#gxPad)" stroke="#fff" stroke-width="2"/>
+    <g fill="#394a9f">
+      <path d="M40 23h12v14h14v12H52v14H40V49H26V37h14z" stroke="#394a9f" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="80" y="13" width="44" height="13" rx="6.5"/><circle cx="78" cy="71" r="14"/><circle cx="126" cy="71" r="14"/>
+    </g>
+    <path d="M88 19h28" stroke="#6aefff" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#1d295c" stroke="#7786db" stroke-width="2"><circle cx="78" cy="69" r="10"/><circle cx="126" cy="69" r="10"/></g>
+    <g stroke="#4253ad" stroke-width="1.8">
+      <circle cx="158" cy="26" r="7" fill="#fac762"/><circle cx="158" cy="58" r="7" fill="#9482ff"/>
+      <circle cx="142" cy="42" r="7" fill="#65ddff"/><circle cx="174" cy="42" r="7" fill="#ff91b7"/>
+    </g>
+  </g>
+</svg>
