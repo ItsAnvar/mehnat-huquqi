@@ -60,5 +60,8 @@ body:has(#lexFrame){overflow:hidden}
 .lxMore{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 #lexLibrary .lxGameArt{background:#e6efff;color:#335996}
 .night #lexLibrary .lxGameArt{background:#243b50;color:#9ec7ff}
+#lexGames{background:linear-gradient(110deg,#dcf5ec,#effaf6);border-color:#acdfcf;--ink:#104c41;--muted:#39675e}
+.night #lexGames{background:linear-gradient(110deg,#17463f,#173036);border-color:#30695d;--ink:#e0fff5;--muted:#b1d8cf}
+#lexGames .lxGameArt{background:var(--green);color:var(--white)}
 @media(max-width:720px){.lxMore{display:block}}
 body:has(#libraryHost[data-open]){overflow:hidden}
