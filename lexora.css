@@ -12,7 +12,17 @@ body:not(.lxHome) #lexResults span{display:none}
 #lexHome{width:min(1000px,92%);margin:clamp(28px,5vh,64px) auto 0;padding-bottom:28px}
 #lexTitle{font-size:clamp(28px,3.5vw,38px);letter-spacing:-1.3px;color:var(--ink)}
 .lxLead{color:var(--muted);margin:5px 0 25px;line-height:1.5}
-.lxShelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.lxShelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.lxCourse[data-subject=jinoyat]{--accent:#76243f;--wash:#fae5eb}
+.night .lxCourse[data-subject=jinoyat]{--accent:#ffc2d0;--wash:#532234}
+.lxCourse[data-subject=jinoyat] .lxScene{background:linear-gradient(135deg,#fae3dd,#db9fa8)}
+.night .lxCourse[data-subject=jinoyat] .lxScene{background:linear-gradient(135deg,#45182a,#814052)}
+@media(min-width:721px){
+  #lexHome .lxScene{height:clamp(112px,14vw,153px)}
+  #lexHome .lxInfo{padding:clamp(12px,1.5vw,20px)}
+  #lexHome .lxTop strong{font-size:clamp(18px,2.2vw,24px)}
+  #lexHome .lxTop i{flex:none;width:30px;height:30px}
+}
 .lxCourse,:is(#lexGames,#lexLibrary){display:flex;align-items:stretch;flex-direction:column;justify-content:flex-start;text-align:left;gap:0;overflow:hidden;background:var(--white);border:1px solid var(--line);border-radius:23px;box-shadow:0 5px 18px #12342c07;transition:transform .17s,border-color .17s}
 .lxCourse{--accent:var(--green);--wash:var(--mint)}
 .lxCourse[data-subject=notariat]{--accent:#98511a;--wash:#fff0da}

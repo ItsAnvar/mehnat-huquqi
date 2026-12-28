@@ -117,6 +117,9 @@ const notary=read('notariat.html').replace('/* NOTARIAT_TEST_BANK */ []',()=>JSO
 assert(notary.includes('const LP_TESTS = [{'));
 new Function(notary.split('<script id="lp-core-script">')[1].split('</script>')[0]);
 fs.writeFileSync('dist/notariat.html',notary);
+const crime=read('jinoyat.html');
+assert(crime.includes('jinoyat-ready')&&crime.includes('jinoyat-save')&&crime.includes('u31i10'));
+fs.writeFileSync('dist/jinoyat.html',crime);
 for(const file of ['admin.html','admin.css','durak.html','durak.css','durak.js'])fs.writeFileSync('dist/'+file,read(file));
 // Only the solo table loads the local engine. Multiplayer stays authoritative on the Worker.
 const solo=read('durak-engine.mjs').replace("import cards from './durak-cards.mjs';",()=>read('durak-cards.mjs').replace('export default','const cards ='));

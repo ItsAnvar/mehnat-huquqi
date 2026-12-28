@@ -206,7 +206,7 @@ assert.equal(stats.top[0].name,'Sinov');
  assert.equal((await read('')).status,401);
  assert.equal((await read(web.token)).status,401);
  assert.equal((await read(a.token)).status,401);
- for(const bad of ['mehnat','all','jpk','mamuriy','fuqarolik','jinoyat','unknown','__proto__','constructor',[subject],null]){
+ for(const bad of ['mehnat','all','jpk','mamuriy','fuqarolik','unknown','__proto__','constructor',[subject],null]){
    assert.equal((await api('subject',{subject:bad},cUser.token)).status,404);
  }
  for(const path of ['login','admin/overview','writing','profile','report','materials','durak']){
@@ -259,6 +259,27 @@ assert.equal(stats.top[0].name,'Sinov');
  assert.equal(after.revision,2);
  assert.deepEqual(after.data,full);
  assert.deepEqual((await read(after.token)).data,normalized);
+ const crime={subject:'jinoyat'};
+ const query=token=>api('subject',crime,token);
+ const record={...crime,version:1,updatedAt:Date.now(),exercises:{},examHistory:[],specialModes:{},
+   caseV1:{1:{found:[0],hints:[],misses:[1],answers:[],wrong:[],step:0}}};
+ const store=(data,revision=0)=>api('progress',{...crime,data,revision},after.token);
+ assert.equal((await query('')).status,401);
+ assert.equal((await query(after.token)).data,null);
+ for(const route of ['login','admin/overview','profile','writing','report','durak']){
+   assert.equal((await api(route,crime,after.token)).status,404);
+ }
+ for(const bad of [full,normalized,{...record,caseV1:{15:record.caseV1[1]}},{...record,exercises:{bad:1}}]){
+   assert.equal((await store(bad)).status,400);
+ }
+ assert.equal((await store(record)).revision,1);
+ assert.equal((await store({...record,caseV1:{}})).status,409);
+ assert.deepEqual((await query(after.token)).data,record);
+ assert.equal((await query((await login(102)).token)).data,null);
+ assert.deepEqual((await read(after.token)).data,normalized);
+ assert.deepEqual((await login(103)).data,full);
+ assert.equal(titles().jinoyat,'Jinoyat huquqi');
+ console.log('Jinoyat huquqi · uch fan, hisoblar ajratilishi va saqlash ziddiyati OK');
  console.log('Lexora · Notariat natijalari alohida saqlandi, eski hisoblar, yozma ishlar va mehnat natijalari saqlandi.');
 }
 const topName=async()=>(await panel('admin/overview',{},web.token)).top[0].name;
