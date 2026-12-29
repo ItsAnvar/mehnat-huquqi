@@ -24,7 +24,7 @@ function caseRecord(k,v){
   const roots=[0,3,3,3,2,3,3,2,3,2,2,3,3,2][k];
   const indices=(a,n)=>list(a,n,i=>num(i,n-1))&&new Set(a).size===a.length;
   return Number.isInteger(roots)&&roots>0&&obj(v)&&indices(v.found,roots)&&indices(v.hints,roots)&&
-    indices(v.misses,4)&&num(v.step,roots*4)&&list(v.answers,roots*4,i=>num(i,3))&&
+    indices(v.misses,2048)&&num(v.step,roots*4)&&list(v.answers,roots*4,i=>num(i,3))&&
     list(v.wrong,roots*4,a=>a===null||indices(a,4));
 }
 function safe(x,depth=0){
