@@ -279,6 +279,20 @@ assert.equal(stats.top[0].name,'Sinov');
  assert.deepEqual((await read(after.token)).data,normalized);
  assert.deepEqual((await login(103)).data,full);
  assert.equal(titles().jinoyat,'Jinoyat huquqi');
+ const court={moduleId:'sud',version:1,theme:'light',answers:{'q-1':{
+   itemId:'q-1',correct:true,attempts:1,wrongCount:0}},examHistory:[]};
+ const getCourt=token=>api('subject',{subject:'sud'},token);
+ const putCourt=(data,revision=0)=>api('progress',{subject:'sud',data,revision},after.token);
+ assert.equal((await getCourt('')).status,401);
+ assert.equal((await putCourt(record)).status,400);
+ assert.equal((await putCourt(court)).revision,1);
+ assert.equal((await putCourt({...court,theme:'dark'})).status,409);
+ assert.deepEqual((await getCourt(after.token)).data,court);
+ assert.equal((await getCourt((await login(102)).token)).data,null);
+ assert.deepEqual((await query(after.token)).data,record);
+ assert.deepEqual((await read(after.token)).data,normalized);
+ assert.deepEqual((await login(103)).data,full);
+ assert.equal(titles().sud,'Sud hokimiyati');
  console.log('Jinoyat huquqi · uch fan, hisoblar ajratilishi va saqlash ziddiyati OK');
  console.log('Lexora · Notariat natijalari alohida saqlandi, eski hisoblar, yozma ishlar va mehnat natijalari saqlandi.');
 }

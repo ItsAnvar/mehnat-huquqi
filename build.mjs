@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {gunzipSync} from 'node:zlib';
 import {buildLibrary} from './library-build.mjs';
 import {makeCatalog} from './cms-build.mjs';
 import assert from 'node:assert/strict';
@@ -134,4 +135,12 @@ fs.writeFileSync('dist/_headers',`/admin*
   Cache-Control: no-store
   Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'
 `);
+const courtFiles=JSON.parse(gunzipSync(fs.readFileSync(new URL('sud-assets.json.gz',import.meta.url))));
+for(const [name,encoded] of Object.entries(courtFiles)){
+  assert(/^[a-zA-Z0-9._/-]+$/.test(name)&&!name.startsWith('/')&&!name.split('/').includes('..'));
+  const path='dist/sud/'+name;
+  fs.mkdirSync(path.slice(0,path.lastIndexOf('/')),{recursive:true});
+  fs.writeFileSync(path,Buffer.from(encoded,'base64'));
+}
+assert(fs.existsSync('dist/sud/index.html'));
 console.log('Tayyor · dist/index.html');

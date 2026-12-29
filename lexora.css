@@ -104,3 +104,9 @@ body:has(#lexFrame){overflow:hidden}
 .lxGames :is(.conceptLabel,.conceptHint){color:#e2f1ff}
 @media(max-width:720px){.lxMore{display:block}}
 body:has(#libraryHost[data-open]){overflow:hidden}
+
+.lxCourse[data-subject=sud]{--accent:#244c76;--wash:#edf2fc}
+.night .lxCourse[data-subject=sud]{--accent:#b9d8ff;--wash:#203750}
+#lexHome .lxCourtScene{align-items:center;background:#dae7f5;color:#244c76}
+.night #lexHome .lxCourtScene{background:#19314a;color:#f1cb81}
+#lexHome .lxCourtScene svg{width:88px;height:88px;stroke-width:1.25}

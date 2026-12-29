@@ -3,6 +3,7 @@ import {owner,manage} from './management.mjs';
 import {publications} from './cms.mjs';
 import {matchmaking} from './durak-match.mjs';
 import {validNotariat} from './subject-api.mjs';
+import {validSud} from './sud-api.mjs';
 import {validJinoyat} from './jinoyat-api.mjs';
 import {library} from './library-api.mjs';
 const TG_KEY = 'e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d';
@@ -129,7 +130,8 @@ async function handle(req,env,authenticate){
   const db=env.DB, sql=(s,...args)=>db.prepare(s).bind(...args);
   const read=(id,subject)=>sql('SELECT data,revision,updated FROM progress WHERE user_id=? AND subject=?',id,subject);
   const subject=body.subject;
-  const secondary=subject==='notariat'||subject==='jinoyat';
+  const titles={notariat:'Notariat',jinoyat:'Jinoyat huquqi',sud:'Sud hokimiyati'};
+  const secondary=typeof subject==='string'&&Object.hasOwn(titles,subject);
   if(!isLibrary&&subject!=='mehnat'&&!(secondary&&(path==='/api/subject'||path==='/api/progress'))) return err(404);
   if(path==='/api/materials')return publications({db,sql,body,reply});
   if(path==='/api/login'){
@@ -175,7 +177,7 @@ async function handle(req,env,authenticate){
     return res.meta.changes===1?reply({profile,revision:rev+1}):err(409);
   }
   if(path!=='/api/progress')return err(404);
-  const validate=subject==='jinoyat'?validJinoyat:subject==='notariat'?validNotariat:safeSnapshot;
+  const validate=subject==='sud'?validSud:subject==='jinoyat'?validJinoyat:subject==='notariat'?validNotariat:safeSnapshot;
   if(!validate(body.data))return err(400);
   const data=JSON.stringify(body.data);
   const change=rev===0
@@ -184,7 +186,7 @@ async function handle(req,env,authenticate){
   const batch=[change,read(id,subject)];
   // Amaldagi D1 bazasida faqat mehnat fani bo‘lishi mumkin. Birinchi saqlashda
   // yetishmayotgan fan va natija bitta tranzaksiyada qo‘shiladi.
-  if(secondary&&rev===0)batch.unshift(sql('INSERT OR IGNORE INTO subjects(id,title) VALUES(?,?)',subject,subject==='jinoyat'?'Jinoyat huquqi':'Notariat'));
+  if(secondary&&rev===0)batch.unshift(sql('INSERT OR IGNORE INTO subjects(id,title) VALUES(?,?)',subject,titles[subject]));
   const [result,latest]=(await db.batch(batch)).slice(-2);
   const current=latest.results[0];
   if(!result.meta.changes&&current?.data!==data)return reply(secondary?{data:current?JSON.parse(current.data):null,revision:current?.revision??0,updated:current?.updated??null}:{revision:current?.revision??0,updated:current?.updated},409);
