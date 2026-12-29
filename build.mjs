@@ -83,11 +83,11 @@ replace('const area=el(\'errors\'),ids=state.missed;', "const area=el('errors'),
 replace("if(!state.missed.length)return page('mistakes');s=create(true,[...state.missed])","const todo=state.missed.filter(id=>questions[id]&&!questions[id].hidden);if(!todo.length)return page('mistakes');s=create(true,todo)");
 replace('save();if(s.done&&!review)return results();', 'if(!s.ids.length){paper.innerHTML="<p>Bu mavzuda hozircha ochiq savol yo‘q.</p>";return}save();if(s.done&&!review)return results();');
 replace("if(!document.hidden&&!s.done","if(!document.hidden&&s.ids.length&&!s.done");
-replace('<title>Mehnat huquqi — Testlar, kazuslar, sessiya, xatolar, o‘yin va kalkulyatorlar</title>','<title>Lexora — Yuridik fanlar</title>');
+replace('<title>Mehnat huquqi — Testlar, kazuslar, sessiya, xatolar, o‘yin va kalkulyatorlar</title>','<title>Yuridik fanlar</title>');
 const art=html.match(/<svg class="art"[\s\S]*?<\/svg>/)[0].replace('class="art"','class="lxArt"').replace('0 0 560 200','74 0 486 200').replace(/(id="|#)(g|b|p|col|leaf|sprig|pan|book)(?=["\)])/g,'$1lx$2');
 const home=read('lexora.html').replace('<!-- LABOUR_ART -->',art);
 replace('<section class="banner">','<section class="banner">'+read('games-art.svg'));
-replace('<div class="brand"><span data-i="scales"></span>Mehnat huquqi</div>',`<button id="lexBack" class="brand" aria-label="Lexora bosh sahifasi"><i class="lxArrow" data-i="left"></i><span data-i="scales"></span>Lexora</button>`);
+replace('<div class="brand"><span data-i="scales"></span>Mehnat huquqi</div>',`<button id="lexBack" class="brand" aria-label="Bosh sahifa"><i class="lxArrow" data-i="left"></i><span data-i="scales"></span>Bosh sahifa</button>`);
 replace('<div class="tools">','<div class="tools"><button id="lexResults" title="Umumiy natijalar" aria-label="Umumiy natijalar"><i data-i="chart"></i><span>Umumiy natijalar</span></button>');
 replace('<main class="wrap"><div id="noticeBar" role="status" hidden></div>', '<div class="wrap"><div id="noticeBar" role="status" hidden></div></div>'+home+'<main class="wrap">');
 replace('function page(key){',"function page(key){\n showArea(key==='play'?'games':'mehnat');");
@@ -135,6 +135,7 @@ fs.writeFileSync('dist/_headers',`/admin*
   Cache-Control: no-store
   Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'
 `);
+fs.cpSync('mamuriy','dist/mamuriy',{recursive:true});
 const courtFiles=JSON.parse(gunzipSync(fs.readFileSync(new URL('sud-assets.json.gz',import.meta.url))));
 for(const [name,encoded] of Object.entries(courtFiles)){
   assert(/^[a-zA-Z0-9._/-]+$/.test(name)&&!name.startsWith('/')&&!name.split('/').includes('..'));

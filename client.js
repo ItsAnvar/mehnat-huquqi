@@ -348,7 +348,7 @@ async function run(){
     return Object.keys(pages).find(k=>!el(pages[k]).hidden)||'other';
   }
   function contextRef(area){
-    if(area==='other')return el('lexFrame')?.title||'Lexora bosh sahifasi';
+    if(area==='other')return el('lexFrame')?.title||'Bosh sahifa';
     if(area==='sessionTab')return sessionApp.reference();
     if(area==='tests'){
       const i=s?.ids?.[s.pos];return questions[i]?'Test №'+(i+1)+' · '+questions[i].q.slice(0,110):'Testlar';

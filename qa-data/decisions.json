@@ -1,0 +1,2388 @@
+[
+  {
+    "id": "q350",
+    "title": "Ro‘yxatdagi ismni tuzatish",
+    "subtitle": "Ariza va hujjatlar bir shaxsning ismida yozuv xatosi borligini ko‘rsatadi. Huquq boshqa shaxsga o‘tganini tasdiqlovchi asos yo‘q.",
+    "topicId": "admin-procedures",
+    "label": "Mashq uchun o‘zgartirilgan nusxa",
+    "syntheticDisclaimer": "Bandlar qisqartirildi va qayta raqamlandi. Bir bandga o‘quv xatosi kiritilgan.",
+    "documentHeader": "Parkent tumani hokimi qarori",
+    "documentDateLabel": "27.10.2026 · 350-10-141-Q/26",
+    "preamble": "Parkent tumani hududida yashovchi fuqarolarning arizalari va ularga ilova qilingan hujjatlarni ko‘rib chiqib, «Ma’muriy tartib-taomillar to‘g‘risida»gi Qonunning 8, 26 va 56-moddalariga hamda «Mahalliy davlat hokimiyati to‘g‘risida»gi Qonunning 6 va 21¹-moddalariga asosan,",
+    "original": "2. Quyida keltirilgan Parkent tuman hokimining qarorlari qabul qilinishida “Yozuvdagi yo‘l qo‘yilgan xatolar va yanglishishlar”ga tuzatish kiritilsin.",
+    "clauses": [
+      {
+        "id": "b0",
+        "number": "1",
+        "text": "Fuqarolarning ilgari qabul qilingan qarorlar bilan tasdiqlangan ro‘yxatlardagi yozuvlarga tuzatish kiritish haqidagi arizalari ma’lumot va ijro uchun qabul qilinsin."
+      },
+      {
+        "id": "b3",
+        "number": "2",
+        "text": "1992-yil 26-fevraldagi 2/17 «a»-son qaror bilan tasdiqlangan ro‘yxatning 39-qatorida uy-joy qurish uchun yer ajratilgan fuqaroning otasining ismi hujjatlarga muvofiq to‘ldirilsin."
+      },
+      {
+        "id": "b4",
+        "number": "3",
+        "text": "2018-yil 15-martdagi 676-son qaror ilovasining 126-qatorida uy-joy va bino-inshootlarga bo‘lgan huquqi tiklangan fuqaroning familiyasi va ismidagi imlo xatolari tuzatilsin."
+      },
+      {
+        "id": "b1",
+        "number": "4",
+        "text": "2006-yil 24-maydagi 360-son qaror ilovasining 28-qatorida yozuvdagi xatoni tuzatish tartibida dehqon xo‘jaligi uchun yer ajratilgan fuqaro o‘rniga uning qarindoshi huquq egasi sifatida qayd etilsin."
+      },
+      {
+        "id": "b2",
+        "number": "5",
+        "text": "Mazkur qaror ijrosini nazorat qilish Parkent tumani hokimining o‘rinbosari zimmasiga yuklatilsin."
+      }
+    ],
+    "stage1": {
+      "flawedClauseId": "b1",
+      "principlePrompt": "Tanlangan band qaysi talabga bevosita zid?",
+      "principleOptions": [
+        {
+          "id": "o0",
+          "text": "Qonuniylik va hujjat mazmunini saqlash"
+        },
+        {
+          "id": "o1",
+          "text": "Dalillarga tayangan holda asoslash"
+        },
+        {
+          "id": "o2",
+          "text": "Vakolat doirasida ish yuritish"
+        },
+        {
+          "id": "o3",
+          "text": "Belgilangan tartibga rioya etish"
+        }
+      ],
+      "correctPrincipleId": "o0",
+      "linkExplanation": "O‘RQ-457 56-moddasida yozuv xatosini tuzatishda hujjat mohiyati saqlanishi talab qilinadi. Huquq egasini almashtirish mohiyatga ta’sir qiladi."
+    },
+    "stage2": {
+      "defectPrompt": "Ushbu nuqsonni bartaraf etish uchun avval nimani tekshirish kerak?",
+      "defectOptions": [
+        {
+          "id": "vakolat",
+          "label": "Vakolat",
+          "hint": "Masalani kim hal qiladi?"
+        },
+        {
+          "id": "asoslantirish",
+          "label": "Asoslantirish",
+          "hint": "Xulosani qaysi dalil tasdiqlaydi?"
+        },
+        {
+          "id": "tartib-taomil",
+          "label": "Tartib-taomil",
+          "hint": "Qaysi tartib qo‘llanadi?"
+        }
+      ],
+      "correctDefect": "tartib-taomil",
+      "defectExplanation": "Xato tanlangan usulda. Texnik tuzatish orqali huquqni boshqa kishiga o‘tkazib bo‘lmaydi.",
+      "fixPrompt": "Qaysi tahrir nuqsonni bartaraf etadi?",
+      "fixOptions": [
+        {
+          "id": "o0",
+          "text": "Qarindoshning rozilik xati asosida ismi almashtirilsin."
+        },
+        {
+          "id": "o1",
+          "text": "Ayni shaxsning ismi tasdiqlovchi hujjatga muvofiq tuzatilsin."
+        },
+        {
+          "id": "o2",
+          "text": "Qarindosh ikkinchi huquq egasi sifatida yozuvga kiritilsin."
+        }
+      ],
+      "correctFixId": "o1",
+      "fixedClauseText": "Ayni shaxsning ismi tasdiqlovchi hujjatga muvofiq tuzatilsin.",
+      "changeExplanation": "O‘RQ-457 56-moddasida yozuv xatosini tuzatishda hujjat mohiyati saqlanishi talab qilinadi. Huquq egasini almashtirish mohiyatga ta’sir qiladi."
+    },
+    "stage3": {
+      "organs": [
+        {
+          "id": "issuer",
+          "name": "Parkent tumani hokimi",
+          "role": "issuing",
+          "roleLabel": "Qaror chiqargan",
+          "functionSummary": "350-10-141-Q/26"
+        },
+        {
+          "id": "body",
+          "name": "Tuman hokimining o‘rinbosari",
+          "role": "supervising",
+          "roleLabel": "Savoldagi mas’ul",
+          "functionSummary": "Asl qarordagi topshiriqni aniqlang."
+        }
+      ],
+      "competencePrompt": "Tuman hokimining o‘rinbosari uchun asl qarorda qaysi vazifa belgilangan?",
+      "competenceOptions": [
+        {
+          "id": "o0",
+          "text": "Yer ajratish haqidagi eski qarorni o‘z nomidan yangilash."
+        },
+        {
+          "id": "o1",
+          "text": "Huquq egasini kadastr yozuvida mustaqil almashtirish."
+        },
+        {
+          "id": "o2",
+          "text": "Tuzatish haqidagi qaror ijrosini nazorat qilish."
+        }
+      ],
+      "correctCompetenceId": "o2",
+      "competenceExplanation": "2–3-bandlar. Tuzatish haqidagi qaror ijrosini nazorat qilish."
+    },
+    "sources": [
+      {
+        "file": "350-10-141-Q_26.docx",
+        "locator": "2–3-bandlar."
+      }
+    ],
+    "sheet": {
+      "title": "Qarorga tuzatish kiritish to‘g‘risida",
+      "basis": "O‘RQ-457, 56-modda",
+      "date": "27.10.2026",
+      "number": "350-10-141-Q/26",
+      "place": "Parkent tumani",
+      "issuer": "Toshkent viloyati Parkent tumani hokimining",
+      "url": "https://lex.uz/uz/docs/-3492199"
+    }
+  },
+  {
+    "id": "q375",
+    "title": "Yer tuzish loyihasini tasdiqlash",
+    "subtitle": "Mashq shartida 6638-konturdagi omborxona loyihasi kapital bino sifatida qayta ishlab chiqildi. Tasdiqlash vakolatini 594-son qarorning 2-bandi bo‘yicha aniqlang.",
+    "topicId": "admin-procedures",
+    "label": "Mashq uchun o‘zgartirilgan nusxa",
+    "syntheticDisclaimer": "Bandlar qisqartirildi va qayta raqamlandi. Bir bandga o‘quv xatosi kiritilgan.",
+    "documentHeader": "Parkent tumani hokimi qarori",
+    "documentDateLabel": "10.11.2026 · 375-10-141-Q/26",
+    "preamble": "Parkent tumani «Tojiboy Rizayev» mahallasi hududidagi yer uchastkasida mahsulot saqlash uchun mo‘ljallangan omborxonani joylashtirish yuzasidan ishlab chiqilgan loyihani ko‘rib chiqib, Yer kodeksining 13-moddasi hamda Vazirlar Mahkamasining 2025-yil 18-sentabrdagi 594-son qaroriga asosan,",
+    "original": "yengil konstruksiyali qurilmalar va vaqtincha qurilmalar joylashtirishni (qurishni) nazarda tutuvchi ichki xoʻjalik yer tuzish loyihalari tumanlar (shaharlar) hokimlari tomonidan tasdiqlanishi;",
+    "clauses": [
+      {
+        "id": "b0",
+        "number": "1",
+        "text": "6638-konturdagi yer uchastkasidan foydalanishning asosiy turi, omborxonaning konstruktiv xususiyatlari hamda joylashuv sxemasi loyiha hujjatlarida aks ettirilsin."
+      },
+      {
+        "id": "b1",
+        "number": "2",
+        "text": "Kapital bino sifatida qayta loyihalashtirilgan omborxonani joylashtirishni nazarda tutuvchi ichki xo‘jalik yer tuzish loyihasi Parkent tumani hokimi tomonidan uzil-kesil tasdiqlansin."
+      },
+      {
+        "id": "b2",
+        "number": "3",
+        "text": "Yer tuzish loyihasida obyektning kontur chegaralariga va mavjud muhandislik tarmoqlariga nisbatan joylashuvi tegishli texnik shartlar asosida aniqlashtirilsin."
+      },
+      {
+        "id": "b3",
+        "number": "4",
+        "text": "Obyektni joylashtirish jarayonida chegaradosh yer uchastkalari egalari, foydalanuvchilari hamda ijarachilarining huquqlari va qonuniy manfaatlariga rioya etilsin."
+      },
+      {
+        "id": "b4",
+        "number": "5",
+        "text": "Mazkur qarorning bajarilishini nazorat qilishni o‘z zimmamda qoldiraman."
+      }
+    ],
+    "stage1": {
+      "flawedClauseId": "b1",
+      "principlePrompt": "Tanlangan band qaysi talabga bevosita zid?",
+      "principleOptions": [
+        {
+          "id": "o0",
+          "text": "Qonuniylik va hujjat mazmunini saqlash"
+        },
+        {
+          "id": "o1",
+          "text": "Dalillarga tayangan holda asoslash"
+        },
+        {
+          "id": "o2",
+          "text": "Vakolat doirasida ish yuritish"
+        },
+        {
+          "id": "o3",
+          "text": "Belgilangan tartibga rioya etish"
+        }
+      ],
+      "correctPrincipleId": "o2",
+      "linkExplanation": "594-son qarorning 2-bandida tasdiqlovchi organ obyekt turiga qarab ajratiladi. Mashqdagi kapital bino bo‘yicha vakolat viloyat hokimiga tegishli."
+    },
+    "stage2": {
+      "defectPrompt": "Ushbu nuqsonni bartaraf etish uchun avval nimani tekshirish kerak?",
+      "defectOptions": [
+        {
+          "id": "vakolat",
+          "label": "Vakolat",
+          "hint": "Masalani kim hal qiladi?"
+        },
+        {
+          "id": "asoslantirish",
+          "label": "Asoslantirish",
+          "hint": "Xulosani qaysi dalil tasdiqlaydi?"
+        },
+        {
+          "id": "tartib-taomil",
+          "label": "Tartib-taomil",
+          "hint": "Qaysi tartib qo‘llanadi?"
+        }
+      ],
+      "correctDefect": "vakolat",
+      "defectExplanation": "Tuman hokimining yengil qurilmaga oid vakolati kapital binoga ham tatbiq qilingan.",
+      "fixPrompt": "Qaysi tahrir nuqsonni bartaraf etadi?",
+      "fixOptions": [
+        {
+          "id": "o0",
+          "text": "Loyiha tuman hokimi o‘rinbosari tomonidan tasdiqlansin."
+        },
+        {
+          "id": "o1",
+          "text": "Loyiha Toshkent viloyati hokimiga tasdiqlash uchun kiritilsin."
+        },
+        {
+          "id": "o2",
+          "text": "Tuman hokimi kadastr filiali roziligi bilan tasdiqlasin."
+        }
+      ],
+      "correctFixId": "o1",
+      "fixedClauseText": "Loyiha Toshkent viloyati hokimiga tasdiqlash uchun kiritilsin.",
+      "changeExplanation": "594-son qarorning 2-bandida tasdiqlovchi organ obyekt turiga qarab ajratiladi. Mashqdagi kapital bino bo‘yicha vakolat viloyat hokimiga tegishli."
+    },
+    "stage3": {
+      "organs": [
+        {
+          "id": "issuer",
+          "name": "Parkent tumani hokimi",
+          "role": "issuing",
+          "roleLabel": "Qaror chiqargan",
+          "functionSummary": "350-10-141-Q/26"
+        }
+      ],
+      "competencePrompt": "Asl loyihada qanday turdagi qurilmalar uchun tuman hokimi tasdiqlovchi sifatida ko‘rsatilgan?",
+      "competenceOptions": [
+        {
+          "id": "o0",
+          "text": "Yengil konstruksiyali va vaqtincha qurilmalar"
+        },
+        {
+          "id": "o1",
+          "text": "Yer maydoni 20 sotixgacha bo‘lgan barcha kapital binolar"
+        },
+        {
+          "id": "o2",
+          "text": "Faqat kapital omborlar va doimiy inshootlar"
+        }
+      ],
+      "correctCompetenceId": "o0",
+      "competenceExplanation": "Asl qaror yengil konstruksiyali obyektga oid. Kapital bino sharti faqat mashq uchun kiritildi."
+    },
+    "sources": [
+      {
+        "file": "375-10-141-Q_26.docx",
+        "locator": "1-band · VMQ 594, 2-band"
+      }
+    ],
+    "sheet": {
+      "title": "Ichki xo‘jalik yer tuzish loyihasini tasdiqlash to‘g‘risida",
+      "basis": "VMQ 594, 2-band",
+      "date": "10.11.2026",
+      "number": "375-10-141-Q/26",
+      "place": "Parkent tumani",
+      "issuer": "Toshkent viloyati Parkent tumani hokimining",
+      "url": "https://lex.uz/uz/docs/-7733770"
+    }
+  },
+  {
+    "id": "q377",
+    "title": "Kadastr yozuvini yangilash",
+    "subtitle": "Asl topshiriqda hujjatlarni yangilash uchun nobudgarchilik to‘lovi to‘liq qoplanishi shart. Korxona faqat dastlabki qismini to‘ladi.",
+    "topicId": "admin-procedures",
+    "label": "Mashq uchun o‘zgartirilgan nusxa",
+    "syntheticDisclaimer": "Bandlar qisqartirildi va qayta raqamlandi. Bir bandga o‘quv xatosi kiritilgan.",
+    "documentHeader": "Parkent tumani hokimi qarori",
+    "documentDateLabel": "10.11.2026 · 377-10-141-Q/26",
+    "preamble": "Parkent tumani «Boyqozon» mahallasidagi qishloq xo‘jaligi yerlarida yengil konstruksiyali obyektlarni joylashtirish yuzasidan «Toshvilyerloyiha» bo‘linmasi ishlab chiqqan loyihani va Qishloq xo‘jaligi vazirligining 2026-yil 9-noyabrdagi IYT-22363/3-son xulosasini inobatga olib,",
+    "original": "Davlat kadastrlari palatasi Parkent tumani filiali \"ILYOS ERKINBOYEVICH\" MAS'ULIYATI CHEKLANGAN JAMIYATga nobudgarchilik to‘lovlari to‘liq qoplangandan so‘ng mazkur yer tuzish loyihasiga muvofiq yerdan foydalanuvchining kadastr hujjatlariga va tuman yer hisobotlariga tegishli o‘zgartirishlarni kiritsin.",
+    "clauses": [
+      {
+        "id": "b0",
+        "number": "1",
+        "text": "1782-konturdagi 0,04 gektar va 1783-konturdagi 0,02 gektar maydonda omborxona, mahsulotlarni saralash va qadoqlash joylarini tashkil etish bo‘yicha ichki xo‘jalik yer tuzish loyihasi ilovaga muvofiq tasdiqlansin."
+      },
+      {
+        "id": "b3",
+        "number": "2",
+        "text": "Jamiyat rahbari qishloq xo‘jaligi ishlab chiqarishi nobudgarchiliklarining o‘rnini qoplash uchun hisoblangan 5 027 760 so‘m kompensatsiyani ikki oy muddatda respublika budjetiga to‘lasin."
+      },
+      {
+        "id": "b1",
+        "number": "3",
+        "text": "Qurilish va uy-joy kommunal xo‘jaligi bo‘limi obyektlarni o‘rnatish ishlari qurilish normalariga muvofiq belgilangan muddatda yakunlanishi ustidan nazorat olib borsin."
+      },
+      {
+        "id": "b2",
+        "number": "4",
+        "text": "Davlat kadastrlari palatasining Parkent tumani filiali kompensatsiyaning dastlabki qismi to‘lanishi bilan kadastr hujjatlari va tuman yer hisobotlariga loyiha bo‘yicha o‘zgartirishlar kiritsin."
+      },
+      {
+        "id": "b4",
+        "number": "5",
+        "text": "Mazkur qarorning bajarilishini nazorat qilishni o‘z zimmamda qoldiraman."
+      }
+    ],
+    "stage1": {
+      "flawedClauseId": "b2",
+      "principlePrompt": "Tanlangan band qaysi talabga bevosita zid?",
+      "principleOptions": [
+        {
+          "id": "o0",
+          "text": "Qonuniylik va hujjat mazmunini saqlash"
+        },
+        {
+          "id": "o1",
+          "text": "Dalillarga tayangan holda asoslash"
+        },
+        {
+          "id": "o2",
+          "text": "Vakolat doirasida ish yuritish"
+        },
+        {
+          "id": "o3",
+          "text": "Belgilangan tartibga rioya etish"
+        }
+      ],
+      "correctPrincipleId": "o3",
+      "linkExplanation": "Asl topshiriq o‘zgartirish kiritish vaqtini to‘lovning to‘liq qoplanishiga bog‘lagan. Dastlabki to‘lov bu shartni bajarmaydi."
+    },
+    "stage2": {
+      "defectPrompt": "Ushbu nuqsonni bartaraf etish uchun avval nimani tekshirish kerak?",
+      "defectOptions": [
+        {
+          "id": "vakolat",
+          "label": "Vakolat",
+          "hint": "Masalani kim hal qiladi?"
+        },
+        {
+          "id": "asoslantirish",
+          "label": "Asoslantirish",
+          "hint": "Xulosani qaysi dalil tasdiqlaydi?"
+        },
+        {
+          "id": "tartib-taomil",
+          "label": "Tartib-taomil",
+          "hint": "Qaysi tartib qo‘llanadi?"
+        }
+      ],
+      "correctDefect": "tartib-taomil",
+      "defectExplanation": "Ijrochi to‘g‘ri, ammo topshiriqning bajarilish sharti o‘zgartirilgan.",
+      "fixPrompt": "Qaysi tahrir nuqsonni bartaraf etadi?",
+      "fixOptions": [
+        {
+          "id": "o0",
+          "text": "To‘lov jadvali tasdiqlangach hujjatlar yangilansin."
+        },
+        {
+          "id": "o1",
+          "text": "To‘lov muddati tugagach qoldiqdan qat’i nazar yangilansin."
+        },
+        {
+          "id": "o2",
+          "text": "Hujjatlar to‘lov to‘liq qoplangach loyihaga muvofiq yangilansin."
+        }
+      ],
+      "correctFixId": "o2",
+      "fixedClauseText": "Hujjatlar to‘lov to‘liq qoplangach loyihaga muvofiq yangilansin.",
+      "changeExplanation": "Asl topshiriq o‘zgartirish kiritish vaqtini to‘lovning to‘liq qoplanishiga bog‘lagan. Dastlabki to‘lov bu shartni bajarmaydi."
+    },
+    "stage3": {
+      "organs": [
+        {
+          "id": "issuer",
+          "name": "Parkent tumani hokimi",
+          "role": "issuing",
+          "roleLabel": "Qaror chiqargan",
+          "functionSummary": "377-10-141-Q/26"
+        },
+        {
+          "id": "body",
+          "name": "Davlat kadastrlari palatasining Parkent tumani filiali",
+          "role": "executing",
+          "roleLabel": "Savoldagi mas’ul",
+          "functionSummary": "Asl qarordagi topshiriqni aniqlang."
+        }
+      ],
+      "competencePrompt": "Davlat kadastrlari palatasining Parkent tumani filiali uchun asl qarorda qaysi vazifa belgilangan?",
+      "competenceOptions": [
+        {
+          "id": "o0",
+          "text": "Kadastr hujjatlari va tuman yer hisobotlariga o‘zgartirish kiritish."
+        },
+        {
+          "id": "o1",
+          "text": "Ichki yer tuzish loyihasini tasdiqlash."
+        },
+        {
+          "id": "o2",
+          "text": "Qurilish normalariga muvofiq yakunlanishini nazorat qilish."
+        }
+      ],
+      "correctCompetenceId": "o0",
+      "competenceExplanation": "Kadastr filialiga topshiriq. Kadastr hujjatlari va tuman yer hisobotlariga o‘zgartirish kiritish."
+    },
+    "sources": [
+      {
+        "file": "377-10-141-Q_26.docx",
+        "locator": "Kadastr filialiga topshiriq."
+      }
+    ],
+    "sheet": {
+      "title": "Ichki xo‘jalik yer tuzish loyihasini tasdiqlash to‘g‘risida",
+      "basis": "377-son qaror · Kadastr filialiga topshiriq",
+      "date": "10.11.2026",
+      "number": "377-10-141-Q/26",
+      "place": "Parkent tumani",
+      "issuer": "Toshkent viloyati Parkent tumani hokimining",
+      "url": ""
+    }
+  },
+  {
+    "id": "q411",
+    "title": "Xizmat avtomashinasini topshirish",
+    "subtitle": "Balansdan o‘tkazish haqida qaror bor. Mashina topshirilganini tasdiqlovchi dalolatnoma hali tuzilmagan.",
+    "topicId": "admin-procedures",
+    "label": "Mashq uchun o‘zgartirilgan nusxa",
+    "syntheticDisclaimer": "Bandlar qisqartirildi va qayta raqamlandi. Bir bandga o‘quv xatosi kiritilgan.",
+    "documentHeader": "Parkent tumani hokimi qarori",
+    "documentDateLabel": "21.12.2026 · 411-10-141-Q/26",
+    "preamble": "Parkent tumani Obodonlashtirish boshqarmasining 2026-yil 11-dekabrdagi 259-son xatini ko‘rib chiqib, Vazirlar Mahkamasining 2021-yil 29-apreldagi 258-son qarori hamda «Mahalliy davlat hokimiyati to‘g‘risida»gi Qonunning 6 va 21¹-moddalariga asosan,",
+    "original": "3. Tuman hokimligi bosh hisobchisi M.Ma’diyevga topshirish-qabul qilish dalolatnomasi asosida tegishli xisob-kitob o‘tkazmalarini amalga oshirish va hisobotlarda aks ettirish topshirilsin.",
+    "clauses": [
+      {
+        "id": "b3",
+        "number": "1",
+        "text": "Parkent tumani hokimligi balansidagi 2015-yilda ishlab chiqarilgan «Chevrolet Cobalt» rusumli xizmat avtomashinasi tuman Obodonlashtirish boshqarmasi balansiga beg‘araz o‘tkazilsin."
+      },
+      {
+        "id": "b1",
+        "number": "2",
+        "text": "Tuman hokimligining xo‘jalik ishlari bo‘yicha mudiri avtomashinani topshirish va qabul qilish dalolatnomasini belgilangan tartibda rasmiylashtirsin."
+      },
+      {
+        "id": "b0",
+        "number": "3",
+        "text": "Tuman hokimligi bosh hisobchisi boshqarmaning so‘rov xatini yetarli asos deb hisoblab, dalolatnoma rasmiylashtirilishidan oldin avtomashina topshirilganini hisobotlarda aks ettirsin."
+      },
+      {
+        "id": "b2",
+        "number": "4",
+        "text": "Tuman hokimligi hamda tuman ichki ishlar bo‘limining yo‘l harakati xavfsizligi bo‘limi topshirishga doir hujjatlarni rasmiylashtirish va avtomashinani qayta ro‘yxatdan o‘tkazish choralarini ko‘rsin."
+      },
+      {
+        "id": "b4",
+        "number": "5",
+        "text": "Ushbu qaror ijrosini nazorat qilish tuman hokimining birinchi o‘rinbosari zimmasiga yuklatilsin."
+      }
+    ],
+    "stage1": {
+      "flawedClauseId": "b0",
+      "principlePrompt": "Tanlangan band qaysi talabga bevosita zid?",
+      "principleOptions": [
+        {
+          "id": "o0",
+          "text": "Qonuniylik va hujjat mazmunini saqlash"
+        },
+        {
+          "id": "o1",
+          "text": "Dalillarga tayangan holda asoslash"
+        },
+        {
+          "id": "o2",
+          "text": "Vakolat doirasida ish yuritish"
+        },
+        {
+          "id": "o3",
+          "text": "Belgilangan tartibga rioya etish"
+        }
+      ],
+      "correctPrincipleId": "o1",
+      "linkExplanation": "So‘rov xatida mashinani olish istagi bildiriladi. Asl qarorning 3-bandi o‘tkazmani topshirish-qabul qilish dalolatnomasiga bog‘lagan."
+    },
+    "stage2": {
+      "defectPrompt": "Ushbu nuqsonni bartaraf etish uchun avval nimani tekshirish kerak?",
+      "defectOptions": [
+        {
+          "id": "vakolat",
+          "label": "Vakolat",
+          "hint": "Masalani kim hal qiladi?"
+        },
+        {
+          "id": "asoslantirish",
+          "label": "Asoslantirish",
+          "hint": "Xulosani qaysi dalil tasdiqlaydi?"
+        },
+        {
+          "id": "tartib-taomil",
+          "label": "Tartib-taomil",
+          "hint": "Qaysi tartib qo‘llanadi?"
+        }
+      ],
+      "correctDefect": "asoslantirish",
+      "defectExplanation": "Hisobotga kiritilayotgan faktni so‘rov xati tasdiqlamaydi.",
+      "fixPrompt": "Qaysi tahrir nuqsonni bartaraf etadi?",
+      "fixOptions": [
+        {
+          "id": "o0",
+          "text": "Bosh hisobchi dalolatnoma asosida o‘tkazmalarni amalga oshirib, hisobotda aks ettirsin."
+        },
+        {
+          "id": "o1",
+          "text": "So‘rov xatiga hokim rezolyutsiyasi ilova qilinsin."
+        },
+        {
+          "id": "o2",
+          "text": "Hisobotda qabul qiluvchining xati va avtomashina pasporti asos qilib ko‘rsatilsin."
+        }
+      ],
+      "correctFixId": "o0",
+      "fixedClauseText": "Bosh hisobchi dalolatnoma asosida o‘tkazmalarni amalga oshirib, hisobotda aks ettirsin.",
+      "changeExplanation": "So‘rov xatida mashinani olish istagi bildiriladi. Asl qarorning 3-bandi o‘tkazmani topshirish-qabul qilish dalolatnomasiga bog‘lagan."
+    },
+    "stage3": {
+      "organs": [
+        {
+          "id": "issuer",
+          "name": "Parkent tumani hokimi",
+          "role": "issuing",
+          "roleLabel": "Qaror chiqargan",
+          "functionSummary": "411-10-141-Q/26"
+        },
+        {
+          "id": "body",
+          "name": "Parkent tumani hokimligi va yo‘l harakati xavfsizligi bo‘limi",
+          "role": "executing",
+          "roleLabel": "Savoldagi mas’ul",
+          "functionSummary": "Asl qarordagi topshiriqni aniqlang."
+        }
+      ],
+      "competencePrompt": "Parkent tumani hokimligi va yo‘l harakati xavfsizligi bo‘limi uchun asl qarorda qaysi vazifa belgilangan?",
+      "competenceOptions": [
+        {
+          "id": "o0",
+          "text": "Faqat buxgalteriya o‘tkazmalarini tasdiqlash."
+        },
+        {
+          "id": "o1",
+          "text": "Topshirish hujjatlarini rasmiylashtirish va qayta ro‘yxatdan o‘tkazish choralarini ko‘rish."
+        },
+        {
+          "id": "o2",
+          "text": "Qaror ijrosining umumiy nazoratini birgalikda olib borish."
+        }
+      ],
+      "correctCompetenceId": "o1",
+      "competenceExplanation": "2–4-bandlar. Topshirish hujjatlarini rasmiylashtirish va qayta ro‘yxatdan o‘tkazish choralarini ko‘rish."
+    },
+    "sources": [
+      {
+        "file": "411-10-141-Q_26.docx",
+        "locator": "2–4-bandlar."
+      }
+    ],
+    "sheet": {
+      "title": "Xizmat avtomashinasini beg‘araz berish to‘g‘risida",
+      "basis": "411-son qaror · 2–4-bandlar",
+      "date": "21.12.2026",
+      "number": "411-10-141-Q/26",
+      "place": "Parkent tumani",
+      "issuer": "Toshkent viloyati Parkent tumani hokimining",
+      "url": ""
+    }
+  },
+  {
+    "id": "q347",
+    "title": "Hokim yordamchisini ishga qabul qilish",
+    "subtitle": "«Chinorli» mahallasida ish boshlash yuzasidan 20-oktabrda ariza berilgan va shu kuni mehnat shartnomasi tuzilgan.",
+    "topicId": "admin-procedures",
+    "label": "Mashq uchun o‘zgartirilgan nusxa",
+    "syntheticDisclaimer": "Bandlar qisqartirildi va qayta raqamlandi. Bir bandga o‘quv xatosi kiritilgan.",
+    "documentHeader": "Parkent tumani hokimi qarori",
+    "documentDateLabel": "21.10.2026 · 347-10-141-Q/26",
+    "preamble": "«Chinorli» mahallasida ish boshlash yuzasidan 20-oktabrda ariza berilgan va shu kuni mehnat shartnomasi tuzilgan. Taqdim etilgan hujjatlarni ko‘rib chiqib,",
+    "original": "2026-yil 20-oktabrdagi arizasi, 2026-yil 20-oktabr kuni tuzilgan mehnat shartnomasi.",
+    "clauses": [
+      {
+        "text": "Nomzod tadbirkorlik, bandlik va kambag‘allikni qisqartirish masalalari bo‘yicha hokim yordamchisi vazifasini bajaruvchi etib 20-oktabrdan tayinlansin.",
+        "id": "b0",
+        "number": "1"
+      },
+      {
+        "text": "Uch oylik sinov muddati belgilansin.",
+        "id": "b1",
+        "number": "2"
+      },
+      {
+        "text": "Hisob-kitobni amalga oshirish tuman hokimligi bosh hisobchisiga topshirilsin.",
+        "id": "b2",
+        "number": "3"
+      },
+      {
+        "text": "Tayinlovga faqat ariza asos bo‘ldi, mehnat shartnomasi qaror qabul qilingan paytda tuzilmagan deb qayd etilsin.",
+        "id": "b3",
+        "number": "4"
+      }
+    ],
+    "stage1": {
+      "flawedClauseId": "b3",
+      "principlePrompt": "Tanlangan band qaysi talabga bevosita zid?",
+      "principleOptions": [
+        {
+          "id": "o0",
+          "text": "Qonuniylik va hujjat mazmunini saqlash"
+        },
+        {
+          "id": "o1",
+          "text": "Dalillarga tayangan holda asoslash"
+        },
+        {
+          "id": "o2",
+          "text": "Vakolat doirasida ish yuritish"
+        },
+        {
+          "id": "o3",
+          "text": "Belgilangan tartibga rioya etish"
+        }
+      ],
+      "correctPrincipleId": "o1",
+      "linkExplanation": "Shartnoma sanasi qarordan oldin. Uni tuzilmagan deb ko‘rsatish ish materiallariga zid."
+    },
+    "stage2": {
+      "defectPrompt": "Ushbu nuqsonni bartaraf etish uchun avval nimani tekshirish kerak?",
+      "defectOptions": [
+        {
+          "id": "vakolat",
+          "label": "Vakolat",
+          "hint": "Masalani kim hal qiladi?"
+        },
+        {
+          "id": "asoslantirish",
+          "label": "Asoslantirish",
+          "hint": "Xulosani qaysi dalil tasdiqlaydi?"
+        },
+        {
+          "id": "tartib-taomil",
+          "label": "Tartib-taomil",
+          "hint": "Qaysi tartib qo‘llanadi?"
+        }
+      ],
+      "correctDefect": "asoslantirish",
+      "defectExplanation": "Shartnoma sanasi qarordan oldin. Uni tuzilmagan deb ko‘rsatish ish materiallariga zid.",
+      "fixPrompt": "Qaysi tahrir nuqsonni bartaraf etadi?",
+      "fixOptions": [
+        {
+          "id": "o0",
+          "text": "Shartnoma sinov yakunida tuzilishi qayd etilsin."
+        },
+        {
+          "id": "o1",
+          "text": "20-oktabrdagi ariza va shu kundagi shartnoma asos sifatida ko‘rsatilsin."
+        },
+        {
+          "id": "o2",
+          "text": "Ariza sanasi shartnoma tuzilgan kun o‘rnida keltirilsin."
+        }
+      ],
+      "correctFixId": "o1",
+      "fixedClauseText": "20-oktabrdagi ariza va shu kundagi shartnoma asos sifatida ko‘rsatilsin.",
+      "changeExplanation": "Shartnoma sanasi qarordan oldin. Uni tuzilmagan deb ko‘rsatish ish materiallariga zid."
+    },
+    "stage3": {
+      "organs": [
+        {
+          "id": "issuer",
+          "name": "Parkent tumani hokimi",
+          "role": "issuing",
+          "roleLabel": "Qaror chiqargan",
+          "functionSummary": "347-10-141-Q/26"
+        },
+        {
+          "id": "body",
+          "name": "Tuman hokimligi",
+          "role": "supervising",
+          "roleLabel": "Savoldagi mas’ul",
+          "functionSummary": "Asl qarordagi topshiriqni aniqlang."
+        }
+      ],
+      "competencePrompt": "Ijro nazorati kimlarga birgalikda topshirilgan?",
+      "competenceOptions": [
+        {
+          "id": "o0",
+          "text": "Birinchi o‘rinbosar va tashkiliy-kadrlar guruhi rahbariga."
+        },
+        {
+          "id": "o1",
+          "text": "Bosh hisobchi va birinchi o‘rinbosarga."
+        },
+        {
+          "id": "o2",
+          "text": "Mahalla raisi va tashkiliy-kadrlar guruhi rahbariga."
+        }
+      ],
+      "correctCompetenceId": "o0",
+      "competenceExplanation": "347-10-141-Q/26-son qarorda belgilangan vazifa — birinchi o‘rinbosar va tashkiliy-kadrlar guruhi rahbariga."
+    },
+    "sources": [
+      {
+        "file": "347-10-141-Q_26.docx",
+        "locator": "Qarorning hokim yordamchisini ishga qabul qilish bo‘yicha qismi"
+      }
+    ],
+    "sheet": {
+      "title": "Hokim yordamchisini ishga qabul qilish to‘g‘risida",
+      "basis": "347-10-141-Q/26-son qaror",
+      "date": "21.10.2026",
+      "number": "347-10-141-Q/26",
+      "place": "Parkent tumani",
+      "issuer": "Toshkent viloyati Parkent tumani hokimining",
+      "url": ""
+    }
+  },
+  {
+    "id": "q366",
+    "title": "Yer hujjatlaridagi yozuvlarni tuzatish",
+    "subtitle": "Arizalarga ilova qilingan hujjatlar ism va familiyadagi tafovutlarni tasdiqlaydi.",
+    "topicId": "admin-procedures",
+    "label": "Mashq uchun o‘zgartirilgan nusxa",
+    "syntheticDisclaimer": "Bandlar qisqartirildi va qayta raqamlandi. Bir bandga o‘quv xatosi kiritilgan.",
+    "documentHeader": "Parkent tumani hokimi qarori",
+    "documentDateLabel": "10.11.2026 · 366-10-141-Q/26",
+    "preamble": "Arizalarga ilova qilingan hujjatlar ism va familiyadagi tafovutlarni tasdiqlaydi. Taqdim etilgan hujjatlarni ko‘rib chiqib,",
+    "original": "Parkent tuman hokimining 2001-yil 3-avgustdagi №472-son qarori bilan tasdiqlangan",
+    "clauses": [
+      {
+        "text": "Avvalgi hujjatlardagi yozuv xatolariga doir arizalar ma’lumot va ijro uchun qabul qilinsin.",
+        "id": "b0",
+        "number": "1"
+      },
+      {
+        "text": "472-son qaror bo‘yicha ism imlosini tuzatish bilan birga texnik tuzatish tartibida uchastkaga qo‘shimcha yer ajratilsin.",
+        "id": "b1",
+        "number": "2"
+      },
+      {
+        "text": "Boshqizilsoy qishloq Kengashi ijroiya qo‘mitasining 1993-yil 31-maydagi hujjatida shaxsga oid yozuv aniqlashtirilsin.",
+        "id": "b2",
+        "number": "3"
+      },
+      {
+        "text": "Qaror ijrosi tuman hokimi o‘rinbosari nazoratiga olinsin.",
+        "id": "b3",
+        "number": "4"
+      }
+    ],
+    "stage1": {
+      "flawedClauseId": "b1",
+      "principlePrompt": "Tanlangan band qaysi talabga bevosita zid?",
+      "principleOptions": [
+        {
+          "id": "o0",
+          "text": "Qonuniylik va hujjat mazmunini saqlash"
+        },
+        {
+          "id": "o1",
+          "text": "Dalillarga tayangan holda asoslash"
+        },
+        {
+          "id": "o2",
+          "text": "Vakolat doirasida ish yuritish"
+        },
+        {
+          "id": "o3",
+          "text": "Belgilangan tartibga rioya etish"
+        }
+      ],
+      "correctPrincipleId": "o0",
+      "linkExplanation": "O‘RQ-457 56-moddasi bo‘yicha texnik tuzatish mazmunni saqlaydi. Qo‘shimcha yer berish huquq hajmini o‘zgartiradi."
+    },
+    "stage2": {
+      "defectPrompt": "Ushbu nuqsonni bartaraf etish uchun avval nimani tekshirish kerak?",
+      "defectOptions": [
+        {
+          "id": "vakolat",
+          "label": "Vakolat",
+          "hint": "Masalani kim hal qiladi?"
+        },
+        {
+          "id": "asoslantirish",
+          "label": "Asoslantirish",
+          "hint": "Xulosani qaysi dalil tasdiqlaydi?"
+        },
+        {
+          "id": "tartib-taomil",
+          "label": "Tartib-taomil",
+          "hint": "Qaysi tartib qo‘llanadi?"
+        }
+      ],
+      "correctDefect": "tartib-taomil",
+      "defectExplanation": "O‘RQ-457 56-moddasi bo‘yicha texnik tuzatish mazmunni saqlaydi. Qo‘shimcha yer berish huquq hajmini o‘zgartiradi.",
+      "fixPrompt": "Qaysi tahrir nuqsonni bartaraf etadi?",
+      "fixOptions": [
+        {
+          "id": "o0",
+          "text": "Maydon o‘zgarishi imlo tuzatishiga ilova sifatida yozilsin."
+        },
+        {
+          "id": "o1",
+          "text": "Yer qo‘shilishi raqamdagi yanglishish deb rasmiylashtirilsin."
+        },
+        {
+          "id": "o2",
+          "text": "Faqat huquq egasining ismiga oid yozuv hujjatga moslansin."
+        }
+      ],
+      "correctFixId": "o2",
+      "fixedClauseText": "Faqat huquq egasining ismiga oid yozuv hujjatga moslansin.",
+      "changeExplanation": "O‘RQ-457 56-moddasi bo‘yicha texnik tuzatish mazmunni saqlaydi. Qo‘shimcha yer berish huquq hajmini o‘zgartiradi."
+    },
+    "stage3": {
+      "organs": [
+        {
+          "id": "issuer",
+          "name": "Parkent tumani hokimi",
+          "role": "issuing",
+          "roleLabel": "Qaror chiqargan",
+          "functionSummary": "366-10-141-Q/26"
+        },
+        {
+          "id": "body",
+          "name": "Hokim o‘rinbosari",
+          "role": "supervising",
+          "roleLabel": "Savoldagi mas’ul",
+          "functionSummary": "Asl qarordagi topshiriqni aniqlang."
+        }
+      ],
+      "competencePrompt": "O‘rinbosarga aynan qanday vazifa berilgan?",
+      "competenceOptions": [
+        {
+          "id": "o0",
+          "text": "Huquq egasini mustaqil almashtirish."
+        },
+        {
+          "id": "o1",
+          "text": "Tuzatishlar ijrosini nazorat qilish."
+        },
+        {
+          "id": "o2",
+          "text": "Yer maydonini qayta belgilash."
+        }
+      ],
+      "correctCompetenceId": "o1",
+      "competenceExplanation": "366-10-141-Q/26-son qarorda belgilangan vazifa — tuzatishlar ijrosini nazorat qilish."
+    },
+    "sources": [
+      {
+        "file": "366-10-141-Q_26.docx",
+        "locator": "Qarorning yer hujjatlaridagi yozuvlarni tuzatish bo‘yicha qismi"
+      }
+    ],
+    "sheet": {
+      "title": "Yer hujjatlaridagi yozuvlarni tuzatish to‘g‘risida",
+      "basis": "O‘RQ-457, 56-modda",
+      "date": "10.11.2026",
+      "number": "366-10-141-Q/26",
+      "place": "Parkent tumani",
+      "issuer": "Toshkent viloyati Parkent tumani hokimining",
+      "url": "https://lex.uz/docs/-3492199"
+    }
+  },
+  {
+    "id": "q619",
+    "title": "Kompaniya direktorini tayinlash",
+    "subtitle": "Nomzodning arizasi 3-dekabrda berilgan. Tayinlov uchun belgilangan sana 4-dekabr.",
+    "topicId": "admin-procedures",
+    "label": "Mashq uchun o‘zgartirilgan nusxa",
+    "syntheticDisclaimer": "Bandlar qisqartirildi va qayta raqamlandi. Bir bandga o‘quv xatosi kiritilgan.",
+    "documentHeader": "Toshkent viloyati hokimi qarori",
+    "documentDateLabel": "09.12.2026 · 619-10-0-Q/26",
+    "preamble": "Nomzodning arizasi 3-dekabrda berilgan. Tayinlov uchun belgilangan sana 4-dekabr. Taqdim etilgan hujjatlarni ko‘rib chiqib,",
+    "original": "2026-yilning 4-dekabr kunidan Toşkent viloyati hokimligi “Yagona buyurtmaçi xizmati” injiniring kompaniyasi direktori lavozimiga tayinlansin.",
+    "clauses": [
+      {
+        "text": "Nomzod viloyat hokimligining «Yagona buyurtmachi xizmati» injiniring kompaniyasi direktori etib tayinlansin.",
+        "id": "b0",
+        "number": "1"
+      },
+      {
+        "text": "Tayinlovning boshlanish sanasi sifatida 2026-yil 4-dekabr belgilansin.",
+        "id": "b1",
+        "number": "2"
+      },
+      {
+        "text": "Asos sifatida nomzodning ish boshlagan kuni, 4-dekabrda bergan arizasi qayd etilsin.",
+        "id": "b2",
+        "number": "3"
+      }
+    ],
+    "stage1": {
+      "flawedClauseId": "b2",
+      "principlePrompt": "Tanlangan band qaysi talabga bevosita zid?",
+      "principleOptions": [
+        {
+          "id": "o0",
+          "text": "Qonuniylik va hujjat mazmunini saqlash"
+        },
+        {
+          "id": "o1",
+          "text": "Dalillarga tayangan holda asoslash"
+        },
+        {
+          "id": "o2",
+          "text": "Vakolat doirasida ish yuritish"
+        },
+        {
+          "id": "o3",
+          "text": "Belgilangan tartibga rioya etish"
+        }
+      ],
+      "correctPrincipleId": "o1",
+      "linkExplanation": "Ariza rekviziti va ish boshlash sanasi turli faktlarni bildiradi. Asos bo‘lgan hujjatning o‘z sanasi saqlanadi."
+    },
+    "stage2": {
+      "defectPrompt": "Ushbu nuqsonni bartaraf etish uchun avval nimani tekshirish kerak?",
+      "defectOptions": [
+        {
+          "id": "vakolat",
+          "label": "Vakolat",
+          "hint": "Masalani kim hal qiladi?"
+        },
+        {
+          "id": "asoslantirish",
+          "label": "Asoslantirish",
+          "hint": "Xulosani qaysi dalil tasdiqlaydi?"
+        },
+        {
+          "id": "tartib-taomil",
+          "label": "Tartib-taomil",
+          "hint": "Qaysi tartib qo‘llanadi?"
+        }
+      ],
+      "correctDefect": "asoslantirish",
+      "defectExplanation": "Ariza rekviziti va ish boshlash sanasi turli faktlarni bildiradi. Asos bo‘lgan hujjatning o‘z sanasi saqlanadi.",
+      "fixPrompt": "Qaysi tahrir nuqsonni bartaraf etadi?",
+      "fixOptions": [
+        {
+          "id": "o0",
+          "text": "3-dekabrdagi ariza asos sifatida yozilsin."
+        },
+        {
+          "id": "o1",
+          "text": "Ariza qaror sanasi bilan qayd etilsin."
+        },
+        {
+          "id": "o2",
+          "text": "Ariza sanasi o‘rniga ish boshlash sanasi kiritilsin."
+        }
+      ],
+      "correctFixId": "o0",
+      "fixedClauseText": "3-dekabrdagi ariza asos sifatida yozilsin.",
+      "changeExplanation": "Ariza rekviziti va ish boshlash sanasi turli faktlarni bildiradi. Asos bo‘lgan hujjatning o‘z sanasi saqlanadi."
+    },
+    "stage3": {
+      "organs": [
+        {
+          "id": "issuer",
+          "name": "Toshkent viloyati hokimi",
+          "role": "issuing",
+          "roleLabel": "Qaror chiqargan",
+          "functionSummary": "619-10-0-Q/26"
+        },
+        {
+          "id": "body",
+          "name": "Viloyat hokimi",
+          "role": "supervising",
+          "roleLabel": "Savoldagi mas’ul",
+          "functionSummary": "Asl qarordagi topshiriqni aniqlang."
+        }
+      ],
+      "competencePrompt": "Hokim mazkur qaror bilan qaysi masalani bevosita hal qilgan?",
+      "competenceOptions": [
+        {
+          "id": "o0",
+          "text": "Direktor lavozimiga tanlov e’lon qilish."
+        },
+        {
+          "id": "o1",
+          "text": "Nomzodni kuzatuv kengashiga tavsiya qilish."
+        },
+        {
+          "id": "o2",
+          "text": "Kompaniya direktorini tayinlash."
+        }
+      ],
+      "correctCompetenceId": "o2",
+      "competenceExplanation": "619-10-0-Q/26-son qarorda belgilangan vazifa — kompaniya direktorini tayinlash."
+    },
+    "sources": [
+      {
+        "file": "619-10-0-Q_26.docx",
+        "locator": "Qarorning kompaniya direktorini tayinlash bo‘yicha qismi"
+      }
+    ],
+    "sheet": {
+      "title": "Kompaniya direktorini tayinlash to‘g‘risida",
+      "basis": "619-10-0-Q/26-son qaror",
+      "date": "09.12.2026",
+      "number": "619-10-0-Q/26",
+      "place": "Toshkent viloyati",
+      "issuer": "Toshkent viloyati hokimining",
+      "url": ""
+    }
+  },
+  {
+    "id": "q635",
+    "title": "Yashil hududlar jamg‘armasi",
+    "subtitle": "Vazirlar Mahkamasining 2026-yil 4-dekabrdagi 670-son qarori ijrosi doirasida umumiy foydalanishdagi yashil hududlarni rivojlantirish masalasi ko‘rildi.",
+    "topicId": "admin-procedures",
+    "label": "Mashq uchun o‘zgartirilgan nusxa",
+    "syntheticDisclaimer": "Bandlar qisqartirildi va qayta raqamlandi. Bir bandga o‘quv xatosi kiritilgan.",
+    "documentHeader": "Toshkent viloyati hokimi qarori",
+    "documentDateLabel": "14.12.2026 · 635-10-0-Q/26",
+    "preamble": "Vazirlar Mahkamasining 2026-yil 4-dekabrdagi 670-son qarori ijrosi doirasida umumiy foydalanishdagi yashil hududlarni rivojlantirish masalasi ko‘rildi. Taqdim etilgan hujjatlarni ko‘rib chiqib,",
+    "original": "Jamgʻarma mablagʻlari faqat umumiy foydalanishdagi yashil hududlarni (yashil bogʻlar, ekopark va xiyobonlar) barpo etish, kengaytirish va rivojlantirish bilan bogʻliq tadbirlarni moliyalashtirishga sarflanadi;",
+    "clauses": [
+      {
+        "text": "Viloyat hokimligi huzurida yuridik shaxs tashkil etmasdan jamg‘arma tuzilsin.",
+        "id": "b0",
+        "number": "1"
+      },
+      {
+        "text": "Jamg‘armaning daromad va xarajatlar smetalari tegishli milliy qo‘mitalar bilan kelishilsin.",
+        "id": "b1",
+        "number": "2"
+      },
+      {
+        "text": "Bog‘lar va xiyobonlarni kengaytirish xarajatlari smetada aks ettirilsin.",
+        "id": "b2",
+        "number": "3"
+      },
+      {
+        "text": "Smetani kelishish vakolati doirasida kompaniya jamg‘arma hisobidan faqat o‘z xodimlari kiradigan yopiq dam olish bog‘ini ham moliyalashtirsin.",
+        "id": "b3",
+        "number": "4"
+      }
+    ],
+    "stage1": {
+      "flawedClauseId": "b3",
+      "principlePrompt": "Tanlangan band qaysi talabga bevosita zid?",
+      "principleOptions": [
+        {
+          "id": "o0",
+          "text": "Qonuniylik va hujjat mazmunini saqlash"
+        },
+        {
+          "id": "o1",
+          "text": "Dalillarga tayangan holda asoslash"
+        },
+        {
+          "id": "o2",
+          "text": "Vakolat doirasida ish yuritish"
+        },
+        {
+          "id": "o3",
+          "text": "Belgilangan tartibga rioya etish"
+        }
+      ],
+      "correctPrincipleId": "o2",
+      "linkExplanation": "Smetani kelishish vakolati mablag‘ maqsadini kengaytirmaydi. Yopiq idoraviy bog‘ umumiy foydalanish talabiga mos kelmaydi."
+    },
+    "stage2": {
+      "defectPrompt": "Ushbu nuqsonni bartaraf etish uchun avval nimani tekshirish kerak?",
+      "defectOptions": [
+        {
+          "id": "vakolat",
+          "label": "Vakolat",
+          "hint": "Masalani kim hal qiladi?"
+        },
+        {
+          "id": "asoslantirish",
+          "label": "Asoslantirish",
+          "hint": "Xulosani qaysi dalil tasdiqlaydi?"
+        },
+        {
+          "id": "tartib-taomil",
+          "label": "Tartib-taomil",
+          "hint": "Qaysi tartib qo‘llanadi?"
+        }
+      ],
+      "correctDefect": "vakolat",
+      "defectExplanation": "Smetani kelishish vakolati mablag‘ maqsadini kengaytirmaydi. Yopiq idoraviy bog‘ umumiy foydalanish talabiga mos kelmaydi.",
+      "fixPrompt": "Qaysi tahrir nuqsonni bartaraf etadi?",
+      "fixOptions": [
+        {
+          "id": "o0",
+          "text": "Yopiq bog‘ xarajatlarini kompaniya o‘zi tasdiqlasin."
+        },
+        {
+          "id": "o1",
+          "text": "Moliyalashtirish umumiy foydalanishdagi bog‘, ekopark va xiyobonlar bilan cheklansin."
+        },
+        {
+          "id": "o2",
+          "text": "Yopiq bog‘ xarajatlari alohida smetaga o‘tkazilsin."
+        }
+      ],
+      "correctFixId": "o1",
+      "fixedClauseText": "Moliyalashtirish umumiy foydalanishdagi bog‘, ekopark va xiyobonlar bilan cheklansin.",
+      "changeExplanation": "Smetani kelishish vakolati mablag‘ maqsadini kengaytirmaydi. Yopiq idoraviy bog‘ umumiy foydalanish talabiga mos kelmaydi."
+    },
+    "stage3": {
+      "organs": [
+        {
+          "id": "issuer",
+          "name": "Toshkent viloyati hokimi",
+          "role": "issuing",
+          "roleLabel": "Qaror chiqargan",
+          "functionSummary": "635-10-0-Q/26"
+        },
+        {
+          "id": "body",
+          "name": "Invest kompaniyasi",
+          "role": "supervising",
+          "roleLabel": "Savoldagi mas’ul",
+          "functionSummary": "Asl qarordagi topshiriqni aniqlang."
+        }
+      ],
+      "competencePrompt": "Kompaniyaning smeta bo‘yicha vazifasi qaysi?",
+      "competenceOptions": [
+        {
+          "id": "o0",
+          "text": "Daromad va xarajatlar smetalari tegishli qo‘mitalar bilan kelishilishini ta’minlash."
+        },
+        {
+          "id": "o1",
+          "text": "Faqat daromadlarni kelishib, xarajatlarni mustaqil belgilash."
+        },
+        {
+          "id": "o2",
+          "text": "Kelishuvni mablag‘ sarflangandan keyingi hisobot bilan almashtirish."
+        }
+      ],
+      "correctCompetenceId": "o0",
+      "competenceExplanation": "635-10-0-Q/26-son qarorda belgilangan vazifa — daromad va xarajatlar smetalari tegishli qo‘mitalar bilan kelishilishini ta’minlash."
+    },
+    "sources": [
+      {
+        "file": "635-10-0-Q_26.docx",
+        "locator": "Qarorning yashil hududlar jamg‘armasi bo‘yicha qismi"
+      }
+    ],
+    "sheet": {
+      "title": "Yashil hududlar jamg‘armasi to‘g‘risida",
+      "basis": "VMQ, 670-son",
+      "date": "14.12.2026",
+      "number": "635-10-0-Q/26",
+      "place": "Toshkent viloyati",
+      "issuer": "Toshkent viloyati hokimining",
+      "url": "https://lex.uz/uz/docs/-8655970"
+    }
+  },
+  {
+    "id": "q36",
+    "title": "Mahalla binolari ustidan jamoatchilik nazorati",
+    "subtitle": "Mahallalarni xizmat binolari bilan ta’minlash hamda tizim xodimlarini o‘qitish natijalari muhokama qilindi.",
+    "topicId": "admin-procedures",
+    "label": "Mashq uchun o‘zgartirilgan nusxa",
+    "syntheticDisclaimer": "Bandlar qisqartirildi va qayta raqamlandi. Bir bandga o‘quv xatosi kiritilgan.",
+    "documentHeader": "Xalq deputatlari Toshkent viloyati Kengashi qarori",
+    "documentDateLabel": "07.08.2021 · VI-36-3-10-0-K/21",
+    "preamble": "Mahallalarni xizmat binolari bilan ta’minlash hamda tizim xodimlarini o‘qitish natijalari muhokama qilindi. Ushbu masalani majlisda ko‘rib chiqib,",
+    "original": "Халқ депутатлари вилоят Кенгаши депутатлари тегишлилиги бўйича ўзсайланган округлари ҳудудидаги маҳалла фуқаролар йиғинларини хизмат бинолари билан таъминлаш бўйича амалга оширилаётган ишларни жамоатчилик назоратига олсин, бунда олиб борилаётган қурилиш-таъмирлаш ишларининг сифатига алоҳида эътибор қаратилсин;",
+    "clauses": [
+      {
+        "text": "O‘quv kursi bilan hamkorlikda mashg‘ulotlar mazmuni va dolzarbligiga e’tibor qaratilsin.",
+        "id": "b0",
+        "number": "1"
+      },
+      {
+        "text": "O‘qituvchilarning pedagogik mahorati va tizimdagi tajribasi inobatga olinsin.",
+        "id": "b1",
+        "number": "2"
+      },
+      {
+        "text": "Viloyat Kengashi deputatlari jamoatchilik nazorati doirasida pudratchi nomidan bajarilgan ishlar dalolatnomalarini imzolasin.",
+        "id": "b2",
+        "number": "3"
+      },
+      {
+        "text": "Mahalla binolarida qurilish va ta’mirlash ishlarining sifatiga alohida e’tibor berilsin.",
+        "id": "b3",
+        "number": "4"
+      }
+    ],
+    "stage1": {
+      "flawedClauseId": "b2",
+      "principlePrompt": "Tanlangan band qaysi talabga bevosita zid?",
+      "principleOptions": [
+        {
+          "id": "o0",
+          "text": "Qonuniylik va hujjat mazmunini saqlash"
+        },
+        {
+          "id": "o1",
+          "text": "Dalillarga tayangan holda asoslash"
+        },
+        {
+          "id": "o2",
+          "text": "Vakolat doirasida ish yuritish"
+        },
+        {
+          "id": "o3",
+          "text": "Belgilangan tartibga rioya etish"
+        }
+      ],
+      "correctPrincipleId": "o2",
+      "linkExplanation": "Jamoatchilik nazorati topshirig‘i pudratchining nomidan hujjat imzolashga vakolat bermaydi."
+    },
+    "stage2": {
+      "defectPrompt": "Ushbu nuqsonni bartaraf etish uchun avval nimani tekshirish kerak?",
+      "defectOptions": [
+        {
+          "id": "vakolat",
+          "label": "Vakolat",
+          "hint": "Masalani kim hal qiladi?"
+        },
+        {
+          "id": "asoslantirish",
+          "label": "Asoslantirish",
+          "hint": "Xulosani qaysi dalil tasdiqlaydi?"
+        },
+        {
+          "id": "tartib-taomil",
+          "label": "Tartib-taomil",
+          "hint": "Qaysi tartib qo‘llanadi?"
+        }
+      ],
+      "correctDefect": "vakolat",
+      "defectExplanation": "Jamoatchilik nazorati topshirig‘i pudratchining nomidan hujjat imzolashga vakolat bermaydi.",
+      "fixPrompt": "Qaysi tahrir nuqsonni bartaraf etadi?",
+      "fixOptions": [
+        {
+          "id": "o0",
+          "text": "Deputatlar pudratchi nomidan faqat yakuniy dalolatnomani imzolasin."
+        },
+        {
+          "id": "o1",
+          "text": "Pudratchi o‘rniga okrug deputati kafolat bersin."
+        },
+        {
+          "id": "o2",
+          "text": "Deputatlar o‘z okrugida ishlarning sifati ustidan jamoatchilik nazoratini olib borsin."
+        }
+      ],
+      "correctFixId": "o2",
+      "fixedClauseText": "Deputatlar o‘z okrugida ishlarning sifati ustidan jamoatchilik nazoratini olib borsin.",
+      "changeExplanation": "Jamoatchilik nazorati topshirig‘i pudratchining nomidan hujjat imzolashga vakolat bermaydi."
+    },
+    "stage3": {
+      "organs": [
+        {
+          "id": "issuer",
+          "name": "Xalq deputatlari Toshkent viloyati Kengashi",
+          "role": "issuing",
+          "roleLabel": "Qaror chiqargan",
+          "functionSummary": "VI-36-3-10-0-K/21"
+        },
+        {
+          "id": "body",
+          "name": "Viloyat Kengashi deputatlari",
+          "role": "supervising",
+          "roleLabel": "Savoldagi mas’ul",
+          "functionSummary": "Asl qarordagi topshiriqni aniqlang."
+        }
+      ],
+      "competencePrompt": "Nazorat hududi qanday taqsimlangan?",
+      "competenceOptions": [
+        {
+          "id": "o0",
+          "text": "Har bir deputat pudratchi ro‘yxatdan o‘tgan hudud bo‘yicha."
+        },
+        {
+          "id": "o1",
+          "text": "Har bir deputat o‘zi saylangan okrug bo‘yicha."
+        },
+        {
+          "id": "o2",
+          "text": "Faqat komissiya raisi saylangan okrug bo‘yicha."
+        }
+      ],
+      "correctCompetenceId": "o1",
+      "competenceExplanation": "VI-36-3-10-0-K/21-son qarorda belgilangan vazifa — har bir deputat o‘zi saylangan okrug bo‘yicha."
+    },
+    "sources": [
+      {
+        "file": "VI-36-3-10-0-K_21.docx",
+        "locator": "Qarorning mahalla binolari ustidan jamoatchilik nazorati bo‘yicha qismi"
+      }
+    ],
+    "sheet": {
+      "title": "Mahalla binolari ustidan jamoatchilik nazorati to‘g‘risida",
+      "basis": "VI-36-3-10-0-K/21-son qaror",
+      "date": "07.08.2021",
+      "number": "VI-36-3-10-0-K/21",
+      "place": "Toshkent viloyati",
+      "issuer": "Xalq deputatlari Toshkent viloyati Kengashining",
+      "url": ""
+    }
+  },
+  {
+    "id": "q56",
+    "title": "Yer uchastkalarini baholash va zararni qoplash",
+    "subtitle": "Davlat va jamoat ehtiyojlari uchun yer olish jarayonida baholash hamda zararlarni qoplash masalalari ko‘rib chiqildi.",
+    "topicId": "admin-procedures",
+    "label": "Mashq uchun o‘zgartirilgan nusxa",
+    "syntheticDisclaimer": "Bandlar qisqartirildi va qayta raqamlandi. Bir bandga o‘quv xatosi kiritilgan.",
+    "documentHeader": "Xalq deputatlari Toshkent viloyati Kengashi qarori",
+    "documentDateLabel": "21.07.2022 · VI-56-114-10-0-K/22",
+    "preamble": "Davlat va jamoat ehtiyojlari uchun yer olish jarayonida baholash hamda zararlarni qoplash masalalari ko‘rib chiqildi. Ushbu masalani majlisda ko‘rib chiqib,",
+    "original": "Davlat va jamoat ehtiyojlari uchun yer uchastkalarini olib qo‘yilishidan oldingi baholash jarayonida jamoatchilik komissiyasini tuzish, unga tegishli okruglardan saylangan mahalliy Kengash deputatlarni ham biriktirish tavsiya etilsin.",
+    "clauses": [
+      {
+        "text": "Yer uchastkalarini baholash jarayoni uchun jamoatchilik komissiyasi tuzish tavsiya etilsin.",
+        "id": "b0",
+        "number": "1"
+      },
+      {
+        "text": "Komissiyaning dastlabki baholashdagi ishtiroki yer uchastkasi olib qo‘yilgach boshlansin.",
+        "id": "b1",
+        "number": "2"
+      },
+      {
+        "text": "Tegishli okruglardan saylangan mahalliy Kengash deputatlarini komissiyaga biriktirish tavsiya etilsin.",
+        "id": "b2",
+        "number": "3"
+      },
+      {
+        "text": "Jismoniy va yuridik shaxslarga yetkazilgan zararni qoplash choralari ko‘rilsin.",
+        "id": "b3",
+        "number": "4"
+      }
+    ],
+    "stage1": {
+      "flawedClauseId": "b1",
+      "principlePrompt": "Tanlangan band qaysi talabga bevosita zid?",
+      "principleOptions": [
+        {
+          "id": "o0",
+          "text": "Qonuniylik va hujjat mazmunini saqlash"
+        },
+        {
+          "id": "o1",
+          "text": "Dalillarga tayangan holda asoslash"
+        },
+        {
+          "id": "o2",
+          "text": "Vakolat doirasida ish yuritish"
+        },
+        {
+          "id": "o3",
+          "text": "Belgilangan tartibga rioya etish"
+        }
+      ],
+      "correctPrincipleId": "o3",
+      "linkExplanation": "Komissiya yer olib qo‘yilishidan oldingi baholash uchun tavsiya etilgan. Keyingi bosqichda qatnashish bu vazifani bajarmaydi."
+    },
+    "stage2": {
+      "defectPrompt": "Ushbu nuqsonni bartaraf etish uchun avval nimani tekshirish kerak?",
+      "defectOptions": [
+        {
+          "id": "vakolat",
+          "label": "Vakolat",
+          "hint": "Masalani kim hal qiladi?"
+        },
+        {
+          "id": "asoslantirish",
+          "label": "Asoslantirish",
+          "hint": "Xulosani qaysi dalil tasdiqlaydi?"
+        },
+        {
+          "id": "tartib-taomil",
+          "label": "Tartib-taomil",
+          "hint": "Qaysi tartib qo‘llanadi?"
+        }
+      ],
+      "correctDefect": "tartib-taomil",
+      "defectExplanation": "Komissiya yer olib qo‘yilishidan oldingi baholash uchun tavsiya etilgan. Keyingi bosqichda qatnashish bu vazifani bajarmaydi.",
+      "fixPrompt": "Qaysi tahrir nuqsonni bartaraf etadi?",
+      "fixOptions": [
+        {
+          "id": "o0",
+          "text": "Komissiya yer olib qo‘yilishidan oldingi baholashga jalb etilsin."
+        },
+        {
+          "id": "o1",
+          "text": "Komissiya zarar qoplanganda ish boshlasin."
+        },
+        {
+          "id": "o2",
+          "text": "Komissiya faqat keyingi baholash natijasini ko‘rsin."
+        }
+      ],
+      "correctFixId": "o0",
+      "fixedClauseText": "Komissiya yer olib qo‘yilishidan oldingi baholashga jalb etilsin.",
+      "changeExplanation": "Komissiya yer olib qo‘yilishidan oldingi baholash uchun tavsiya etilgan. Keyingi bosqichda qatnashish bu vazifani bajarmaydi."
+    },
+    "stage3": {
+      "organs": [
+        {
+          "id": "issuer",
+          "name": "Xalq deputatlari Toshkent viloyati Kengashi",
+          "role": "issuing",
+          "roleLabel": "Qaror chiqargan",
+          "functionSummary": "VI-56-114-10-0-K/22"
+        },
+        {
+          "id": "body",
+          "name": "Markazlashtirilgan hududiy jamg‘arma",
+          "role": "supervising",
+          "roleLabel": "Savoldagi mas’ul",
+          "functionSummary": "Asl qarordagi topshiriqni aniqlang."
+        }
+      ],
+      "competencePrompt": "Jamg‘armaga qanday topshiriq berilgan?",
+      "competenceOptions": [
+        {
+          "id": "o0",
+          "text": "Komissiyaga deputatlarni biriktirish."
+        },
+        {
+          "id": "o1",
+          "text": "Yer olish haqida mustaqil qaror chiqarish."
+        },
+        {
+          "id": "o2",
+          "text": "Yetkazilgan zararlarni qoplash chorasini ko‘rish."
+        }
+      ],
+      "correctCompetenceId": "o2",
+      "competenceExplanation": "VI-56-114-10-0-K/22-son qarorda belgilangan vazifa — yetkazilgan zararlarni qoplash chorasini ko‘rish."
+    },
+    "sources": [
+      {
+        "file": "VI-56-114-10-0-K_22.docx",
+        "locator": "Qarorning yer uchastkalarini baholash va zararni qoplash bo‘yicha qismi"
+      }
+    ],
+    "sheet": {
+      "title": "Yer uchastkalarini baholash va zararni qoplash to‘g‘risida",
+      "basis": "VI-56-114-10-0-K/22-son qaror",
+      "date": "21.07.2022",
+      "number": "VI-56-114-10-0-K/22",
+      "place": "Toshkent viloyati",
+      "issuer": "Xalq deputatlari Toshkent viloyati Kengashining",
+      "url": ""
+    }
+  },
+  {
+    "id": "q57",
+    "title": "«Saxovat va ko‘mak» mablag‘larini taqsimlash",
+    "subtitle": "Viloyat va tumanlar kesimida yordam oluvchilar hamda ajratiladigan summalar ilovada alohida belgilangan.",
+    "topicId": "admin-procedures",
+    "label": "Mashq uchun o‘zgartirilgan nusxa",
+    "syntheticDisclaimer": "Bandlar qisqartirildi va qayta raqamlandi. Bir bandga o‘quv xatosi kiritilgan.",
+    "documentHeader": "Xalq deputatlari Toshkent viloyati Kengashi qarori",
+    "documentDateLabel": "11.08.2022 · VI-57-119-10-0-K/22",
+    "preamble": "Viloyat va tumanlar kesimida yordam oluvchilar hamda ajratiladigan summalar ilovada alohida belgilangan. Ushbu masalani majlisda ko‘rib chiqib,",
+    "original": "Bunda viloyat “Saxovat va ko‘mak” jamg‘armasidan 35 nafar fuqarorolarga 371 000 000 (uch yuz etmish bir million) so‘m ajratilishi va shahar va tumanlardan 34 nafar fuqarolarga 246 000 000 (ikki yuz qirq olti million) so‘m mablag‘ ajaratilishi nazarda tutilsin.",
+    "clauses": [
+      {
+        "text": "Viloyat jamg‘armasidan 35 nafar fuqaroga jami 371 million so‘m ajratish nazarda tutilsin.",
+        "id": "b0",
+        "number": "1"
+      },
+      {
+        "text": "Shahar va tumanlardan 34 nafar fuqaroga 246 million so‘m yo‘naltirilsin.",
+        "id": "b1",
+        "number": "2"
+      },
+      {
+        "text": "Viloyat bo‘limi yordamni bank kartasi yoki naqd pul shaklida belgilangan tartibda yetkazsin.",
+        "id": "b2",
+        "number": "3"
+      },
+      {
+        "text": "Viloyat bo‘limi bosh hisobchisi to‘lov hujjatlarini rasmiylashtirish jarayonida ilovadagi yordam oluvchilarni mustaqil almashtirsin.",
+        "id": "b3",
+        "number": "4"
+      }
+    ],
+    "stage1": {
+      "flawedClauseId": "b3",
+      "principlePrompt": "Tanlangan band qaysi talabga bevosita zid?",
+      "principleOptions": [
+        {
+          "id": "o0",
+          "text": "Qonuniylik va hujjat mazmunini saqlash"
+        },
+        {
+          "id": "o1",
+          "text": "Dalillarga tayangan holda asoslash"
+        },
+        {
+          "id": "o2",
+          "text": "Vakolat doirasida ish yuritish"
+        },
+        {
+          "id": "o3",
+          "text": "Belgilangan tartibga rioya etish"
+        }
+      ],
+      "correctPrincipleId": "o2",
+      "linkExplanation": "Hujjatlarni rasmiylashtirish topshirig‘i tasdiqlangan ro‘yxatni o‘zgartirish huquqini bermaydi."
+    },
+    "stage2": {
+      "defectPrompt": "Ushbu nuqsonni bartaraf etish uchun avval nimani tekshirish kerak?",
+      "defectOptions": [
+        {
+          "id": "vakolat",
+          "label": "Vakolat",
+          "hint": "Masalani kim hal qiladi?"
+        },
+        {
+          "id": "asoslantirish",
+          "label": "Asoslantirish",
+          "hint": "Xulosani qaysi dalil tasdiqlaydi?"
+        },
+        {
+          "id": "tartib-taomil",
+          "label": "Tartib-taomil",
+          "hint": "Qaysi tartib qo‘llanadi?"
+        }
+      ],
+      "correctDefect": "vakolat",
+      "defectExplanation": "Hujjatlarni rasmiylashtirish topshirig‘i tasdiqlangan ro‘yxatni o‘zgartirish huquqini bermaydi.",
+      "fixPrompt": "Qaysi tahrir nuqsonni bartaraf etadi?",
+      "fixOptions": [
+        {
+          "id": "o0",
+          "text": "Bosh hisobchi umumiy summa saqlansa, ro‘yxatni yangilasin."
+        },
+        {
+          "id": "o1",
+          "text": "Bosh hisobchi mablag‘ ajratish va o‘tkazish hujjatlarini rasmiylashtirsin."
+        },
+        {
+          "id": "o2",
+          "text": "Bosh hisobchi faqat naqd oluvchilarni almashtirsin."
+        }
+      ],
+      "correctFixId": "o1",
+      "fixedClauseText": "Bosh hisobchi mablag‘ ajratish va o‘tkazish hujjatlarini rasmiylashtirsin.",
+      "changeExplanation": "Hujjatlarni rasmiylashtirish topshirig‘i tasdiqlangan ro‘yxatni o‘zgartirish huquqini bermaydi."
+    },
+    "stage3": {
+      "organs": [
+        {
+          "id": "issuer",
+          "name": "Xalq deputatlari Toshkent viloyati Kengashi",
+          "role": "issuing",
+          "roleLabel": "Qaror chiqargan",
+          "functionSummary": "VI-57-119-10-0-K/22"
+        },
+        {
+          "id": "body",
+          "name": "Viloyat hokimining birinchi o‘rinbosari",
+          "role": "supervising",
+          "roleLabel": "Savoldagi mas’ul",
+          "functionSummary": "Asl qarordagi topshiriqni aniqlang."
+        }
+      ],
+      "competencePrompt": "Birinchi o‘rinbosarning vazifasi qaysi?",
+      "competenceOptions": [
+        {
+          "id": "o0",
+          "text": "Mablag‘lar fuqarolarga belgilangan tartibda yetkazilishiga mas’ul bo‘lish."
+        },
+        {
+          "id": "o1",
+          "text": "Fond nomidan to‘lov hujjatlarini rasmiylashtirish."
+        },
+        {
+          "id": "o2",
+          "text": "Tumanlar ro‘yxatini viloyat ro‘yxatiga almashtirish."
+        }
+      ],
+      "correctCompetenceId": "o0",
+      "competenceExplanation": "VI-57-119-10-0-K/22-son qarorda belgilangan vazifa — mablag‘lar fuqarolarga belgilangan tartibda yetkazilishiga mas’ul bo‘lish."
+    },
+    "sources": [
+      {
+        "file": "VI-57-119-10-0-K_22.docx",
+        "locator": "Qarorning «saxovat va ko‘mak» mablag‘larini taqsimlash bo‘yicha qismi"
+      }
+    ],
+    "sheet": {
+      "title": "«Saxovat va ko‘mak» mablag‘larini taqsimlash to‘g‘risida",
+      "basis": "VI-57-119-10-0-K/22-son qaror",
+      "date": "11.08.2022",
+      "number": "VI-57-119-10-0-K/22",
+      "place": "Toshkent viloyati",
+      "issuer": "Xalq deputatlari Toshkent viloyati Kengashining",
+      "url": ""
+    }
+  },
+  {
+    "id": "q58",
+    "title": "Qaror loyihalarini muhokama qilish",
+    "subtitle": "Adliya organlari faoliyati yuzasidan hisobot tinglanib, tuman va shahar hokimliklarining loyihalar bilan ishlashi muhokama qilindi.",
+    "topicId": "admin-procedures",
+    "label": "Mashq uchun o‘zgartirilgan nusxa",
+    "syntheticDisclaimer": "Bandlar qisqartirildi va qayta raqamlandi. Bir bandga o‘quv xatosi kiritilgan.",
+    "documentHeader": "Xalq deputatlari Toshkent viloyati Kengashi qarori",
+    "documentDateLabel": "23.08.2022 · VI-58-124-10-0-K/22",
+    "preamble": "Adliya organlari faoliyati yuzasidan hisobot tinglanib, tuman va shahar hokimliklarining loyihalar bilan ishlashi muhokama qilindi. Ushbu masalani majlisda ko‘rib chiqib,",
+    "original": "Tuman shahar hokimliklari tomonidan huquqiy ekspertiza uchun taqdimqilinayotgan qaror loyihalarini avval, Yagona interaktiv davlat xizmatlari portalida jamoatchilik muhokamasidan o‘tkazgan holda taqdim etib borsin.",
+    "clauses": [
+      {
+        "text": "Loyihalarni avval huquqiy ekspertizaga kiritish, ekspertiza yakunlangach jamoatchilik muhokamasini boshlash belgilansin.",
+        "id": "b0",
+        "number": "1"
+      },
+      {
+        "text": "Muhokama Yagona interaktiv davlat xizmatlari portalida tashkil etilsin.",
+        "id": "b1",
+        "number": "2"
+      },
+      {
+        "text": "Qaror ijrosi ustidan nazoratga sud-huquq masalalari va korrupsiyaga qarshi kurashish bo‘yicha doimiy komissiya raisi jalb etilsin.",
+        "id": "b2",
+        "number": "3"
+      },
+      {
+        "text": "Viloyat hokimligining tegishli guruhi rahbari ham ijroni nazorat qilsin.",
+        "id": "b3",
+        "number": "4"
+      }
+    ],
+    "stage1": {
+      "flawedClauseId": "b0",
+      "principlePrompt": "Tanlangan band qaysi talabga bevosita zid?",
+      "principleOptions": [
+        {
+          "id": "o0",
+          "text": "Qonuniylik va hujjat mazmunini saqlash"
+        },
+        {
+          "id": "o1",
+          "text": "Dalillarga tayangan holda asoslash"
+        },
+        {
+          "id": "o2",
+          "text": "Vakolat doirasida ish yuritish"
+        },
+        {
+          "id": "o3",
+          "text": "Belgilangan tartibga rioya etish"
+        }
+      ],
+      "correctPrincipleId": "o3",
+      "linkExplanation": "Mazkur qarorda muhokama loyihani huquqiy ekspertizaga taqdim etishdan avval o‘tkazilishi ko‘rsatilgan."
+    },
+    "stage2": {
+      "defectPrompt": "Ushbu nuqsonni bartaraf etish uchun avval nimani tekshirish kerak?",
+      "defectOptions": [
+        {
+          "id": "vakolat",
+          "label": "Vakolat",
+          "hint": "Masalani kim hal qiladi?"
+        },
+        {
+          "id": "asoslantirish",
+          "label": "Asoslantirish",
+          "hint": "Xulosani qaysi dalil tasdiqlaydi?"
+        },
+        {
+          "id": "tartib-taomil",
+          "label": "Tartib-taomil",
+          "hint": "Qaysi tartib qo‘llanadi?"
+        }
+      ],
+      "correctDefect": "tartib-taomil",
+      "defectExplanation": "Mazkur qarorda muhokama loyihani huquqiy ekspertizaga taqdim etishdan avval o‘tkazilishi ko‘rsatilgan.",
+      "fixPrompt": "Qaysi tahrir nuqsonni bartaraf etadi?",
+      "fixOptions": [
+        {
+          "id": "o0",
+          "text": "Muhokama ekspertiza xulosasi chiqqach ochilsin."
+        },
+        {
+          "id": "o1",
+          "text": "Loyiha tasdiqlangach portalda muhokama qilinsin."
+        },
+        {
+          "id": "o2",
+          "text": "Muhokamadan o‘tgan loyiha ekspertizaga taqdim etilsin."
+        }
+      ],
+      "correctFixId": "o2",
+      "fixedClauseText": "Muhokamadan o‘tgan loyiha ekspertizaga taqdim etilsin.",
+      "changeExplanation": "Mazkur qarorda muhokama loyihani huquqiy ekspertizaga taqdim etishdan avval o‘tkazilishi ko‘rsatilgan."
+    },
+    "stage3": {
+      "organs": [
+        {
+          "id": "issuer",
+          "name": "Xalq deputatlari Toshkent viloyati Kengashi",
+          "role": "issuing",
+          "roleLabel": "Qaror chiqargan",
+          "functionSummary": "VI-58-124-10-0-K/22"
+        },
+        {
+          "id": "body",
+          "name": "Doimiy komissiya raisi",
+          "role": "supervising",
+          "roleLabel": "Savoldagi mas’ul",
+          "functionSummary": "Asl qarordagi topshiriqni aniqlang."
+        }
+      ],
+      "competencePrompt": "Komissiya raisiga qaysi vazifa yuklatilgan?",
+      "competenceOptions": [
+        {
+          "id": "o0",
+          "text": "Adliya organi o‘rniga ekspertiza o‘tkazish."
+        },
+        {
+          "id": "o1",
+          "text": "Guruh rahbari bilan ijroni nazorat qilish."
+        },
+        {
+          "id": "o2",
+          "text": "Hokimlik o‘rniga loyiha tayyorlash."
+        }
+      ],
+      "correctCompetenceId": "o1",
+      "competenceExplanation": "VI-58-124-10-0-K/22-son qarorda belgilangan vazifa — guruh rahbari bilan ijroni nazorat qilish."
+    },
+    "sources": [
+      {
+        "file": "VI-58-124-10-0-K_22.docx",
+        "locator": "Qarorning qaror loyihalarini muhokama qilish bo‘yicha qismi"
+      }
+    ],
+    "sheet": {
+      "title": "Qaror loyihalarini muhokama qilish to‘g‘risida",
+      "basis": "VI-58-124-10-0-K/22-son qaror",
+      "date": "23.08.2022",
+      "number": "VI-58-124-10-0-K/22",
+      "place": "Toshkent viloyati",
+      "issuer": "Xalq deputatlari Toshkent viloyati Kengashining",
+      "url": ""
+    }
+  },
+  {
+    "id": "q868",
+    "title": "Ijro intizomini muhokama qilish",
+    "subtitle": "Adliya organlarining 2023-yildagi faoliyati yuzasidan topshiriqlarning o‘z vaqtida bajarilishi ko‘rib chiqildi.",
+    "topicId": "admin-procedures",
+    "label": "Mashq uchun o‘zgartirilgan nusxa",
+    "syntheticDisclaimer": "Bandlar qisqartirildi va qayta raqamlandi. Bir bandga o‘quv xatosi kiritilgan.",
+    "documentHeader": "Xalq deputatlari Toshkent viloyati Kengashi qarori",
+    "documentDateLabel": "05.02.2024 · VI-86-8-10-0-K/24",
+    "preamble": "Adliya organlarining 2023-yildagi faoliyati yuzasidan topshiriqlarning o‘z vaqtida bajarilishi ko‘rib chiqildi. Ushbu masalani majlisda ko‘rib chiqib,",
+    "original": "topshiriqlarni to‘liq bajarmagan, kechiktirib bajargan yoki umuman ijrosini ta’minlamagan mas’ullarga nisbatan intizomiy javobgarlik choralarini qo‘llash masalasini har oyda ko‘rib chiqsin.",
+    "clauses": [
+      {
+        "text": "Topshiriqlar ijrosi har hafta dushanba kuni rahbar huzurida muhokama qilinsin.",
+        "id": "b0",
+        "number": "1"
+      },
+      {
+        "text": "Juma kuni ijro holati rahbar o‘rinbosari huzurida ko‘rib chiqilsin.",
+        "id": "b1",
+        "number": "2"
+      },
+      {
+        "text": "Kechikish qayd etilgan har bir holatda oy oxirida alohida muhokamasiz avtomatik ravishda intizomiy jazo berilsin.",
+        "id": "b2",
+        "number": "3"
+      },
+      {
+        "text": "Ijro holatini o‘rganishda to‘liq bajarilmagan va umuman bajarilmagan topshiriqlar ham hisobga olinsin.",
+        "id": "b3",
+        "number": "4"
+      }
+    ],
+    "stage1": {
+      "flawedClauseId": "b2",
+      "principlePrompt": "Tanlangan band qaysi talabga bevosita zid?",
+      "principleOptions": [
+        {
+          "id": "o0",
+          "text": "Qonuniylik va hujjat mazmunini saqlash"
+        },
+        {
+          "id": "o1",
+          "text": "Dalillarga tayangan holda asoslash"
+        },
+        {
+          "id": "o2",
+          "text": "Vakolat doirasida ish yuritish"
+        },
+        {
+          "id": "o3",
+          "text": "Belgilangan tartibga rioya etish"
+        }
+      ],
+      "correctPrincipleId": "o3",
+      "linkExplanation": "Har oy javobgarlik masalasini ko‘rib chiqish topshirilgan. Natijani oldindan belgilash ko‘rib chiqish bosqichini yo‘qqa chiqaradi."
+    },
+    "stage2": {
+      "defectPrompt": "Ushbu nuqsonni bartaraf etish uchun avval nimani tekshirish kerak?",
+      "defectOptions": [
+        {
+          "id": "vakolat",
+          "label": "Vakolat",
+          "hint": "Masalani kim hal qiladi?"
+        },
+        {
+          "id": "asoslantirish",
+          "label": "Asoslantirish",
+          "hint": "Xulosani qaysi dalil tasdiqlaydi?"
+        },
+        {
+          "id": "tartib-taomil",
+          "label": "Tartib-taomil",
+          "hint": "Qaysi tartib qo‘llanadi?"
+        }
+      ],
+      "correctDefect": "tartib-taomil",
+      "defectExplanation": "Har oy javobgarlik masalasini ko‘rib chiqish topshirilgan. Natijani oldindan belgilash ko‘rib chiqish bosqichini yo‘qqa chiqaradi.",
+      "fixPrompt": "Qaysi tahrir nuqsonni bartaraf etadi?",
+      "fixOptions": [
+        {
+          "id": "o0",
+          "text": "Har oy intizomiy chora qo‘llash masalasi ko‘rib chiqilsin."
+        },
+        {
+          "id": "o1",
+          "text": "Har hafta jazo avtomatik qo‘llansin."
+        },
+        {
+          "id": "o2",
+          "text": "Jazo avval berilib, so‘ng uning zarurati muhokama qilinsin."
+        }
+      ],
+      "correctFixId": "o0",
+      "fixedClauseText": "Har oy intizomiy chora qo‘llash masalasi ko‘rib chiqilsin.",
+      "changeExplanation": "Har oy javobgarlik masalasini ko‘rib chiqish topshirilgan. Natijani oldindan belgilash ko‘rib chiqish bosqichini yo‘qqa chiqaradi."
+    },
+    "stage3": {
+      "organs": [
+        {
+          "id": "issuer",
+          "name": "Xalq deputatlari Toshkent viloyati Kengashi",
+          "role": "issuing",
+          "roleLabel": "Qaror chiqargan",
+          "functionSummary": "VI-86-8-10-0-K/24"
+        },
+        {
+          "id": "body",
+          "name": "Rahbar o‘rinbosari",
+          "role": "supervising",
+          "roleLabel": "Savoldagi mas’ul",
+          "functionSummary": "Asl qarordagi topshiriqni aniqlang."
+        }
+      ],
+      "competencePrompt": "O‘rinbosar huzuridagi muhokama qachon belgilangan?",
+      "competenceOptions": [
+        {
+          "id": "o0",
+          "text": "Har dushanba."
+        },
+        {
+          "id": "o1",
+          "text": "Faqat oyning oxirgi jumasida."
+        },
+        {
+          "id": "o2",
+          "text": "Har juma."
+        }
+      ],
+      "correctCompetenceId": "o2",
+      "competenceExplanation": "VI-86-8-10-0-K/24-son qarorda belgilangan vazifa — har juma."
+    },
+    "sources": [
+      {
+        "file": "VI-86-8-10-0-K_24.docx",
+        "locator": "Qarorning ijro intizomini muhokama qilish bo‘yicha qismi"
+      }
+    ],
+    "sheet": {
+      "title": "Ijro intizomini muhokama qilish to‘g‘risida",
+      "basis": "VI-86-8-10-0-K/24-son qaror",
+      "date": "05.02.2024",
+      "number": "VI-86-8-10-0-K/24",
+      "place": "Toshkent viloyati",
+      "issuer": "Xalq deputatlari Toshkent viloyati Kengashining",
+      "url": ""
+    }
+  },
+  {
+    "id": "q8612",
+    "title": "Jamoat xavfsizligi va hisobot",
+    "subtitle": "Viloyatda huquqbuzarliklar profilaktikasi va mas’ul idoralar hamkorligi muhokama qilindi.",
+    "topicId": "admin-procedures",
+    "label": "Mashq uchun o‘zgartirilgan nusxa",
+    "syntheticDisclaimer": "Bandlar qisqartirildi va qayta raqamlandi. Bir bandga o‘quv xatosi kiritilgan.",
+    "documentHeader": "Xalq deputatlari Toshkent viloyati Kengashi qarori",
+    "documentDateLabel": "12.02.2024 · VI-86-12-10-0-K/24",
+    "preamble": "Viloyatda huquqbuzarliklar profilaktikasi va mas’ul idoralar hamkorligi muhokama qilindi. Ushbu masalani majlisda ko‘rib chiqib,",
+    "original": "ushbu qarorning ijrosi yuzasidan har chorakda Xalq deputatlari viloyat Kengashiga axborot taqdim etib borsin.",
+    "clauses": [
+      {
+        "text": "Ilgari sudlangan shaxslarning ijtimoiy hayotga moslashishiga ko‘maklashilsin.",
+        "id": "b0",
+        "number": "1"
+      },
+      {
+        "text": "Qaror ijrosi haqida ma’lumot yil yakunida bir marta viloyat Kengashiga kiritilsin.",
+        "id": "b1",
+        "number": "2"
+      },
+      {
+        "text": "Profilaktika inspektorlari va mahalla faollari qayta jinoyat sodir etilishining oldini olish choralarini ko‘rsin.",
+        "id": "b2",
+        "number": "3"
+      },
+      {
+        "text": "Bandlikka ko‘maklashish masalalarida mutasaddi idoralar bilan hamkorlik yo‘lga qo‘yilsin.",
+        "id": "b3",
+        "number": "4"
+      }
+    ],
+    "stage1": {
+      "flawedClauseId": "b1",
+      "principlePrompt": "Tanlangan band qaysi talabga bevosita zid?",
+      "principleOptions": [
+        {
+          "id": "o0",
+          "text": "Qonuniylik va hujjat mazmunini saqlash"
+        },
+        {
+          "id": "o1",
+          "text": "Dalillarga tayangan holda asoslash"
+        },
+        {
+          "id": "o2",
+          "text": "Vakolat doirasida ish yuritish"
+        },
+        {
+          "id": "o3",
+          "text": "Belgilangan tartibga rioya etish"
+        }
+      ],
+      "correctPrincipleId": "o3",
+      "linkExplanation": "Yillik yakun oraliq hisobotlarning o‘rnini bosmaydi. Qarorda viloyat Kengashiga har chorakda axborot berish belgilangan."
+    },
+    "stage2": {
+      "defectPrompt": "Ushbu nuqsonni bartaraf etish uchun avval nimani tekshirish kerak?",
+      "defectOptions": [
+        {
+          "id": "vakolat",
+          "label": "Vakolat",
+          "hint": "Masalani kim hal qiladi?"
+        },
+        {
+          "id": "asoslantirish",
+          "label": "Asoslantirish",
+          "hint": "Xulosani qaysi dalil tasdiqlaydi?"
+        },
+        {
+          "id": "tartib-taomil",
+          "label": "Tartib-taomil",
+          "hint": "Qaysi tartib qo‘llanadi?"
+        }
+      ],
+      "correctDefect": "tartib-taomil",
+      "defectExplanation": "Yillik yakun oraliq hisobotlarning o‘rnini bosmaydi. Qarorda viloyat Kengashiga har chorakda axborot berish belgilangan.",
+      "fixPrompt": "Qaysi tahrir nuqsonni bartaraf etadi?",
+      "fixOptions": [
+        {
+          "id": "o0",
+          "text": "Har chorakda faqat tuman hokimiga ma’lumot berilsin."
+        },
+        {
+          "id": "o1",
+          "text": "Har chorakda viloyat Kengashiga axborot berilsin."
+        },
+        {
+          "id": "o2",
+          "text": "Har yarim yilda viloyat Kengashiga axborot berilsin."
+        }
+      ],
+      "correctFixId": "o1",
+      "fixedClauseText": "Har chorakda viloyat Kengashiga axborot berilsin.",
+      "changeExplanation": "Yillik yakun oraliq hisobotlarning o‘rnini bosmaydi. Qarorda viloyat Kengashiga har chorakda axborot berish belgilangan."
+    },
+    "stage3": {
+      "organs": [
+        {
+          "id": "issuer",
+          "name": "Xalq deputatlari Toshkent viloyati Kengashi",
+          "role": "issuing",
+          "roleLabel": "Qaror chiqargan",
+          "functionSummary": "VI-86-12-10-0-K/24"
+        },
+        {
+          "id": "body",
+          "name": "Viloyat IIBB",
+          "role": "supervising",
+          "roleLabel": "Savoldagi mas’ul",
+          "functionSummary": "Asl qarordagi topshiriqni aniqlang."
+        }
+      ],
+      "competencePrompt": "Kengashga axborot berish kimlarga topshirilgan?",
+      "competenceOptions": [
+        {
+          "id": "o0",
+          "text": "IIBB boshlig‘i va uning o‘rinbosariga."
+        },
+        {
+          "id": "o1",
+          "text": "Faqat profilaktika inspektorlariga."
+        },
+        {
+          "id": "o2",
+          "text": "Tuman hokimlari va mahalla raislariga."
+        }
+      ],
+      "correctCompetenceId": "o0",
+      "competenceExplanation": "VI-86-12-10-0-K/24-son qarorda belgilangan vazifa — iibb boshlig‘i va uning o‘rinbosariga."
+    },
+    "sources": [
+      {
+        "file": "VI-86-12-10-0-K_24.docx",
+        "locator": "Qarorning jamoat xavfsizligi va hisobot bo‘yicha qismi"
+      }
+    ],
+    "sheet": {
+      "title": "Jamoat xavfsizligi va hisobot to‘g‘risida",
+      "basis": "VI-86-12-10-0-K/24-son qaror",
+      "date": "12.02.2024",
+      "number": "VI-86-12-10-0-K/24",
+      "place": "Toshkent viloyati",
+      "issuer": "Xalq deputatlari Toshkent viloyati Kengashining",
+      "url": ""
+    }
+  },
+  {
+    "id": "q8613",
+    "title": "Qo‘shimcha budjet mablag‘lari hisoboti",
+    "subtitle": "Viloyat budjetining qo‘shimcha manbalaridan mablag‘ oluvchi tashkilotlarning mas’uliyati muhokama qilindi.",
+    "topicId": "admin-procedures",
+    "label": "Mashq uchun o‘zgartirilgan nusxa",
+    "syntheticDisclaimer": "Bandlar qisqartirildi va qayta raqamlandi. Bir bandga o‘quv xatosi kiritilgan.",
+    "documentHeader": "Xalq deputatlari Toshkent viloyati Kengashi qarori",
+    "documentDateLabel": "12.02.2024 · VI-86-13-10-0-K/24",
+    "preamble": "Viloyat budjetining qo‘shimcha manbalaridan mablag‘ oluvchi tashkilotlarning mas’uliyati muhokama qilindi. Ushbu masalani majlisda ko‘rib chiqib,",
+    "original": "Viloyat byudjetining qo‘shimcha manbalaridan mablag‘ oluvchi mutasaddi idora va tashkilotlar rahbarlari ajratilgan mablag‘lardan maqsadli va samarali foydalanilishi, shuningdek, ushbu mablag‘larni ajratilishi uchun taqdim etiladigan barcha hujjatlarning haqqoniyligiga shaxsan javobgar hisoblanishi belgilab qo‘yilsin hamda ajratilgan mablag‘lardan maqsadli va samarali foydalanilishi bo‘yicha Xalq deputatlari viloyat Kengashiga hisobot kiritib borsin.",
+    "clauses": [
+      {
+        "text": "Tasdiqlangan tadbirlar bosqichma-bosqich moliyalashtirilsin.",
+        "id": "b0",
+        "number": "1"
+      },
+      {
+        "text": "Tashkilot rahbarlari mablag‘ ajratish uchun taqdim etilgan hujjatlarning haqqoniyligiga shaxsan javobgar bo‘lsin.",
+        "id": "b1",
+        "number": "2"
+      },
+      {
+        "text": "Mablag‘lardan maqsadli va samarali foydalanish yuzasidan viloyat Kengashiga hisobot kiritib borilsin.",
+        "id": "b2",
+        "number": "3"
+      },
+      {
+        "text": "Hisobotda smeta bo‘yicha mablag‘ ajratilganining o‘zi undan samarali foydalanilganini tasdiqlovchi yetarli dalil deb olinsin.",
+        "id": "b3",
+        "number": "4"
+      }
+    ],
+    "stage1": {
+      "flawedClauseId": "b3",
+      "principlePrompt": "Tanlangan band qaysi talabga bevosita zid?",
+      "principleOptions": [
+        {
+          "id": "o0",
+          "text": "Qonuniylik va hujjat mazmunini saqlash"
+        },
+        {
+          "id": "o1",
+          "text": "Dalillarga tayangan holda asoslash"
+        },
+        {
+          "id": "o2",
+          "text": "Vakolat doirasida ish yuritish"
+        },
+        {
+          "id": "o3",
+          "text": "Belgilangan tartibga rioya etish"
+        }
+      ],
+      "correctPrincipleId": "o1",
+      "linkExplanation": "Ajratish va amalda foydalanish ikki alohida holat. Smeta mablag‘ evaziga qanday natija olinganini ko‘rsatmaydi."
+    },
+    "stage2": {
+      "defectPrompt": "Ushbu nuqsonni bartaraf etish uchun avval nimani tekshirish kerak?",
+      "defectOptions": [
+        {
+          "id": "vakolat",
+          "label": "Vakolat",
+          "hint": "Masalani kim hal qiladi?"
+        },
+        {
+          "id": "asoslantirish",
+          "label": "Asoslantirish",
+          "hint": "Xulosani qaysi dalil tasdiqlaydi?"
+        },
+        {
+          "id": "tartib-taomil",
+          "label": "Tartib-taomil",
+          "hint": "Qaysi tartib qo‘llanadi?"
+        }
+      ],
+      "correctDefect": "asoslantirish",
+      "defectExplanation": "Ajratish va amalda foydalanish ikki alohida holat. Smeta mablag‘ evaziga qanday natija olinganini ko‘rsatmaydi.",
+      "fixPrompt": "Qaysi tahrir nuqsonni bartaraf etadi?",
+      "fixOptions": [
+        {
+          "id": "o0",
+          "text": "Faqat ajratish sanalari keltirilsin."
+        },
+        {
+          "id": "o1",
+          "text": "Faqat tasdiqlangan smeta nusxasi ilova qilinsin."
+        },
+        {
+          "id": "o2",
+          "text": "Hisobotda mablag‘ning amaldagi sarfi va erishilgan natijalar aks ettirilsin."
+        }
+      ],
+      "correctFixId": "o2",
+      "fixedClauseText": "Hisobotda mablag‘ning amaldagi sarfi va erishilgan natijalar aks ettirilsin.",
+      "changeExplanation": "Ajratish va amalda foydalanish ikki alohida holat. Smeta mablag‘ evaziga qanday natija olinganini ko‘rsatmaydi."
+    },
+    "stage3": {
+      "organs": [
+        {
+          "id": "issuer",
+          "name": "Xalq deputatlari Toshkent viloyati Kengashi",
+          "role": "issuing",
+          "roleLabel": "Qaror chiqargan",
+          "functionSummary": "VI-86-13-10-0-K/24"
+        },
+        {
+          "id": "body",
+          "name": "Mablag‘ oluvchi tashkilot rahbari",
+          "role": "supervising",
+          "roleLabel": "Savoldagi mas’ul",
+          "functionSummary": "Asl qarordagi topshiriqni aniqlang."
+        }
+      ],
+      "competencePrompt": "Rahbarning shaxsiy javobgarligi nimani qamrab oladi?",
+      "competenceOptions": [
+        {
+          "id": "o0",
+          "text": "Faqat ajratilgan summani to‘liq o‘zlashtirishni."
+        },
+        {
+          "id": "o1",
+          "text": "Hujjatlar haqqoniyligi hamda maqsadli va samarali sarfni."
+        },
+        {
+          "id": "o2",
+          "text": "Faqat mablag‘ ajratish haqidagi hujjatlarning haqqoniyligini."
+        }
+      ],
+      "correctCompetenceId": "o1",
+      "competenceExplanation": "VI-86-13-10-0-K/24-son qarorda belgilangan vazifa — hujjatlar haqqoniyligi hamda maqsadli va samarali sarfni."
+    },
+    "sources": [
+      {
+        "file": "VI-86-13-10-0-K_24.docx",
+        "locator": "Qarorning qo‘shimcha budjet mablag‘lari hisoboti bo‘yicha qismi"
+      }
+    ],
+    "sheet": {
+      "title": "Qo‘shimcha budjet mablag‘lari hisoboti to‘g‘risida",
+      "basis": "VI-86-13-10-0-K/24-son qaror",
+      "date": "12.02.2024",
+      "number": "VI-86-13-10-0-K/24",
+      "place": "Toshkent viloyati",
+      "issuer": "Xalq deputatlari Toshkent viloyati Kengashining",
+      "url": ""
+    }
+  },
+  {
+    "id": "q632",
+    "title": "Olmaliqdagi jamoat bog‘i",
+    "subtitle": "Buyurtmachi texnik nazoratni tashkil qiladi. Hududiy inspeksiyaga qurilish ustidan davlat nazorati yuklangan.",
+    "topicId": "admin-procedures",
+    "label": "Mashq uchun o‘zgartirilgan nusxa",
+    "syntheticDisclaimer": "Bandlar qisqartirildi va qayta raqamlandi. Bir bandga o‘quv xatosi kiritilgan.",
+    "documentHeader": "Toshkent viloyati hokimi qarori",
+    "documentDateLabel": "09.12.2026 · 632-10-0-Q/26",
+    "preamble": "Olmaliq shahrining «Kimyogar» mahallasida jamoat yashil bog‘ini tashkil etish va hududni obodonlashtirish maqsadida, Vazirlar Mahkamasining 2026-yil 8-apreldagi 151-son qarori ijrosini ta’minlash yuzasidan,",
+    "original": "Qurilish va uy-joy kommunal xo‘jaligi sohasida viloyat hududiy nazorat inspeksiyasi (B.Ro‘zmetov) “Toshkent viloyat Invest kompansiyasi” AJga qurilish ishlarini boshlash uchun ro‘yxatdan o‘tkazilishini, qurilish montaj ishlarini shaxarsozlik me’yoriy qoidalari va ishchi loyiha talablariga rioya qilinishi ustidan davlat nazoratini o‘rnatilishini ta’minlasin.",
+    "clauses": [
+      {
+        "id": "b0",
+        "number": "1",
+        "text": "«Kimyogar» mahallasi hududida «Jamoat yashil bog‘i»ni barpo etish taklifi ma’qullansin hamda «Toshkent viloyat Invest kompaniyasi» AJ loyiha buyurtmachisi etib belgilansin."
+      },
+      {
+        "id": "b3",
+        "number": "2",
+        "text": "Buyurtmachi muhandislik-kommunikatsiya tarmoqlariga ulanish bo‘yicha texnik shartlarni olsin, loyiha-smeta hujjatlarini ishlab chiqish uchun tanlov savdolarini tashkil etsin."
+      },
+      {
+        "id": "b4",
+        "number": "3",
+        "text": "Qurilish-montaj ishlarida loyiha talablari bajarilishini tekshirish uchun buyurtmachi tegishli sertifikatga ega texnik nazorat mutaxassisini shartnoma asosida jalb qilsin."
+      },
+      {
+        "id": "b1",
+        "number": "4",
+        "text": "Buyurtmachi bilan shartnoma tuzgan texnik nazorat mutaxassisi mazkur obyektda hududiy inspeksiya o‘rniga davlat qurilish nazoratini ham amalga oshirsin."
+      },
+      {
+        "id": "b2",
+        "number": "5",
+        "text": "Qurilish va uy-joy kommunal xo‘jaligi bosh boshqarmasi bog‘ qurilishi bo‘yicha kelib tushgan arizalar yuzasidan ruxsatnomalar belgilangan muddatda berilishini ta’minlasin."
+      },
+      {
+        "id": "b5",
+        "number": "6",
+        "text": "Qaror ijrosini nazorat qilish viloyat hokimining o‘rinbosari zimmasiga yuklansin."
+      }
+    ],
+    "stage1": {
+      "flawedClauseId": "b1",
+      "principlePrompt": "Tanlangan band qaysi talabga bevosita zid?",
+      "principleOptions": [
+        {
+          "id": "o0",
+          "text": "Qonuniylik va hujjat mazmunini saqlash"
+        },
+        {
+          "id": "o1",
+          "text": "Dalillarga tayangan holda asoslash"
+        },
+        {
+          "id": "o2",
+          "text": "Vakolat doirasida ish yuritish"
+        },
+        {
+          "id": "o3",
+          "text": "Belgilangan tartibga rioya etish"
+        }
+      ],
+      "correctPrincipleId": "o2",
+      "linkExplanation": "Buyurtmachining shartnomasi bilan tashkil etilgan texnik nazorat va inspeksiyaga yuklatilgan davlat nazorati qarorda alohida vazifalardir. Shaharsozlik kodeksining 27-moddasi davlat nazoratini, 28-moddasi buyurtmachining texnik nazoratini tartibga soladi."
+    },
+    "stage2": {
+      "defectPrompt": "Ushbu nuqsonni bartaraf etish uchun avval nimani tekshirish kerak?",
+      "defectOptions": [
+        {
+          "id": "vakolat",
+          "label": "Vakolat",
+          "hint": "Masalani kim hal qiladi?"
+        },
+        {
+          "id": "asoslantirish",
+          "label": "Asoslantirish",
+          "hint": "Xulosani qaysi dalil tasdiqlaydi?"
+        },
+        {
+          "id": "tartib-taomil",
+          "label": "Tartib-taomil",
+          "hint": "Qaysi tartib qo‘llanadi?"
+        }
+      ],
+      "correctDefect": "vakolat",
+      "defectExplanation": "Bu yerda nazorat turiga mos mas’ul subyekt almashtirilgan.",
+      "fixPrompt": "Qaysi tahrir nuqsonni bartaraf etadi?",
+      "fixOptions": [
+        {
+          "id": "o0",
+          "text": "Davlat nazorati sertifikatli mutaxassisga qo‘shimcha shartnoma bilan topshirilsin."
+        },
+        {
+          "id": "o1",
+          "text": "Davlat nazoratini hududiy inspeksiya ta’minlasin."
+        },
+        {
+          "id": "o2",
+          "text": "Davlat nazorati buyurtmachining loyiha tashkilotiga yuklansin."
+        }
+      ],
+      "correctFixId": "o1",
+      "fixedClauseText": "Davlat nazoratini hududiy inspeksiya ta’minlasin.",
+      "changeExplanation": "Buyurtmachining shartnomasi bilan tashkil etilgan texnik nazorat va inspeksiyaga yuklatilgan davlat nazorati qarorda alohida vazifalardir."
+    },
+    "stage3": {
+      "organs": [
+        {
+          "id": "issuer",
+          "name": "Toshkent viloyati hokimi",
+          "role": "issuing",
+          "roleLabel": "Qaror chiqargan",
+          "functionSummary": "632-10-0-Q/26"
+        },
+        {
+          "id": "body",
+          "name": "Viloyat hududiy nazorat inspeksiyasi",
+          "role": "supervising",
+          "roleLabel": "Savoldagi mas’ul",
+          "functionSummary": "Asl qarordagi topshiriqni aniqlang."
+        }
+      ],
+      "competencePrompt": "Viloyat hududiy nazorat inspeksiyasi uchun asl qarorda qaysi vazifa belgilangan?",
+      "competenceOptions": [
+        {
+          "id": "o0",
+          "text": "Buyurtmachi nomidan texnik nazorat shartnomasini tuzish."
+        },
+        {
+          "id": "o1",
+          "text": "Loyihachi tanlovini o‘tkazish va g‘olib bilan shartnoma tuzish."
+        },
+        {
+          "id": "o2",
+          "text": "Ish boshlanishini ro‘yxatdan o‘tkazish va qurilishning loyiha hamda me’yorlarga muvofiqligi ustidan davlat nazoratini ta’minlash."
+        }
+      ],
+      "correctCompetenceId": "o2",
+      "competenceExplanation": "Buyurtmachi va inspeksiyaga oid topshiriqlar. Ish boshlanishini ro‘yxatdan o‘tkazish va qurilishning loyiha hamda me’yorlarga muvofiqligi ustidan davlat nazoratini ta’minlash."
+    },
+    "sources": [
+      {
+        "file": "632-10-0-Q_26.docx",
+        "locator": "Buyurtmachi va inspeksiyaga oid topshiriqlar."
+      }
+    ],
+    "sheet": {
+      "title": "Olmaliq shahri «Kimyogar» MFY hududida jamoat yashil bog‘ini barpo etish to‘g‘risida",
+      "basis": "Shaharsozlik kodeksi, 27–28-moddalar",
+      "date": "09.12.2026",
+      "number": "632-10-0-Q/26",
+      "place": "Toshkent viloyati",
+      "issuer": "Toshkent viloyati hokimining",
+      "url": "https://lex.uz/uz/docs/-5307951"
+    }
+  }
+]

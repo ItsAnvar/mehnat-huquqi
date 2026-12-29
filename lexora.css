@@ -110,3 +110,6 @@ body:has(#libraryHost[data-open]){overflow:hidden}
 #lexHome .lxCourtScene{align-items:center;background:#dae7f5;color:#244c76}
 .night #lexHome .lxCourtScene{background:#19314a;color:#f1cb81}
 #lexHome .lxCourtScene svg{width:88px;height:88px;stroke-width:1.25}
+
+#lexHome [data-subject=mamuriy] .lxScene{background:#e0e7ff;color:#3730a3}
+.night #lexHome [data-subject=mamuriy] .lxScene{background:#262650;color:#c7d2fe}

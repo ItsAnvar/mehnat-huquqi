@@ -206,7 +206,8 @@ assert.equal(stats.top[0].name,'Sinov');
  assert.equal((await read('')).status,401);
  assert.equal((await read(web.token)).status,401);
  assert.equal((await read(a.token)).status,401);
- for(const bad of ['mehnat','all','jpk','mamuriy','fuqarolik','unknown','__proto__','constructor',[subject],null]){
+ assert.equal((await api('subject',{subject:'mamuriy'},cUser.token)).status,200);
+ for(const bad of ['mehnat','all','jpk','fuqarolik','unknown','__proto__','constructor',[subject],null]){
    assert.equal((await api('subject',{subject:bad},cUser.token)).status,404);
  }
  for(const path of ['login','admin/overview','writing','profile','report','materials','durak']){

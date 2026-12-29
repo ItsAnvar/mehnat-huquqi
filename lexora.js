@@ -9,7 +9,9 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust}){
     el(id+'Bar').style.width=percent+'%';
   }
   const note=course('notariat','Notariat'),crime=course('jinoyat','Jinoyat huquqi'),court=course('sud','Sud hokimiyati');
+  const administrative=course('mamuriy','Ma’muriy huquq');
   function paint(){
+    bar('lexAdminLaw',administrative.count(),199,'ta mashq bajarildi',administrative.error);
     const m=summary();
     bar('lexWork',m.tests.answered,m.tests.total,'ta test ishlandi');
     bar('lexNote',note.count(),85,'ta mashq bajarildi',note.error);
@@ -17,9 +19,9 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust}){
     bar('lexSud',court.count(),177,'ta mashq bajarildi',court.error);
   }
   function course(subject,title){
-    const jk=subject==='jinoyat',sud=subject==='sud',prefix=jk?'jinoyat':sud?'sud':'notary';
+    const adminLaw=subject==="mamuriy",jk=subject==='jinoyat',sud=subject==='sud',prefix=adminLaw?subject:jk?'jinoyat':sud?'sud':'notary';
     const trigger=document.querySelector('[data-subject='+subject+']');
-    const key=user?'lexora.'+subject+'.'+user.user.id:jk?'lexora:jinoyat:guest:progress':sud?'lexora_sud_v1':'yuridik_platforma_v1';
+    const key=user?'lexora.'+subject+'.'+user.user.id:adminLaw?'mamuriy.guest.v1':jk?'lexora:jinoyat:guest:progress':sud?'lexora_sud_v1':'yuridik_platforma_v1';
     const themeKey=key+'.dark';
     let serial=0;
     const cache=local.read(key+'.pending');
@@ -30,9 +32,11 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust}){
     }
     function status(text){
       el('lexStatus').textContent=text;
-      if(!jk&&!sud)post('notary-status',{text});
+      if(adminLaw)post('mamuriy-status',{text});
+      else if(!jk&&!sud)post('notary-status',{text});
     }
     function totals(){
+      if(adminLaw)return [350,375,377,411,347,366,619,635,36,56,57,58,868,8612,8613,632].filter(id=>data?.decisionProgress?.['q'+id]?.currentStage==='done').length + Object.values(data?.attempts||{}).filter(a=>a.kind!=='decision'&&a.itemId!=='orig-064'&&(a.firstAttemptCorrect||a.correctedLater)).length;
       if(sud)return Object.keys(data?.answers||{}).length;
       if(jk)return Object.keys(data?.exercises||{}).length;
       const p=data?.subjects?.notariat;
@@ -100,7 +104,7 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust}){
       if(conflict)return promptConflict();
       active=controls;serial=0;
       frame=document.createElement('iframe');
-      frame.id='lexFrame';frame.title='Lexora · '+title;frame.src=sud?'/sud/':'/'+subject+'.html';
+      frame.id='lexFrame';frame.title=title;frame.src=adminLaw?'/mamuriy/':sud?'/sud/':'/'+subject+'.html';
       document.body.appendChild(frame);adjust();
     }
 
@@ -109,7 +113,12 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust}){
       const msg=e.data||{},dark=document.documentElement.classList.contains('night');
       if(msg.type===prefix+'-close')return close();
       if(msg.type===prefix+'-results')return results();
-      if(sud){
+      if(adminLaw){
+        if(msg.type==='mamuriy-ready')return post('mamuriy-init',{data,cloud:!!user,dark:local.read(themeKey)??dark});
+        if(msg.type==='mamuriy-theme')return local.put(themeKey,msg.data==='dark');
+        if(msg.type!=='mamuriy-save'||msg.data?.schemaVersion!==1)return;
+        data=msg.data;
+      }else if(sud){
         if(msg.source!=='lexora-sud')return;
         if(msg.type==='sud-ready')return post('sud-init',{payload:{progress:data,cloud:!!user,theme:data?.theme||(dark?'dark':'light')}});
         if(msg.type==='sud-library'){
@@ -169,15 +178,17 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust}){
       (crime.ready?line('Bajarilgan mashqlar',crime.count()+' / 620')+line('Yechilgan kazuslar',solved+' / 13')+line('Takrorlash uchun',exercises.filter(r=>r.mistakeActive).length):'<p>'+(crime.error||'Natijalar yuklanmoqda…')+'</p>')+
       '</div><div class="lxTotals"><strong>Sud hokimiyati</strong>'+
       (court.ready?line('Bajarilgan mashqlar',court.count()+' / 177')+line('Imtihon urinishlari',court.data?.examHistory?.length||0):'<p>'+(court.error||'Natijalar yuklanmoqda…')+'</p>')+
+      '</div><div class="lxTotals"><strong>Ma’muriy huquq</strong>'+
+      (administrative.ready?line('Bajarilgan mashqlar',administrative.count()+' / 199'):'<p>Natijalar yuklanmoqda…</p>')+
       '</div><button class="border wide" id="lxDetailed">Mehnat huquqi statistikasi</button>');
     el('lxDetailed').onclick=()=>{el('closeBtn').click();active?.close();openStats()};
-    const pending=[note,crime,court].filter(c=>!c.ready&&!c.error);
+    const pending=[note,crime,court,administrative].filter(c=>!c.ready&&!c.error);
     if(pending.length)Promise.all(pending.map(c=>c.load())).then(()=>{
       if(el('lxDetailed')&&el('dt').closest('dialog').open){el('closeBtn').click();results()}
     });
   }
   el('lexResults').onclick=results;
-  paint();note.load();crime.load();court.load();
+  paint();note.load();crime.load();court.load();administrative.load();
   return {paint,back(){if(!active)return false;active.back();return true}};
 }
 
