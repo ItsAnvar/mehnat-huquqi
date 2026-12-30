@@ -175,23 +175,18 @@ async function run(){
   function homePage(){
     const returning=el('lexHome').hidden&&!document.body.classList.contains('lxGames');
     persistActivity();
-    function restore(){
-      showArea('home');
-      window.scrollTo({top:returning?homeScroll:0,behavior:'instant'});
-      if(returning)workCard.focus({preventScroll:true});
-    }
-    if(returning)motion.course(workCard,true,restore);
-    else restore();
+    showArea('home');
+    window.scrollTo({top:returning?homeScroll:0,behavior:'instant'});
+    if(returning)workCard.focus({preventScroll:true});
   }
   el('lexBack').onclick=homePage;
   el('lexGames').onclick=()=>page('play');
   const workCard=document.querySelector('[data-subject=mehnat]');
   workCard.onclick=()=>{
     homeScroll=window.scrollY;
-    motion.course(workCard,false,()=>{
-      if(!el('game').hidden)page('tests');else showArea('mehnat');
-      window.scrollTo({top:0,behavior:'instant'});
-    });
+    motion.settle();
+    if(!el('game').hidden)page('tests');else showArea('mehnat');
+    window.scrollTo({top:0,behavior:'instant'});
   };
   // ORIGINAL
 

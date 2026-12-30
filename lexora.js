@@ -120,32 +120,16 @@ function createHomeMotion(home,theme){
       root.style.removeProperty('--lx-theme-origin');
     });
   }
-  function bounds(card){
-    const r=card.getBoundingClientRect();
-    const edges=[r.top,innerWidth-r.right,innerHeight-r.bottom,r.left];
-    root.style.setProperty('--lx-shape','inset('+edges.map(n=>Math.round(n)+'px').join(' ')+' round 21px)');
-  }
-  function canTransition(){
-    return !reduce.matches&&document.startViewTransition&&!document.hidden;
-  }
-  function course(card,back,update){
-    if(!canTransition())return update();
-    if(!back)bounds(card);
-    run(back?'back':'enter',()=>{
-      update();
-      if(back)bounds(card);
-    });
-  }
   const toggle=theme.onclick;
   theme.onclick=event=>{
-    if(home.hidden||!canTransition())return toggle.call(theme,event);
+    if(home.hidden||reduce.matches||!document.startViewTransition||document.hidden)return toggle.call(theme,event);
     const r=theme.getBoundingClientRect();
     const x=Math.round(r.left+r.width/2),y=Math.round(r.top+r.height/2);
     root.style.setProperty('--lx-theme-origin',x+'px '+y+'px');
     root.style.setProperty('--lx-shape','circle(0px at '+x+'px '+y+'px)');
     run('theme',()=>toggle.call(theme,event));
   };
-  return {intro,course};
+  return {intro,settle};
 }
 
 function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust,motion}){
@@ -206,12 +190,10 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust,moti
       }
       requestAnimationFrame(()=>{
         if(view!==frame||!notice)return;
-        motion.course(trigger,false,()=>{
-          if(view!==frame)return;
-          endOpening();
-          view.style.opacity='';
-          view.inert=false;
-        });
+        motion.settle();
+        endOpening();
+        view.style.opacity='';
+        view.inert=false;
       });
     }
     function close(){
@@ -305,11 +287,7 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust,moti
         const view=frame;
         requestAnimationFrame(()=>requestAnimationFrame(()=>reveal(view)));
       }
-      if(msg.type===prefix+'-close'){
-        if(notice)return close();
-        const leaving=frame;
-        return motion.course(trigger,true,()=>{if(frame===leaving)close()});
-      }
+      if(msg.type===prefix+'-close')return close();
       if(msg.type===prefix+'-results')return results();
       if(adminLaw){
         if(msg.type==='mamuriy-ready')return post('mamuriy-init',{data,cloud:!!user,dark:local.read(themeKey)??dark});

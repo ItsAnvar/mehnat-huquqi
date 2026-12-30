@@ -243,21 +243,8 @@ html[data-home-motion]::view-transition-old(root),
 html[data-home-motion]::view-transition-new(root){
   animation:none;mix-blend-mode:normal;
 }
-html[data-home-motion="enter"]::view-transition-new(root),
-html[data-home-motion="back"]::view-transition-old(root){
-  z-index:1;animation:lxExpand .36s cubic-bezier(.22,.82,.24,1) both;
-}
-html[data-home-motion="back"]::view-transition-old(root){
-  animation-direction:reverse;animation-duration:.29s;animation-timing-function:cubic-bezier(.65,0,.74,.4);
-}
 html[data-home-motion="theme"]::view-transition-new(root){
   z-index:1;animation:lxRevealTheme .48s cubic-bezier(.35,0,.2,1) both;
-}
-html[data-home-motion] #lexFrame {transition:none}
-@keyframes lxExpand {
-  from {clip-path:var(--lx-shape);opacity:.36}
-  38% {opacity:1}
-  to {clip-path:inset(0 0 0 0 round 0);opacity:1}
 }
 @keyframes lxRevealTheme {
   from {clip-path:var(--lx-shape)}
