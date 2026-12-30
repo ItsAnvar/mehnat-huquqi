@@ -26,7 +26,129 @@ function animateResults(root){
   requestAnimationFrame(tick);
 }
 
-function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust}){
+// Capture the card bounds before opening, and again after restoring the home scroll.
+function createHomeMotion(home,theme){
+  const root=document.documentElement;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const pointer=matchMedia('(hover: hover) and (pointer: fine)');
+  const cards=[...home.querySelectorAll('.lxCourse')];
+  let transition=null;
+  let hovered=null;
+  let sweep=null;
+  const arrivals=[];
+  const shineFrames=[{transform:'translateX(-110%)'},{transform:'translateX(110%)'}];
+  let visibleCards;
+
+  function resetTilt(){
+    if(!hovered)return;
+    hovered.style.removeProperty('--pitch');
+    hovered.style.removeProperty('--yaw');
+    hovered.classList.remove('lxTilt');
+    hovered=null;
+    sweep?.cancel();
+  }
+  function finishIntro(){
+    for(const animation of arrivals)animation.cancel();
+    arrivals.length=0;
+  }
+  for(const card of cards){
+    const sheen=document.createElement('span');
+    sheen.className='lxSheen';
+    sheen.setAttribute('aria-hidden','true');
+    card.append(sheen);
+    card.addEventListener('pointermove',event=>{
+      if(event.pointerType!=='mouse'||!pointer.matches||reduce.matches||event.buttons||transition)return;
+      if(hovered!==card){
+        resetTilt();
+        hovered=card;
+        card.classList.add('lxTilt');
+        sweep=sheen.animate(shineFrames,
+          {duration:720,easing:'ease-out'});
+      }
+      const box=card.getBoundingClientRect();
+      const x=(event.clientX-box.left)/box.width-.5;
+      const y=(event.clientY-box.top)/box.height-.5;
+      card.style.setProperty('--pitch',(-y*6).toFixed(2)+'deg');
+      card.style.setProperty('--yaw',(x*7).toFixed(2)+'deg');
+    });
+    card.addEventListener('pointerleave',resetTilt);
+    card.addEventListener('pointercancel',resetTilt);
+  }
+  window.addEventListener('blur',resetTilt);
+  function settle(){
+    resetTilt();
+    finishIntro();
+    transition?.skipTransition();
+  }
+  reduce.addEventListener?.('change',()=>{
+    visibleCards?.disconnect();
+    settle();
+  });
+  window.addEventListener('resize',settle);
+  function intro(){
+    if(reduce.matches||home.hidden)return;
+    const items=[...cards,...home.querySelectorAll('.lxMore button')];
+    if(!pointer.matches&&window.IntersectionObserver){
+      visibleCards=new IntersectionObserver(entries=>{
+        for(const entry of entries){
+          if(entry.intersectionRatio<.35||reduce.matches)continue;
+          visibleCards.unobserve(entry.target);
+          const sheen=entry.target.querySelector('.lxSheen');
+          arrivals.push(sheen.animate(shineFrames,{duration:860,delay:240,easing:'ease-in-out'}));
+        }
+      },{threshold:.35});
+      cards.forEach(card=>visibleCards.observe(card));
+    }
+    items.forEach((item,index)=>{
+      arrivals.push(item.animate([
+        {opacity:0,transform:'translateY(13px) scale(.986)'},
+        {opacity:1,transform:'none'}
+      ],{duration:290,delay:index*68,fill:'backwards',easing:'cubic-bezier(.2,.74,.25,1)'}));
+    });
+  }
+  function run(kind,update){
+    settle();
+    root.dataset.homeMotion=kind;
+    const current=document.startViewTransition(update);
+    transition=current;
+    current.ready.catch(()=>{}); // Interrupted by Back or an orientation change.
+    current.finished.finally(()=>{
+      if(transition!==current)return;
+      transition=null;
+      delete root.dataset.homeMotion;
+      root.style.removeProperty('--lx-shape');
+      root.style.removeProperty('--lx-theme-origin');
+    });
+  }
+  function bounds(card){
+    const r=card.getBoundingClientRect();
+    const edges=[r.top,innerWidth-r.right,innerHeight-r.bottom,r.left];
+    root.style.setProperty('--lx-shape','inset('+edges.map(n=>Math.round(n)+'px').join(' ')+' round 21px)');
+  }
+  function canTransition(){
+    return !reduce.matches&&document.startViewTransition&&!document.hidden;
+  }
+  function course(card,back,update){
+    if(!canTransition())return update();
+    if(!back)bounds(card);
+    run(back?'back':'enter',()=>{
+      update();
+      if(back)bounds(card);
+    });
+  }
+  const toggle=theme.onclick;
+  theme.onclick=event=>{
+    if(home.hidden||!canTransition())return toggle.call(theme,event);
+    const r=theme.getBoundingClientRect();
+    const x=Math.round(r.left+r.width/2),y=Math.round(r.top+r.height/2);
+    root.style.setProperty('--lx-theme-origin',x+'px '+y+'px');
+    root.style.setProperty('--lx-shape','circle(0px at '+x+'px '+y+'px)');
+    run('theme',()=>toggle.call(theme,event));
+  };
+  return {intro,course};
+}
+
+function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust,motion}){
   const user=ctx.login;
   let active=null;
   function bar(id,n,total,label,error){
@@ -83,10 +205,13 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust}){
         return;
       }
       requestAnimationFrame(()=>{
-        if(view!==frame)return;
-        endOpening();
-        view.style.opacity='';
-        view.inert=false;
+        if(view!==frame||!notice)return;
+        motion.course(trigger,false,()=>{
+          if(view!==frame)return;
+          endOpening();
+          view.style.opacity='';
+          view.inert=false;
+        });
       });
     }
     function close(){
@@ -180,7 +305,11 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust}){
         const view=frame;
         requestAnimationFrame(()=>requestAnimationFrame(()=>reveal(view)));
       }
-      if(msg.type===prefix+'-close')return close();
+      if(msg.type===prefix+'-close'){
+        if(notice)return close();
+        const leaving=frame;
+        return motion.course(trigger,true,()=>{if(frame===leaving)close()});
+      }
       if(msg.type===prefix+'-results')return results();
       if(adminLaw){
         if(msg.type==='mamuriy-ready')return post('mamuriy-init',{data,cloud:!!user,dark:local.read(themeKey)??dark});

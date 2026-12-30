@@ -159,10 +159,11 @@ async function run(){
   const state=ctx.initial;
   await loadPublished(state);
   let statsEngine=null,statsUI=null,adjustTgBack=null;
-  let platform;
+  let platform,motion;
+  let homeScroll=0;
   function showArea(area){
     const home=area==='home';
-    if(!home&&!el('lexHome').hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    if(area==='games'&&!el('lexHome').hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
       document.querySelector('main.wrap')?.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:230,easing:'ease-out'});
     }
     el('lexHome').hidden=!home;
@@ -172,13 +173,25 @@ async function run(){
     adjustTgBack?.();
   }
   function homePage(){
-    persistActivity();showArea('home');window.scrollTo(0,0);
+    const returning=el('lexHome').hidden&&!document.body.classList.contains('lxGames');
+    persistActivity();
+    function restore(){
+      showArea('home');
+      window.scrollTo({top:returning?homeScroll:0,behavior:'instant'});
+      if(returning)workCard.focus({preventScroll:true});
+    }
+    if(returning)motion.course(workCard,true,restore);
+    else restore();
   }
   el('lexBack').onclick=homePage;
   el('lexGames').onclick=()=>page('play');
-  document.querySelector('[data-subject=mehnat]').onclick=()=>{
-    if(!el('game').hidden)page('tests');else showArea('mehnat');
-    window.scrollTo(0,0);
+  const workCard=document.querySelector('[data-subject=mehnat]');
+  workCard.onclick=()=>{
+    homeScroll=window.scrollY;
+    motion.course(workCard,false,()=>{
+      if(!el('game').hidden)page('tests');else showArea('mehnat');
+      window.scrollTo({top:0,behavior:'instant'});
+    });
   };
   // ORIGINAL
 
@@ -396,7 +409,8 @@ async function run(){
       catch{list.textContent='Murojaatlar yuklanmadi.'}
     };
   }
-  platform=createLexora({ctx,api,local,el,popup,icon,summary:()=>({
+  motion=createHomeMotion(el('lexHome'),el('theme'));
+  platform=createLexora({ctx,api,local,el,popup,icon,motion,summary:()=>({
     tests:statsEngine.compute(state).tests,cases:caseBank.length,termBest:state.termBest||0,
     solved:Object.values(state.kazuslarV2?.work||{}).filter(w=>w.done).length
   }),openStats:()=>statsUI.open('overview'),adjust:()=>adjustTgBack?.()});
@@ -426,6 +440,7 @@ async function run(){
   sync.activate(state);
   document.body.classList.remove('loading');
   el('loader').hidden=true;
+  motion.intro();
   function attachTelegram(){
     const tg=window.Telegram?.WebApp;
     if(!tg)return;
