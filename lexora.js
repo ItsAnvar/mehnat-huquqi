@@ -42,7 +42,28 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust}){
       const p=data?.subjects?.notariat;
       return (p?.audit?.foundErrors?.length||0)+['tests','simulator','competency','deadlines','algorithm'].reduce((n,k)=>n+(p?.[k]?.completed?.length||0),0)+(p?.blitz?.plays>0?1:0);
     }
+    let notice,deadline;
+    function endOpening(){
+      clearTimeout(deadline);
+      notice?.remove();
+      notice=null;
+    }
+    function reveal(view){
+      // Allow the child to apply its saved theme and render after init.
+      if(view!==frame||!notice)return;
+      if(!view.contentDocument?.body?.innerText.trim()){
+        setTimeout(()=>reveal(view),60);
+        return;
+      }
+      requestAnimationFrame(()=>{
+        if(view!==frame)return;
+        endOpening();
+        view.style.opacity='';
+        view.inert=false;
+      });
+    }
     function close(){
+      endOpening();
       if(frame){frame.remove();frame=null;active=null;adjust();trigger.focus({preventScroll:true})}
       paint();
     }
@@ -105,12 +126,33 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust}){
       active=controls;serial=0;
       frame=document.createElement('iframe');
       frame.id='lexFrame';frame.title=title;frame.src=adminLaw?'/mamuriy/':sud?'/sud/':'/'+subject+'.html';
-      document.body.appendChild(frame);adjust();
+      frame.style.opacity='0';
+      frame.inert=true;
+      notice=document.createElement('button');
+      notice.type='button';
+      const label=document.createElement('span');
+      notice.appendChild(label);
+      label.textContent=title+' ochilmoqda… Bekor qilish';
+      notice.style.cssText='position:fixed;inset:0;z-index:9999;border:0;background:transparent;color:transparent;cursor:progress';
+      notice.onclick=close;
+      const pending=notice;
+      setTimeout(()=>{
+        if(notice===pending)label.style.cssText='position:absolute;inset:auto 5% 12%;width:90%;padding:14px;border-radius:16px;background:#075f54;color:white;font:inherit;cursor:pointer';
+      },450);
+      deadline=setTimeout(()=>{
+        close();
+        status(title+' ochilmadi. Ulanishni tekshirib, qayta urinib ko‘ring.');
+      },25000);
+      document.body.append(frame,notice);adjust();
     }
 
     window.addEventListener('message',e=>{
       if(!frame||e.origin!==location.origin||e.source!==frame.contentWindow)return;
       const msg=e.data||{},dark=document.documentElement.classList.contains('night');
+      if(msg.type===prefix+'-ready'){
+        const view=frame;
+        requestAnimationFrame(()=>requestAnimationFrame(()=>reveal(view)));
+      }
       if(msg.type===prefix+'-close')return close();
       if(msg.type===prefix+'-results')return results();
       if(adminLaw){
@@ -160,7 +202,7 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust}){
     });
     trigger.onclick=open;
     window.addEventListener('online',()=>{if(ready)flush();else load()});
-    const controls={load,close,back:()=>post(prefix+'-back'),count:()=>ready?totals():null,
+    const controls={load,close,back:()=>notice?close():post(prefix+'-back'),count:()=>ready?totals():null,
       get data(){return data},get error(){return error},get ready(){return ready}};
     return controls;
   }
