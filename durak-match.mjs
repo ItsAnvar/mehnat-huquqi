@@ -50,7 +50,8 @@ export async function matchmaking({db,sql,id,body,reply,err,time=Date.now()}){
    const {size,lane}=seat;
    if((!voting(op)&&!['start','poll'].includes(op))||seat.seen<time-queueLife)return idle();
    if(time-seat.seen>6000)await sql('UPDATE hd_seats SET seen=? WHERE uid=? AND room IS NULL',time,id).run();
-   const roster=(await sql(`SELECT q.uid AS id,coalesce(nullif(json_extract(u.profile,'$.telegramName'),''),'Talaba') AS name,q.host,q.joined,v.ballot
+   const roster=(await sql(`SELECT q.uid AS id,coalesce(nullif(json_extract(u.profile,'$.telegramName'),''),'Talaba') AS name,
+     json_extract(u.profile,'$.telegramPhoto') AS photo,q.host,q.joined,v.ballot
      FROM hd_seats q JOIN users u ON u.id=q.uid LEFT JOIN hd_bot_votes v ON v.uid=q.uid AND v.expires>?
      WHERE q.room IS NULL AND q.seen>=? AND q.lane=? AND q.size=? ORDER BY q.host DESC,q.joined,q.rowid LIMIT ?`,time,time-queueLife,lane,size,size).all()).results;
    const waitMs=Math.max(0,(roster[0]?.joined??time)+waitTime-time);
@@ -84,8 +85,13 @@ export async function matchmaking({db,sql,id,body,reply,err,time=Date.now()}){
    }
    seat=await getSeat();
    if(!seat)return idle();
-   if(!seat.room)return reply({phase:'wait',count:Math.max(1,Math.min(size-1,roster.length)),size,code:lane,
-     waitMs,ballot,approved:voters.length,consented:voters.includes(id)});
+   if(!seat.room){
+     const me=roster.findIndex(p=>p.id===id);
+     // A concurrent join can leave this player queued behind another full table.
+     const players=me<0?[]:roster.map(({name,photo})=>({name,photo}));
+     return reply({phase:'wait',players,me:Math.max(0,me),count:players.length||1,size,code:lane,
+       waitMs,ballot,approved:voters.length,consented:voters.includes(id)});
+   }
  }
  if(!seat.state||seat.updated<time-gameLife)return idle();
  const polling=voting(op)||['poll','start','cancel'].includes(op);

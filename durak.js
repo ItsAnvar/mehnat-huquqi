@@ -61,6 +61,15 @@ function exit(){
 addEventListener('message',e=>{
  if(e.origin!==location.origin||e.source!==parent)return;
  const {type}=e.data||{};
+ if(type==='hd-identity'){
+   human.photo=e.data.photo;
+   human.name=e.data.name;
+   if(g&&solo){
+     const current=$('.me .avatar');
+     if(current)current.outerHTML=portrait(g.players[g.me],g.me);
+   }
+   return;
+ }
  if(type==='hd-back')return exit();
  if(type==='hd-result'&&!solo)receive(e.data);
 });
@@ -82,15 +91,60 @@ function receive({id,value,error}){
  until=Date.now()+(value.ms||0);
  if(value.phase==='wait')waitUntil=Date.now()+value.waitMs;
  if(g&&g.phase===value.phase&&g.match===value.match&&g.rev===value.rev&&g.count===value.count&&
+    (value.phase!=='wait'||(g.me===value.me&&JSON.stringify(g.players)===JSON.stringify(value.players)))&&
     g.ballot===value.ballot&&g.approved===value.approved&&g.consented===value.consented)return;
  if(g?.log&&value.log?.[0]!==g.log[0]&&value.log?.length)toast(value.log[0]);
  if(modal.open&&(value.phase==='end'||g?.phase==='wait'))modal.close();
  updateTable(value,op)
 }
+const photoFailures=new Set();
+app.addEventListener('error',event=>{
+ const img=event.target;
+ if(img.matches?.('.avatar img')){
+   photoFailures.add(img.src);
+   img.remove();
+ }
+},true);
+function portrait(player,index){
+ const tone=['#a46738','#78469e','#187d81','#137555'][index];
+ const icon=player.bot?'<svg aria-hidden="true"><use href="#robot"/></svg>':esc(Array.from(player.name||'?')[0]);
+ const url=player.photo||(index===g.me?human.photo:'');
+ const image=!player.bot&&url&&!photoFailures.has(url)
+   ?'<img alt="" referrerpolicy="no-referrer" src="'+esc(url)+'">':'';
+ return '<div class="avatar" data-player="'+index+'"><b style="--tone:'+tone+'">'+icon+image+'</b></div>';
+}
+function waitingPlaces(){
+ return Array.from({length:g.size},(_,i)=>{
+   const player=g.players?.[i]||(i===g.me?human:null);
+   const name=i===g.me?'Siz':player?.name;
+   const face=player?portrait(player,i):'<div class="vacant" aria-hidden="true"><i></i><i></i><i></i></div>';
+   return '<div class="place '+(i===g.me?'mine':'')+'">'+face+'<small>'+esc(name||'Kutilmoqda')+'</small></div>';
+ }).join('');
+}
+function moveToTable(origins){
+ if(reduced())return;
+ for(const node of app.querySelectorAll('.board .avatar')){
+   const to=rect(node),from=origins[node.dataset.player];
+   const x=(from?from.left+from.width/2:innerWidth/2)-(to.left+to.width/2);
+   const y=(from?from.top+from.height/2:innerHeight/2)-(to.top+to.height/2);
+   // A fixed copy travels above the cards without shifting the turn timer.
+   const copy=node.cloneNode(true);
+   copy.classList.add('arriving');
+   copy.setAttribute('aria-hidden','true');
+   Object.assign(copy.style,{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px'});
+   document.body.append(copy);
+   node.style.visibility='hidden';
+   const motion=copy.animate([
+    {transform:'translate('+x+'px,'+y+'px) scale('+(from?from.width/to.width:0.6)+')',opacity:from?1:0},
+    {transform:'none',opacity:1}
+   ],{duration:460,easing:'cubic-bezier(.2,.72,.23,1)'});
+   motion.oncancel=motion.onfinish=()=>{copy.remove();node.style.visibility=''};
+ }
+}
 function seat(i){
  const p=g.players[i];if(!p)return '<div class="seat">+ &nbsp; Ishtirokchi kutilmoqda…</div>';
  const turn=i===g.turn;
- return `<div class="seat ${turn?'active':''}"><div class="avatar"><b style="--tone:${['#a46738','#78469e','#187d81','#137555'][i]}">${p.bot?'<svg aria-hidden="true"><use href="#robot"/></svg>':esc(Array.from(p.name)[0]||'?')}</b></div>
+ return `<div class="seat ${turn?'active':''}">${portrait(p,i)}
  <div><strong>${esc(p.name)}${i===g.me&&!solo?' · Siz':''}</strong><small>${p.bot?'Bot · ':''}${turn?'<span id="clock"></span> · ':''}${g.phase==='wait'?'Tayyor':g.order.includes(i)?(g.order.indexOf(i)+1)+'-o‘rin':i===g.defend?'Himoya':g.attack===i?'Hujum':'Yordamchi'}</small></div></div>`;
 }
 function foe(i){
@@ -122,12 +176,28 @@ function draw(){
  const p=g.players?.[g.me];
 
  if(g.phase==='wait'){
- app.innerHTML=`<div class="enter" id="waiting"><div class="brand">LEXORA · HUQUQIY DURAK</div>${crest}
- <h1>Raqiblar kutilmoqda</h1><div class="slots">${Array.from({length:g.size},(_,i)=>i).map(i=>'<b class="'+(i<g.count?'ready':'')+'">'+(i===0?'Siz':i<g.count?'✓':'…')+'</b>').join('')}</div>
- <strong role="status">${g.count} / ${g.size} o‘yinchi</strong><p>Yana ${g.size-g.count} kishi qo‘shilsa, o‘yin boshlanadi.</p>
+ const places=waitingPlaces();
+ const last=$('#waiting');
+ if(last){
+   const row=last.querySelector('.places');
+   if(row.dataset.seats!==places){
+     row.innerHTML=places;
+     row.dataset.seats=places;
+   }
+   last.querySelector('[role=status]').textContent=g.count+' / '+g.size+' o‘yinchi';
+   last.querySelector('.remaining').textContent='Yana '+(g.size-g.count)+' kishi qo‘shilsa, o‘yin boshlanadi.';
+   last.querySelector('.botOffer').outerHTML=botOffer();
+   return;
+ }
+ app.innerHTML=`<div class="enter" id="waiting">
+ <div class="brand">HUQUQIY DURAK</div>
+ <h1>Raqiblar kutilmoqda</h1>
+ <div class="places">${places}</div>
+ <strong role="status">${g.count} / ${g.size} o‘yinchi</strong><p class="remaining">Yana ${g.size-g.count} kishi qo‘shilsa, o‘yin boshlanadi.</p>
  ${g.code?'<button class="cta" data-a="share">Do‘stni taklif qilish</button><p>Taklif kodi <button data-a="copy" class="gold">'+esc(g.code)+'</button></p><p><small>Kodni nusxalash uchun bosing. O‘yin boshlanguncha shu oynani ochiq qoldiring.</small></p>':''}
  ${botOffer()}
- <button data-a="rules">Qoidalar</button> <button data-a="cancelWait">Navbatdan chiqish</button></div>`;return
+ <button data-a="rules">Qoidalar</button> <button data-a="cancelWait">Navbatdan chiqish</button></div>`;
+ $('.places').dataset.seats=places;return
  }
  if(g.phase==='end'){
   app.innerHTML=`<div class="enter">${crest}<h1>${g.left!=null?'O‘yin to‘xtadi':'Partiya tugadi'}</h1>
@@ -199,8 +269,11 @@ function updateTable(next,op){
  const prev=g,open=$('.center .paper'),raised=$('.raised'),stock=$('.stock .back');
  const play=op==='play'&&raised&&prev?.turn===prev?.me;
  const from=rect(raised),center=rect(open||$('.center')),deck=rect(stock);
- const origin=prev?.players?seatRect(prev.turn):null;
+ const origin=prev?.hand?seatRect(prev.turn):null;
+ const arriving=(!prev||prev.phase==='wait')&&next.hand&&next.phase!=='end';
+ const origins=arriving?Array.from(app.querySelectorAll('.place'),slot=>rect(slot.firstElementChild)):[];
  g=next;selected=-1;draw();
+ if(arriving)moveToTable(origins);
  if(!prev?.hand||!g.hand||reduced()||g.rev!==prev.rev+1||g.phase==='end')return;
  const defending=prev.phase==='defend',won=defending&&g.players[prev.defend].xp>prev.players[prev.defend].xp;
  const take=defending&&g.phase!=='defend'&&!won;
@@ -256,6 +329,7 @@ app.onclick=async e=>{
 app.innerHTML='<div class="enter">'+crest+'<h1>Ulanmoqda…</h1></div>';
 if(parent===window)app.innerHTML='<div class="enter"><a class="gold" href="/">Ilovaga qaytish</a></div>';
 else{
+ send('hd-identity');
  if(mode==='resume')move('poll');else start();
  const poll=()=>{if(g&&!document.hidden&&g.phase!=='end'&&(!solo||Date.now()>=until))move('poll')};
  setInterval(poll,solo?150:1600);setInterval(clock,250);document.addEventListener('visibilitychange',poll)

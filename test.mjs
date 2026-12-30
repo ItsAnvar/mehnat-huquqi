@@ -18,8 +18,8 @@ const DB={
 const bot='8183589302';
 const keys=await crypto.subtle.generateKey('Ed25519',true,['sign','verify']);
 const pub=Buffer.from(await crypto.subtle.exportKey('raw',keys.publicKey)).toString('hex');
-async function signed(id,age=0,first_name='Sinov',last_name=''){
-  const p=new URLSearchParams({user:JSON.stringify({id,first_name,last_name,username:'other_handle'}),auth_date:Math.floor(Date.now()/1000)-age,query_id:'abc'});
+async function signed(id,age=0,first_name='Sinov',last_name='',photo_url){
+  const p=new URLSearchParams({user:JSON.stringify({id,first_name,last_name,photo_url,username:'other_handle'}),auth_date:Math.floor(Date.now()/1000)-age,query_id:'abc'});
   const msg=bot+':WebAppData\nauth_date='+p.get('auth_date')+'\nquery_id=abc\nuser='+p.get('user');
   p.set('signature',Buffer.from(await crypto.subtle.sign('Ed25519',keys.privateKey,Buffer.from(msg))).toString('base64url'));
   p.set('hash','unused');return p.toString();
@@ -31,6 +31,10 @@ async function api(path,data,token='',origin='https://test.local'){
   const r=await worker.fetch(req,{BOT_ID:bot,DB});
   return {status:r.status,...await r.json()};
 }
+const avatarUrl='https://t.me/i/userpic/320/test.jpg';
+const pictured=await signed(937,0,'Nodira','',avatarUrl);
+assert.equal((await auth(pictured,bot)).photo,avatarUrl);
+assert.equal((await auth(await signed(938,0,'Ali','','https://t.me.example.com/i/userpic/320/test.jpg'),bot)).photo,undefined);
 const raw=await signed(101);
 assert.equal(await verify(raw,bot),null);
 assert.equal(await auth(raw,'123'),null);
@@ -351,6 +355,17 @@ console.log('CMS ruxsatlari, qoralama, nashr, yashirish, versiyalar va tiklash t
 
 {
  const cards=(await import('./durak-cards.mjs')).default;
+ const host=await panel('login',{initData:pictured});
+ assert.equal(host.profile.telegramPhoto,undefined);
+ const room=await panel('durak',{op:'start',size:2,private:true},host.token);
+ assert.deepEqual(room.players,[{name:'Nodira',photo:avatarUrl}]);
+ const guest=await login(938);
+ const pairView=await panel('durak',{op:'start',code:room.code},guest.token);
+ assert.equal(pairView.players[0].photo,avatarUrl);
+ assert.equal(pairView.players[1].photo,null);
+ await panel('durak',{op:'leave',match:pairView.match},guest.token);
+ await login(937);
+ assert.equal(sql.prepare("SELECT json_extract(profile,'$.telegramPhoto') AS photo FROM users WHERE id='937'").get().photo,null);
  const players=await Promise.all([931,932,933,934,935,936].map(async id=>(await panel('login',{initData:await signed(id)})).token));
  const game=(i,op,b={})=>panel('durak',{op,...b},players[i]);
  assert.equal((await panel('durak',{op:'start'})).status,401);

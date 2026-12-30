@@ -6,7 +6,7 @@ function shuffle(list){
 const suits=[...new Set(cards.map(c=>c.suit))];
 const byId=new Map(cards.map(c=>[c.id,c]));
 const card=id=>byId.get(id);
-const member=u=>({uid:u.id,name:u.name,hand:[],xp:0,help:true,bot:u.bot||false});
+const member=u=>({uid:u.id,name:u.name,photo:u.photo||null,hand:[],xp:0,help:true,bot:u.bot||false});
 const levels={
  easy:{name:'Talaba',accuracy:50,min:4000,max:7000},
  normal:{name:'Advokat',accuracy:75,min:3000,max:5000},
@@ -186,7 +186,7 @@ export function view(g,u,now=Date.now()){
  const self=g.players[me],moving=me===g.turn,answering=moving&&g.phase==='defend';
  return {me,turn:g.turn,phase:g.phase,rev:g.rev,round:g.round,stock:g.deck.length,trump:g.trump,
    left:g.left,loser:g.loser,order:g.order,log:g.log,ms:Math.max(0,g.until-now),attack:g.attack,defend:g.defend,
-   duration:g.duration,players:g.players.map(p=>({name:p.name,count:p.hand.length,xp:p.xp,bot:p.bot||false})),
+   duration:g.duration,players:g.players.map(p=>({name:p.name,photo:p.photo||null,count:p.hand.length,xp:p.xp,bot:p.bot||false})),
    table:g.table.map(({id,closed,from})=>({suit:card(id).suit,question:card(id).question,source:closed?card(id).source:null,answer:closed?card(id).answer:null,from})),
    help:answering&&self.help&&self.hand.length>2,
    hand:(answering?self.hand.slice(0,options(g).length):self.hand).map((id,j)=>({suit:answering?card(g.table.at(-1).id).suit:card(id).suit,

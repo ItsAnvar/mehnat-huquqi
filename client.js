@@ -162,6 +162,9 @@ async function run(){
   let platform;
   function showArea(area){
     const home=area==='home';
+    if(!home&&!el('lexHome').hidden&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      document.querySelector('main.wrap')?.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:230,easing:'ease-out'});
+    }
     el('lexHome').hidden=!home;
     document.body.classList.toggle('lxHome',home);
     document.body.classList.toggle('lxGames',area==='games');
@@ -213,6 +216,11 @@ async function run(){
     const frame=hdFrame;
     if(!frame||event.source!==frame.contentWindow||event.origin!==location.origin)return;
     const {type,id,body}=event.data||{};
+    if(type==='hd-identity'){
+      const user=ctx.login?.user;
+      frame.contentWindow.postMessage({type:'hd-identity',photo:user?.photo||'',name:user?.name||'Siz'},location.origin);
+      return;
+    }
     if(type==='hd-share'&&/^[A-F0-9]{12}$/.test(body?.code)){
       const url='https://t.me/nuu_legal_help_bot?startapp=hd_'+body.code;
       const share='https://t.me/share/url?url='+encodeURIComponent(url)+'&text='+encodeURIComponent('Huquqiy Durak o‘ynaymiz! Havola ochilmasa, bot menyusida O‘yin → Kod bilan kirish. Kod '+body.code);

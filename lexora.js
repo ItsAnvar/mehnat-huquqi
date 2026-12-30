@@ -1,4 +1,31 @@
 // Lexora uses the existing login. The original mehnat snapshot stays in its own store.
+function animateResults(root){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const counters=[];
+  for(const node of root.querySelectorAll('.lxTotals b,.stStatTile b,.stRingVal')){
+    if(node.childElementCount)continue;
+    const text=node.textContent;
+    const match=text.match(/^(\d+)(?![\d.,])(.*)$/);
+    if(!match||!Number(match[1]))continue;
+    counters.push({node,text,value:Number(match[1]),unit:match[2]});
+    node.setAttribute('aria-label',text);
+    node.textContent='0'+match[2];
+  }
+  if(!counters.length)return;
+  const start=performance.now();
+  function tick(now){
+    const t=Math.min(1,Math.max(0,(now-start)/550));
+    let visible=false;
+    for(const {node,text,value,unit} of counters){
+      if(!node.isConnected)continue;
+      visible=true;
+      node.textContent=t===1?text:Math.floor(value*(1-(1-t)**3))+unit;
+    }
+    if(visible&&t<1)requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
 function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust}){
   const user=ctx.login;
   let active=null;
@@ -223,6 +250,14 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust}){
       '</div><div class="lxTotals"><strong>Ma’muriy huquq</strong>'+
       (administrative.ready?line('Bajarilgan mashqlar',administrative.count()+' / 199'):'<p>Natijalar yuklanmoqda…</p>')+
       '</div><button class="border wide" id="lxDetailed">Mehnat huquqi statistikasi</button>');
+    const dialog=el('dt').closest('dialog');
+    for(const group of dialog.querySelectorAll('.lxTotals')){
+      const score=group.querySelector('b')?.textContent.match(/^(\d+) \/ (\d+)$/);
+      if(!score||!Number(score[2]))continue;
+      const pct=Math.min(100,100*Number(score[1])/Number(score[2]));
+      group.querySelector('p').insertAdjacentHTML('afterend','<span class="lxProgress" aria-hidden="true"><i style="width:'+pct+'%"></i></span>');
+    }
+    animateResults(dialog);
     el('lxDetailed').onclick=()=>{el('closeBtn').click();active?.close();openStats()};
     const pending=[note,crime,court,administrative].filter(c=>!c.ready&&!c.error);
     if(pending.length)Promise.all(pending.map(c=>c.load())).then(()=>{

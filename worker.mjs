@@ -19,6 +19,17 @@ const err = code => reply({error:code},code);
 const object = x => x && typeof x==='object' && !Array.isArray(x);
 const natural = x => Number.isSafeInteger(x) && x>=0;
 
+function telegramPhoto(value) {
+  if(typeof value!=='string'||value.length>1024)return '';
+  try {
+    const url=new URL(value);
+    const allowed=/^(?:t\.me|(?:[a-z0-9-]+\.)*(?:telegram\.org|telesco\.pe))$/i;
+    if(url.protocol!=='https:'||url.port||url.username||url.password||!allowed.test(url.hostname))return '';
+    if(url.hostname==='t.me'&&!url.pathname.startsWith('/i/userpic/'))return '';
+    return url.href;
+  } catch {return ''}
+}
+
 export async function verify(raw,bot,publicKey=TG_KEY) {
   if(typeof raw!=='string'||raw.length>16384||!/^\d+$/.test(bot)) return null;
   try {
@@ -36,7 +47,8 @@ export async function verify(raw,bot,publicKey=TG_KEY) {
     const u=JSON.parse(p.get('user'));
     if(!natural(u?.id)||!u.id||u.is_bot) return null;
     const name=[u.first_name,u.last_name].filter(v=>typeof v==='string').join(' ').replace(/\s+/gu,' ').trim();
-    return {id:String(u.id),name:Array.from(name).slice(0,128).join('')};
+    const photo=telegramPhoto(u.photo_url);
+    return {id:String(u.id),name:Array.from(name).slice(0,128).join(''),...(photo?{photo}:{})};
   } catch {return null}
 }
 
@@ -141,12 +153,15 @@ async function handle(req,env,authenticate){
     const token=hex(crypto.getRandomValues(new Uint8Array(32)));
     const results=await db.batch([
       sql('DELETE FROM sessions WHERE expires <= ?',now()),
-      sql(`INSERT INTO users (id,profile) VALUES (?,json_object('telegramName',?))
-           ON CONFLICT(id) DO UPDATE SET profile=json_set(users.profile,'$.telegramName',?)
-           WHERE ?<>'' AND json_extract(users.profile,'$.telegramName') IS NOT ?`,
-           user.id,user.name,user.name,user.name,user.name),
+      sql(`INSERT INTO users (id,profile) VALUES (?,json_object('telegramName',?,'telegramPhoto',?))
+           ON CONFLICT(id) DO UPDATE SET profile=json_set(users.profile,
+             '$.telegramName',coalesce(nullif(?,''),json_extract(users.profile,'$.telegramName')),
+             '$.telegramPhoto',?)
+           WHERE (?<>'' AND json_extract(users.profile,'$.telegramName') IS NOT ?)
+              OR json_extract(users.profile,'$.telegramPhoto') IS NOT ?`,
+           user.id,user.name,user.photo||null,user.name,user.photo||null,user.name,user.name,user.photo||null),
       sql('INSERT INTO sessions VALUES (?,?,?)',await digest(token),user.id,now()+43200),
-      sql("SELECT json_remove(profile,'$.telegramName','$.name') AS profile,revision FROM users WHERE id=?",user.id),
+      sql("SELECT json_remove(profile,'$.telegramName','$.telegramPhoto','$.name') AS profile,revision FROM users WHERE id=?",user.id),
       read(user.id,subject)
     ]);
     const row=results[3].results[0], progress=results[4].results[0];

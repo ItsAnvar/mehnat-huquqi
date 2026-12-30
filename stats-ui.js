@@ -469,6 +469,7 @@ export function createStatsUI({ engine, getState, actions, icon }) {
         ${Number.isInteger(study?.ticketScore)?'<p>Oxirgi bilet · '+study.ticketScore+' / 100</p>':Number.isInteger(last)?'<p>Avvalgi yozma bilet · '+last+' / 20</p>':''}</section>`);
     }
 
+    animateResults(panel);
     panel.querySelectorAll('[data-switch-tab]').forEach(b => {
       b.onclick = () => { activeTab = b.dataset.switchTab; render(); root.querySelector('.stScroll').scrollTop = 0; };
     });
