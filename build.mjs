@@ -135,6 +135,14 @@ fs.writeFileSync('dist/_headers',`/admin*
   Cache-Control: no-store
   Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'
 `);
+const jphFiles=JSON.parse(gunzipSync(fs.readFileSync(new URL('jph-assets.json.gz',import.meta.url))));
+assert(Object.hasOwn(jphFiles,'index.html'));
+fs.mkdirSync('dist/jph/assets',{recursive:true});
+for(const [name,text] of Object.entries(jphFiles)){
+  assert(/^(?:index\.html|assets\/[A-Za-z0-9_-]+\.(?:css|js))$/.test(name));
+  assert.equal(typeof text,'string');
+  fs.writeFileSync('dist/jph/'+name,text);
+}
 fs.cpSync('mamuriy','dist/mamuriy',{recursive:true});
 const courtFiles=JSON.parse(gunzipSync(fs.readFileSync(new URL('sud-assets.json.gz',import.meta.url))));
 for(const [name,encoded] of Object.entries(courtFiles)){

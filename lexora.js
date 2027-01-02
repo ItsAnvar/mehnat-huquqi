@@ -142,8 +142,12 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust,moti
     el(id+'Bar').style.width=percent+'%';
   }
   const note=course('notariat','Notariat'),crime=course('jinoyat','Jinoyat huquqi'),court=course('sud','Sud hokimiyati');
+  const jphIds={"stages": ["sim-stage-01", "sim-stage-02", "sim-stage-03", "sim-stage-04", "sim-stage-05", "sim-stage-06", "sim-stage-07", "sim-stage-08", "sim-stage-09", "sim-stage-10", "sim-stage-11", "sim-stage-12"], "factChange": ["fc-01:base", "fc-01:fc1-v1", "fc-01:fc1-v2", "fc-01:fc1-v3", "fc-02:base", "fc-02:fc2-v1", "fc-02:fc2-v2", "fc-02:fc2-v3", "fc-03:base", "fc-03:fc3-v1", "fc-03:fc3-v2", "fc-03:fc3-v3", "fc-04:base", "fc-04:fc4-v1", "fc-04:fc4-v2", "fc-04:fc4-v3", "fc-05:base", "fc-05:fc5-v1", "fc-05:fc5-v2", "fc-05:fc5-v3", "fc-06:base", "fc-06:fc6-v1", "fc-06:fc6-v2", "fc-06:fc6-v3", "fc-07:base", "fc-07:fc7-v1", "fc-07:fc7-v2", "fc-07:fc7-v3", "fc-08:base", "fc-08:fc8-v1", "fc-08:fc8-v2", "fc-08:fc8-v3", "fc-09:base", "fc-09:fc9-v1", "fc-09:fc9-v2", "fc-09:fc9-v3", "fc-10:base", "fc-10:fc10-v1", "fc-10:fc10-v2", "fc-10:fc10-v3"], "errorSpot": ["err-h15-01", "err-h01-02", "err-h16-03", "err-x04", "err-x05", "err-x06", "err-x07", "err-x08", "err-x09", "err-x10", "err-x11", "err-x12", "err-x13", "err-x14", "err-x15", "err-x16"], "deadlines": ["dl-01", "dl-02", "dl-03", "dl-04", "dl-05", "dl-06", "dl-07", "dl-08", "dl-09", "dl-10", "dl-11", "dl-12"], "sequences": ["seq-01", "seq-02", "seq-03", "seq-04", "seq-05", "seq-06", "seq-07", "seq-08", "seq-09", "seq-10", "seq-11", "seq-12"], "authority": ["auth-single-01", "auth-single-02", "auth-single-03", "auth-single-04", "auth-single-05", "auth-single-06", "auth-single-07", "auth-single-08", "auth-single-09", "auth-single-10", "auth-single-11", "auth-chain-01", "auth-chain-02", "auth-chain-03", "auth-chain-04", "auth-chain-05"], "status": ["st-prof-01", "st-prof-02", "st-prof-03", "st-prof-04", "st-prof-05", "st-prof-06", "cmp-01", "cmp-02", "cmp-03", "cmp-04", "cmp-05", "cmp-06"], "evidence": ["ev-01", "ev-02", "ev-03", "ev-04", "ev-05", "ev-06", "ev-07", "ev-08", "ev-09", "ev-10", "ev-11", "ev-12", "ev-13", "ev-14"], "tests": ["jt001", "jt002", "jt003", "jt004", "jt005", "jt006", "jt007", "jt008", "jt009", "jt010", "jt011", "jt012", "jt013", "jt014", "jt015", "jt016", "jt017", "jt018", "jt019", "jt020", "jt021", "jt022", "jt023", "jt024", "jt025", "jt026", "jt027", "jt028", "jt029", "jt030", "jt031", "jt032", "jt033", "jt034", "jt035", "jt036", "jt037", "jt038", "jt039", "jt040", "jt041", "jt042", "jt043", "jt044", "jt045", "jt046", "jt047", "jt048", "jt049", "jt050", "jt051", "jt052", "jt053", "jt054", "jt055", "jt056", "jt057", "jt058", "jt059", "jt060", "jt061", "jt062", "jt063", "jt064", "jt065", "jt066", "jt067", "jt068", "jt069", "jt070", "jt071", "jt072", "jt073", "jt074", "jt075", "jt076", "jt077", "jt078", "jt079", "jt080", "jt081", "jt082", "jt083", "jt084", "jt085", "jt086", "jt087", "jt088", "jt089", "jt090", "jt091", "jt092", "jt093", "jt094", "jt095", "jt096", "jt097", "jt098", "jt099", "jt100", "jt101", "jt102", "jt103", "jt104", "jt105", "jt106", "jt107", "jt108", "jt109", "jt110", "jt111", "jt112", "jt113", "jt114", "jt115", "jt116", "jt117", "jt118", "jt119", "jt120", "jt121", "jt122", "jt123", "jt124", "jt125", "jt126", "jt127", "jt128", "jt129", "jt130", "jt131", "jt132", "jt133", "jt134", "jt135", "jt136", "jt137", "jt138", "jt139", "jt140", "jt141", "jt142", "jt143", "jt144", "jt145", "jt146", "jt147", "jt148", "jt149", "jt150", "jt151", "jt152", "jt153", "jt154", "jt155", "jt156", "jt157", "jt158", "jt159", "jt160", "jt161", "jt162", "jt163", "jt164", "jt165", "jt166", "jt167", "jt168", "jt169", "jt170", "jt171", "jt172", "jt173", "jt174", "jt175", "jt176", "jt177", "jt178", "jt179", "jt180", "jt181", "jt182", "jt183", "jt184", "jt185", "jt186", "jt187", "jt188", "jt189", "jt190", "jt191", "jt192", "jt193", "jt194", "jt195", "jt196", "jt197", "jt198", "jt199", "jt200"], "cases": ["jk01", "jk02", "jk03", "jk04", "jk05", "jk06", "jk07", "jk08", "jk09", "jk10", "jk11", "jk12", "jk13", "jk14", "jk15", "jk16", "jk17", "jk18", "jk19", "jk20", "jk21", "jk22", "jk23", "jk24", "jk25", "jk26", "jk27", "jk28", "jk29", "jk30", "jk31", "jk32", "jk33", "jk34", "jk35", "jk36", "jk37", "jk38", "jk39", "jk40", "jk41", "jk42", "jk43", "jk44", "jk45", "jk46", "jk47", "jk48", "jk49", "jk50"]};
+  const jphTotal=385;
+  const procedure=course('jph','Jinoyat protsessual huquqi');
   const administrative=course('mamuriy','Ma’muriy huquq');
   function paint(){
+    bar('lexJph',procedure.count(),jphTotal,'ta topshiriq bajarildi',procedure.error);
     bar('lexAdminLaw',administrative.count(),199,'ta mashq bajarildi',administrative.error);
     const m=summary();
     bar('lexWork',m.tests.answered,m.tests.total,'ta test ishlandi');
@@ -152,9 +156,9 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust,moti
     bar('lexSud',court.count(),177,'ta mashq bajarildi',court.error);
   }
   function course(subject,title){
-    const adminLaw=subject==="mamuriy",jk=subject==='jinoyat',sud=subject==='sud',prefix=adminLaw?subject:jk?'jinoyat':sud?'sud':'notary';
+    const jph=subject==="jph",adminLaw=subject==="mamuriy",jk=subject==='jinoyat',sud=subject==='sud',prefix=jph?subject:adminLaw?subject:jk?'jinoyat':sud?'sud':'notary';
     const trigger=document.querySelector('[data-subject='+subject+']');
-    const key=user?'lexora.'+subject+'.'+user.user.id:adminLaw?'mamuriy.guest.v1':jk?'lexora:jinoyat:guest:progress':sud?'lexora_sud_v1':'yuridik_platforma_v1';
+    const key=user?'lexora.'+subject+'.'+user.user.id:jph?'jph.guest.v1':adminLaw?'mamuriy.guest.v1':jk?'lexora:jinoyat:guest:progress':sud?'lexora_sud_v1':'yuridik_platforma_v1';
     const themeKey=key+'.dark';
     let serial=0;
     const cache=local.read(key+'.pending');
@@ -165,10 +169,21 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust,moti
     }
     function status(text){
       el('lexStatus').textContent=text;
-      if(adminLaw)post('mamuriy-status',{text});
+      if(jph)post('jph-status',{text});
+      else if(adminLaw)post('mamuriy-status',{text});
       else if(!jk&&!sud)post('notary-status',{text});
     }
     function totals(){
+      if(jph){
+        let count=Number(!!data?.evidence?.sufficiency?.resolved);
+        for(const [name,ids] of Object.entries(jphIds)){
+          if(name==='stages')count+=ids.filter(id=>data?.simFull?.completedStageIds?.includes(id)).length;
+          else if(name==='tests')count+=ids.filter(id=>data?.tests?.attempts?.[id]?.resolved).length;
+          else if(name==='cases')count+=ids.filter(id=>data?.cases?.[id]?.completed).length;
+          else count+=ids.filter(id=>(name==='evidence'?data?.evidence?.cards:data?.[name])?.[id]?.resolved).length;
+        }
+        return count;
+      }
       if(adminLaw)return [350,375,377,411,347,366,619,635,36,56,57,58,868,8612,8613,632].filter(id=>data?.decisionProgress?.['q'+id]?.currentStage==='done').length + Object.values(data?.attempts||{}).filter(a=>a.kind!=='decision'&&a.itemId!=='orig-064'&&(a.firstAttemptCorrect||a.correctedLater)).length;
       if(sud)return Object.keys(data?.answers||{}).length;
       if(jk)return Object.keys(data?.exercises||{}).length;
@@ -259,7 +274,7 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust,moti
       if(conflict)return promptConflict();
       active=controls;serial=0;
       frame=document.createElement('iframe');
-      frame.id='lexFrame';frame.title=title;frame.src=adminLaw?'/mamuriy/':sud?'/sud/':'/'+subject+'.html';
+      frame.id='lexFrame';frame.title=title;frame.src=jph?'/jph/?platform=1':adminLaw?'/mamuriy/':sud?'/sud/':'/'+subject+'.html';
       frame.style.opacity='0';
       frame.inert=true;
       notice=document.createElement('button');
@@ -289,7 +304,11 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust,moti
       }
       if(msg.type===prefix+'-close')return close();
       if(msg.type===prefix+'-results')return results();
-      if(adminLaw){
+      if(jph){
+        if(msg.type==='jph-request')return post('jph-init',{data,dark});
+        if(msg.type!=='jph-save'||msg.data?.schemaVersion!==1)return;
+        data=msg.data;
+      }else if(adminLaw){
         if(msg.type==='mamuriy-ready')return post('mamuriy-init',{data,cloud:!!user,dark:local.read(themeKey)??dark});
         if(msg.type==='mamuriy-theme')return local.put(themeKey,msg.data==='dark');
         if(msg.type!=='mamuriy-save'||msg.data?.schemaVersion!==1)return;
@@ -356,6 +375,8 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust,moti
       (court.ready?line('Bajarilgan mashqlar',court.count()+' / 177')+line('Imtihon urinishlari',court.data?.examHistory?.length||0):'<p>'+(court.error||'Natijalar yuklanmoqda…')+'</p>')+
       '</div><div class="lxTotals"><strong>Ma’muriy huquq</strong>'+
       (administrative.ready?line('Bajarilgan mashqlar',administrative.count()+' / 199'):'<p>Natijalar yuklanmoqda…</p>')+
+      '</div><div class="lxTotals"><strong>Jinoyat protsessual huquqi</strong>'+
+      (procedure.ready?line('Bajarilgan topshiriqlar',procedure.count()+' / '+jphTotal):'<p>Natijalar yuklanmoqda…</p>')+
       '</div><button class="border wide" id="lxDetailed">Mehnat huquqi statistikasi</button>');
     const dialog=el('dt').closest('dialog');
     for(const group of dialog.querySelectorAll('.lxTotals')){
@@ -366,13 +387,13 @@ function createLexora({ctx,api,local,el,popup,summary,icon,openStats,adjust,moti
     }
     animateResults(dialog);
     el('lxDetailed').onclick=()=>{el('closeBtn').click();active?.close();openStats()};
-    const pending=[note,crime,court,administrative].filter(c=>!c.ready&&!c.error);
+    const pending=[note,crime,court,administrative,procedure].filter(c=>!c.ready&&!c.error);
     if(pending.length)Promise.all(pending.map(c=>c.load())).then(()=>{
       if(el('lxDetailed')&&el('dt').closest('dialog').open){el('closeBtn').click();results()}
     });
   }
   el('lexResults').onclick=results;
-  paint();note.load();crime.load();court.load();administrative.load();
+  paint();note.load();crime.load();court.load();administrative.load();procedure.load();
   return {paint,back(){if(!active)return false;active.back();return true}};
 }
 

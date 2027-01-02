@@ -1,3 +1,4 @@
+import {validJph} from './jph-api.mjs';
 import {validMamuriy} from './mamuriy-api.mjs';
 // Telegram Mini Apps • https://core.telegram.org/bots/webapps#validating-data-for-third-party-use
 import {owner,manage} from './management.mjs';
@@ -143,7 +144,7 @@ async function handle(req,env,authenticate){
   const db=env.DB, sql=(s,...args)=>db.prepare(s).bind(...args);
   const read=(id,subject)=>sql('SELECT data,revision,updated FROM progress WHERE user_id=? AND subject=?',id,subject);
   const subject=body.subject;
-  const titles={mamuriy:'Ma’muriy huquq',notariat:'Notariat',jinoyat:'Jinoyat huquqi',sud:'Sud hokimiyati'};
+  const titles={jph:'Jinoyat protsessual huquqi',mamuriy:'Ma’muriy huquq',notariat:'Notariat',jinoyat:'Jinoyat huquqi',sud:'Sud hokimiyati'};
   const secondary=typeof subject==='string'&&Object.hasOwn(titles,subject);
   if(!isLibrary&&subject!=='mehnat'&&!(secondary&&(path==='/api/subject'||path==='/api/progress'))) return err(404);
   if(path==='/api/materials')return publications({db,sql,body,reply});
@@ -193,7 +194,7 @@ async function handle(req,env,authenticate){
     return res.meta.changes===1?reply({profile,revision:rev+1}):err(409);
   }
   if(path!=='/api/progress')return err(404);
-  const validate=subject==='mamuriy'?validMamuriy:subject==='sud'?validSud:subject==='jinoyat'?validJinoyat:subject==='notariat'?validNotariat:safeSnapshot;
+  const validate=subject==='jph'?validJph:subject==='mamuriy'?validMamuriy:subject==='sud'?validSud:subject==='jinoyat'?validJinoyat:subject==='notariat'?validNotariat:safeSnapshot;
   if(!validate(body.data))return err(400);
   const data=JSON.stringify(body.data);
   const change=rev===0

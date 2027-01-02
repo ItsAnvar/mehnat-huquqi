@@ -160,6 +160,11 @@ body.lxHome #lexResults {
 }
 [data-subject=mehnat]{--tone:#087f68}
 [data-subject=notariat]{--tone:#a86412}
+[data-subject=jph]{--tone:#702d50;--accent:#702d50;--wash:#f3e3ed}
+.night [data-subject=jph]{--accent:#f5cbe4;--wash:#50273d}
+#lexHome [data-subject=jph] .lxScene{background:linear-gradient(130deg,#faebee,#deb0c9)}
+.night #lexHome [data-subject=jph] .lxScene{background:linear-gradient(130deg,#331126,#69264c)}
+#lexHome [data-subject=jph] .lxTop strong{line-height:1.15;white-space:normal}
 [data-subject=jinoyat]{--tone:#812740}
 [data-subject=sud]{--tone:#176676}
 [data-subject=mamuriy]{--tone:#5146bd}
